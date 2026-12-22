@@ -555,8 +555,8 @@ const TURN=22,clamp=v=>Math.min(1,Math.max(0,v)),N=beats.length-1,F0=2; // F0 â€
     if(e<.15){const y0=H/2+dn-3,G=x.createLinearGradient(0,y0,0,y0+.09*H);G.addColorStop(0,'#000');G.addColorStop(.3,'#0d0806');G.addColorStop(1,'#2e1f14');x.globalAlpha=1-e/.15;x.fillStyle=G;x.fillRect(-.1*W,y0,1.2*W,.3*H)}
     for(let n=0;n<2;n++){const o=L[n];if(!o._ok)continue;const pr=t=>{const z=Math.max(d-dz+t*hw*sn,1),f=d/z;return[(-hw+t*hw*cs)*f*(1+.5*cw),f,z]};
       for(let i=0;i<S;i++){const t0=i/S,t1=(i+1)/S,A=pr(t0),B=pr(t1);if(A[2]<.1*d||W/2+B[0]<-.2*W)continue;const f=(A[1]+B[1])/2,g=Math.max(1.5,.0045*H*f),yT=H/2-up*f,yB=H/2+dn*f-g,xa=n?W/2-B[0]:W/2+A[0],xb=n?W/2-A[0]:W/2+B[0],sx=n?ow*(1-t1):ow*t0,w=xb-xa+.7;
-        x.globalAlpha=1;x.drawImage(o,sx,0,ow/S,oh,xa,yT,w,yB-yT);
-        if(e>0){x.globalAlpha=Math.min(.82,e*(.3+.5*(t0+t1)/2));x.fillStyle='#000';x.fillRect(xa,yT,w,yB-yT)}
+        x.globalAlpha=1;if(e>0&&yT>-2)x.drawImage(o,sx,2,ow/S,3,xa,yT-H,w,H+1);x.drawImage(o,sx,0,ow/S,oh,xa,yT,w,yB-yT);
+        if(e>0){x.globalAlpha=Math.min(.82,e*(.3+.5*(t0+t1)/2));x.fillStyle='#000';x.fillRect(xa,yT-H,w,yB-yT+H)}
         const G=x.createLinearGradient(0,yB,0,yB+g*7);G.addColorStop(0,'rgba(0,0,0,.97)');G.addColorStop(.16,'rgba(0,0,0,.9)');G.addColorStop(.3,'rgba(0,0,0,.4)');G.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=1;x.fillStyle=G;x.fillRect(xa,yB,w,g*7)}}
     x.globalAlpha=1}}}
 const WT=beats.slice(1).map((_,i)=>i<2?2:i<3?5.2:i==N-1?5.6:1.65),CUM=WT.reduce((a,w)=>(a.push(a[a.length-1]+w),a),[0]);
