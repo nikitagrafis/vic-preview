@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 760" width="220" height="760">
+<defs>
+<linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#4a2110"/><stop offset=".45" stop-color="#a5552a"/><stop offset="1" stop-color="#5a2a14"/></linearGradient>
+<linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#3a1a0e"/><stop offset=".45" stop-color="#8a4424"/><stop offset="1" stop-color="#47200f"/></linearGradient>
+<linearGradient id="sv" x1="0" x2="1"><stop offset="0" stop-color="#8d8d86"/><stop offset=".5" stop-color="#eeeee8"/><stop offset="1" stop-color="#8d8d86"/></linearGradient>
+<g id="bow">
+<line x1="11.2" y1="37" x2="13.2" y2="676" stroke="#efe6d2" stroke-width="2.3" opacity=".92"/>
+<path d="M-2.6 735 C.6 500 1.2 250 -2.2 44 L.6 44 C4.4 250 5.4 500 2.6 735Z"/>
+<path d="M-2.4 46 L-1.4 31 Q0 25 4 26 L12.4 33 L11.6 40 L3 42 L.8 47Z"/>
+<path d="M11.4 34.5 L12.2 39.5" stroke="#efe9dc" stroke-width="1.6"/>
+<rect x="-2.9" y="636" width="5.9" height="30" fill="url(#sv)"/>
+<rect x="-3" y="666" width="6.1" height="9" fill="#1b1412"/>
+<rect x="2.4" y="672" width="12.2" height="45" rx="2" fill="#14100e"/>
+<rect x="2.4" y="672" width="12.2" height="7" fill="url(#sv)"/>
+<circle cx="8.6" cy="696" r="3.1" fill="#dfe9e6"/><circle cx="8.6" cy="696" r="3.1" fill="none" stroke="#8d8d86" stroke-width=".6"/>
+<rect x="-3.3" y="735" width="6.6" height="5" fill="url(#sv)"/><rect x="-3.3" y="740" width="6.6" height="7" fill="#14100e"/><rect x="-3.3" y="747" width="6.6" height="5" rx="1.2" fill="url(#sv)"/>
+</g>
+</defs>
+<use href="#bow" x="72" y="-6" fill="url(#w1)"/>
+<use href="#bow" x="140" y="6" fill="url(#w2)"/>
+</svg>

@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIC — галерея скрипок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0807;--ink:#eee6da;--mute:#9a8d7e;--lac:#c4622d;--serif:"Cormorant Garamond",Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--lac)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw}
+header{text-shadow:0 0 2px #0b0807,0 1px 6px #0b0807cc,0 0 16px #0b080780}
+header nav,header nav button{color:#eee6da}
+header nav a,header nav .snd{opacity:1}
+header b{font:500 26px var(--serif);letter-spacing:.3em}
+.gate{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;text-align:center;transition:opacity 1.2s,visibility 1.2s}
+.gate.gone{opacity:0;visibility:hidden}
+@keyframes fin{0%{opacity:1}100%{opacity:0}}@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stage>.blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.intro .stage>.blk{animation:fin 2.8s 2.9s ease-in-out both}.intro .scene:has(h1)>*{animation:tin 1.2s 1.6s ease-out both}.intro .scene:has(h1)>h1{animation-delay:1.1s}
+.gate b{display:block;font:500 clamp(54px,9vw,120px)/1 var(--serif);letter-spacing:.3em;margin-right:-.3em;color:#f0c493}
+.gate p{margin-top:18px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
+.gate>div{position:relative}.gbtn,.glnk{display:block;margin:0 auto;padding:16px 34px;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:color .3s}.gbtn{margin-top:46px;margin-bottom:6px}.gate .on{color:var(--ink)}
+.gfr{position:absolute;left:0;top:0;border:1px solid #f0c493;pointer-events:none;transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s,height .35s}
+.gate .glang{display:table;margin:30px auto 0;padding:0;border:0;font-size:11px;letter-spacing:.2em}
+.doors{position:fixed;inset:0;z-index:15;visibility:hidden;pointer-events:none;overflow:hidden}
+.doors .dw{position:absolute;inset:0;will-change:transform}
+.doors .dl,.doors .dr{position:absolute;top:0;bottom:0;width:50.1%;will-change:transform;background:linear-gradient(90deg,#0007,#0000 12%,#0000 88%,#0008),repeating-linear-gradient(91deg,#ffffff05 0 1px,#0000 1px 7px),linear-gradient(180deg,#2e1e12,#1e140c 55%,#140d07);box-shadow:inset 0 0 0 1px #000,inset 0 0 120px #000a}
+.doors .dl{left:0;transform-origin:left}
+.doors .dr{right:0;transform-origin:right}
+.doors i{position:absolute;left:14%;right:14%;border:1px solid #b8914e44;box-shadow:inset 0 0 0 7px #1a110a,inset 0 0 0 8px #000a,inset 0 0 70px #000b,0 1px 0 #ffffff0a;background:linear-gradient(160deg,#3a281780,#0000 60%)}
+.doors i:nth-of-type(1){top:9%;height:52%}
+.doors i:nth-of-type(2){top:66%;bottom:8%}
+.doors b{position:absolute;top:43%;height:14%;aspect-ratio:.55;background:linear-gradient(100deg,#6b5126,#f0d595 42%,#b08a44 60%,#7a5c28);-webkit-mask:url(img/door-violin.png) center/contain no-repeat;mask:url(img/door-violin.png) center/contain no-repeat}
+@media(max-width:700px){.doors b{top:46%;height:8%}}
+.doors{--eh:min(64svh,112vw);--ew:calc(var(--eh)*.55)}
+.doors .dl b{right:calc(var(--ew)/2 + 14px)}
+.doors .dr b{left:calc(var(--ew)/2 + 14px)}
+.doors .dl i{left:12%;right:calc(var(--ew)/2 + 14px + var(--eh)*.14*.55 + 22px)}
+.doors .dr i{right:12%;left:calc(var(--ew)/2 + 14px + var(--eh)*.14*.55 + 22px)}
+.doors .eg{position:absolute;top:50%;width:calc(var(--ew)/2);height:var(--eh);margin-top:calc(var(--eh)/-2);overflow:hidden}
+.doors .dl .eg{right:0}.doors .dr .eg{left:0}
+.doors .eg img{position:absolute;top:0;left:0;width:var(--ew);height:var(--eh);max-width:none;filter:url(#eng);opacity:.92}
+.doors .dr .eg img{left:calc(var(--ew)/-2)}
+.doors{--dW:max(100vw,calc(100svh*16/9));--dH:max(100svh,calc(100vw*9/16))}
+.doors .dl,.doors .dr{background:#1c120b;overflow:hidden;box-shadow:none}
+.doors .dc{position:absolute;inset:0;width:100%;height:100%}.doors .di{position:absolute;top:50%;width:calc(var(--dW)/2);height:var(--dH);max-width:none;transform:translateY(-50%)}.doors .dl .di{right:0}.doors .dr .di{left:0}
+.seam{position:fixed;left:50%;top:0;bottom:0;width:1px;z-index:16;pointer-events:none;visibility:hidden;opacity:0;background:linear-gradient(#0000,#c9a36a 30%,#c9a36a 70%,#0000);will-change:opacity}
+.doors i,.doors b,.doors .eg{display:none!important}
+.dtx{position:absolute;left:0;right:0;top:15svh;z-index:2;text-align:center;padding:0 6vw;opacity:0;will-change:opacity;text-shadow:0 2px 3px #000,0 0 26px #000,0 0 60px #000c}
+.dtx h2{font-size:clamp(30px,4.6vw,66px);margin-top:12px;color:#f1dcb8;text-wrap:balance}
+@media(max-width:760px){.dtx{top:9svh}.dtx h2{font-size:28px;line-height:1.15;max-width:9em;margin-left:auto;margin-right:auto}}
+.doors .dv{position:absolute;z-index:1;top:calc(50% + var(--dH)*.127);width:calc(var(--dW)*.3);margin-top:calc(var(--dH)*-.021);text-align:center;font:500 calc(var(--dH)*.036)/1 var(--serif);font-style:normal;letter-spacing:.5em;text-indent:.5em;color:#120a05;opacity:.78;text-shadow:0 1px 0 #7a573466,0 -1px 1px #000}
+.doors .dl .dv{right:calc(var(--dW)*.087)}.doors .dr .dv{left:calc(var(--dW)*.087)}
+.doors:not(.da) .dv{display:none}
+.doors .dg{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#0000,#ffe2b0cc 18%,#ffe2b0cc 82%,#0000);box-shadow:0 0 34px 8px #ffd9a066;opacity:0}
+.gtrk{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gtrk span{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#6d6157}
+.gtrk button{background:none;border:0;padding:2px 0;color:#7d7065;font:inherit;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:color .3s}
+.gtrk button:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor;margin-right:10px;vertical-align:1px}
+.gtrk button.on{color:#f0c493}
+.gtrk button.on:before{background:currentColor}
+.listen{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:14px 26px;border:1px solid var(--lac);background:none;color:var(--ink);font:inherit;font-size:11px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer}
+.listen i{font-style:normal;font-size:16px;color:#f0c493}.listen:hover{background:#c4622d33}
+.snd{background:none;border:0;padding:0 2px;color:var(--mute);line-height:1;cursor:pointer;opacity:.75;display:inline-flex;vertical-align:middle}.snd.on{color:#f0c493;opacity:1}.snd svg{display:block;width:21px;height:24px;fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.snd .sx{stroke-width:.9}.snd svg *{vector-effect:non-scaling-stroke}.snd.on .sx{display:none}
+nav{display:flex;gap:28px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.lang{position:relative;margin-left:6px;padding-left:22px;border-left:1px solid #ffffff22}
+.lcur{color:var(--ink)!important}.lcur:after{content:'▾';margin-left:6px;font-size:9px;opacity:.7}
+.trk{position:relative}
+.lmenu,.tmenu{position:absolute;top:calc(100% + 14px);right:0;display:none;flex-direction:column;align-items:flex-start;gap:13px;padding:17px 22px;background:#120c09f5;border:1px solid #ffffff1a;box-shadow:0 18px 40px #000a;z-index:5;white-space:nowrap}
+.lang.open .lmenu,.trk.open .tmenu{display:flex}
+.tmenu button{background:none;border:0;padding:0;font:inherit;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.tmenu button.on{color:#f0c493}.tmenu button:hover{color:var(--ink)}
+.tmenu [data-off]{margin-top:3px;padding-top:13px;border-top:1px solid #ffffff1a;align-self:stretch;text-align:left}
+.gate .glang .lmenu{position:absolute;top:auto;bottom:calc(100% + 12px);right:auto;left:50%;transform:translateX(-50%);align-items:center}
+.lang button{white-space:nowrap;background:none;border:0;padding:0;font:inherit;letter-spacing:.12em;color:var(--mute);cursor:pointer}
+.lang button.on,.lang button:hover{color:var(--ink)}
+:lang(zh-Hans){--serif:"Cormorant Garamond","Songti SC","Noto Serif SC","SimSun",serif}
+:lang(zh-Hans) .eyebrow,:lang(zh-Hans) nav a{letter-spacing:.3em}
+
+/* пролог */
+.story{height:2169vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b0807;isolation:isolate;contain:paint;transform:translateZ(0)}
+.fwrap,.shop{position:absolute;inset:0;overflow:hidden}
+.fwrap{background:url(img/forest-dark.jpg) center/cover}
+#forest{position:absolute;inset:0;width:100%;height:100%}
+.fdim{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 52%,#0b0807a6,#0b080752)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+.sun{position:absolute;left:68%;top:12%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fff6e2cc,#ffd9a070 35%,#f2b47420 60%,transparent 72%);mix-blend-mode:screen;opacity:0}
+.rays{position:absolute;left:68%;top:11%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;mix-blend-mode:screen;filter:blur(7px);will-change:opacity,transform;background:conic-gradient(from 0deg,transparent 163deg,#ffe3a822 170deg,transparent 176deg,#ffe3a834 184deg,transparent 191deg,#ffe3a81c 197deg,transparent 202deg,#ffe3a83c 211deg,transparent 221deg,#ffe3a820 227deg,transparent 234deg,#ffe3a82c 242deg,transparent 251deg);-webkit-mask-image:radial-gradient(closest-side,#000 6%,#000a 38%,transparent 82%);mask-image:radial-gradient(closest-side,#000 6%,#000a 38%,transparent 82%)}
+.spot{position:absolute;left:1%;top:2%;width:36%;height:78%;background:radial-gradient(46% 50% at 46% 46%,#ffc97a,#ff9a3c66 45%,transparent 72%);mix-blend-mode:overlay;opacity:0}
+.grade{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:overlay;background:radial-gradient(55% 65% at 70% 10%,#ffc56e,transparent 72%),radial-gradient(60% 55% at 14% 30%,#d98440,transparent 70%),radial-gradient(75% 55% at 22% 96%,#1fa35c,transparent 72%),radial-gradient(60% 50% at 86% 90%,#3f9a4a,transparent 70%)}
+.trunk{position:absolute;top:-10%;bottom:-10%;width:24vw;background:linear-gradient(90deg,#000,#070403 55%,transparent);filter:blur(16px);opacity:0;will-change:transform}
+.trunk.l{left:-9vw}.trunk.r{right:-9vw}
+.fog{position:absolute;inset:0;opacity:0;pointer-events:none}
+.fog i{position:absolute;left:-50%;top:28%;width:200%;height:62%;filter:blur(42px);background:radial-gradient(30% 50% at 25% 50%,#e7d2b030,transparent 70%),radial-gradient(35% 45% at 70% 60%,#e7d2b026,transparent 70%);animation:drift 38s ease-in-out infinite alternate}
+.fog i+i{top:45%;animation-duration:57s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.bloom{position:absolute;left:68%;top:14%;width:60vmax;height:60vmax;margin:-30vmax;border-radius:50%;background:radial-gradient(closest-side,#fff3d6,#ffc874cc 32%,#f09a3a55 55%,transparent 72%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+/* мастерская: один проход камеры */
+.shop{perspective:1500px;visibility:hidden}
+.shop.pre{-webkit-mask-image:linear-gradient(180deg,#000 14%,rgba(0,0,0,var(--sm,1)) 52%);mask-image:linear-gradient(180deg,#000 14%,rgba(0,0,0,var(--sm,1)) 52%)}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.strip{position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+.st{flex:0 0 var(--sw);height:100%;position:relative;overflow:hidden;margin-right:calc(var(--sw)*-.18);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
+.st i{position:absolute;inset:0 -7%;background:center/cover;will-change:transform}
+.st:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent)}
+.st:nth-child(3){-webkit-mask-image:linear-gradient(90deg,transparent 13%,#000 42%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent 13%,#000 42%,#000 74%,transparent)}
+
+.st:nth-child(2) i{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 20%,#000 80%,transparent 98%),linear-gradient(90deg,transparent 2%,#000 20%,#000 78%,transparent 97%);mask-image:linear-gradient(180deg,transparent 2%,#000 20%,#000 80%,transparent 98%),linear-gradient(90deg,transparent 2%,#000 20%,#000 78%,transparent 97%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.st:nth-child(2)::after{content:'';position:absolute;inset:0 auto 0 0;width:60%;background:url(img/wood-wide.jpg) 35% 96%/auto 150% no-repeat #0b0807;filter:brightness(.82);-webkit-mask-image:linear-gradient(90deg,#000 48%,transparent 94%);mask-image:linear-gradient(90deg,#000 48%,transparent 94%)}
+.st .bk{position:absolute;inset:0 -7%;background:100% 42%/86% auto no-repeat;z-index:-1;opacity:0;transform-origin:70% 45%;will-change:transform,opacity;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 40%);mask-image:linear-gradient(90deg,transparent 18%,#000 40%)}
+.st:first-child i{inset:auto;left:-7%;top:50%;width:114%;aspect-ratio:1384/928;margin-top:-38.2%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.st:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 86%,transparent 99%);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 86%,transparent 99%)}
+.st:nth-child(2){-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 22%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent 6%,#000 22%,#000 74%,transparent)}
+.paper{overflow:hidden}.paper img{transform:scale(1.2);transform-origin:52% 52%}
+.st:nth-last-child(2){background:#000}.st:nth-last-child(2) i,.st .lin{transform-origin:46% 58%}.st:nth-last-child(2) i{z-index:1}.st .lin{position:absolute;inset:0 -7%;background:center/cover;will-change:transform,opacity}@media(max-width:760px){.st:nth-last-child(2) i,.st .lin{transform-origin:50% 58%}}@media(max-width:760px){}.yrs{height:1.1em;overflow:hidden;margin:6px 0 14px;font:300 clamp(92px,16.5vw,250px)/1.1 var(--serif);color:#f0c493;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.04em;-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}.yrs{will-change:transform,filter}.yrs i{display:block;font-style:normal;will-change:transform}.yrs b{display:block;height:1.1em;font-weight:300}
+.mk{margin:0 0 30px;will-change:opacity}.mk em{display:block;font:italic 400 clamp(24px,2.8vw,40px)/1.15 var(--serif);color:var(--ink);white-space:nowrap}.mk small{display:block;margin-top:12px;font:500 11px/1.5 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f0c493}
+@media(max-width:600px){.mk em{font-size:22px}.mk small{letter-spacing:.2em;font-size:10px}}.st.fin{background:radial-gradient(36% 62% at 50% 46%,#3b2415,transparent 75%)}
+.st.fin img{position:absolute;left:50%;top:12svh;height:60svh;max-width:80vw;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 30px 50px #000)}
+.fg{position:absolute;left:0;top:-6%;height:112%;will-change:transform}
+.fg b,.fg img{position:absolute;top:0;transform:translateX(-50%);opacity:.95}
+.fg b{bottom:0;width:26svh;background:linear-gradient(90deg,transparent,#050302 30%,#050302 70%,transparent);filter:blur(10px)}
+.fg img{top:-14%;height:128%;transform:translateX(-50%) scaleX(.84);filter:brightness(0) blur(7px);opacity:.7}
+.shade{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(75deg,#0b0807e6 0,#0b0807a0 26%,transparent 58%),linear-gradient(0deg,#0b0807c0,transparent 42%),linear-gradient(#0b080773,transparent 22%)}
+/* ослепление: почти белый экран, из которого проступает лампа мастерской */
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle var(--fr,100vmax) at var(--fx,68%) var(--fy,14%),#fff3d4,#ffe3a8 13%,rgba(244,184,104,calc(.55 + .45*var(--fo,0))) 30%,rgba(176,108,44,calc(.25 + .75*var(--fo,0))) 52%,rgba(70,38,16,var(--fo,0)) 76%,rgba(20,11,5,var(--fo,0)))}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.iris,.bloom,.rays{display:none!important}
+.orb{position:absolute;left:68%;top:14%;width:36vmax;height:36vmax;margin:-18vmax;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;background:radial-gradient(closest-side,#fffdf2,#fff0c8 14%,#ffd28a99 34%,#f2a04a40 58%,transparent 74%)}
+.scene{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8vw;opacity:0;text-shadow:0 2px 30px #000c;will-change:transform,opacity}
+.scene h1{font-size:clamp(52px,10vw,150px);margin:18px 0}
+.scene h2{font-size:clamp(40px,7vw,104px);margin:16px 0}
+.scene p{max-width:34em;margin:auto;color:#e2d8c8}
+.born p{max-width:30em;font:300 clamp(22px,2.3vw,34px)/1.35 var(--serif);color:#eee6da}.born p+p{margin-top:.5em}
+.scene .eyebrow{color:#f0c493;text-shadow:0 1px 8px #0b0807,0 0 22px #0b0807}
+.scene.low{place-content:end start;text-align:left;padding:0 7vw 14svh}
+.scene.low h2{font-size:clamp(38px,6vw,88px);margin:12px 0}
+.scene.low p{margin:0;max-width:30em}
+.scene.low.rt{place-content:end end;text-align:right;text-shadow:0 2px 22px #000,0 0 60px #000}
+.scene.low.rt p{margin-left:auto}
+.line{width:11px;height:11px;margin:52px auto 0;border-right:1px solid #e8b98a;border-bottom:1px solid #e8b98a;transform:rotate(45deg);opacity:.55;animation:nudge 2.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:0 0;opacity:.25}50%{translate:0 9px;opacity:.7}}
+@keyframes drop{50%{transform:translateY(12px);opacity:.3}}
+.born{place-content:end center;padding-bottom:9svh}
+.born img{height:58svh;max-width:80vw;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 30px 50px #000)}
+.st.fin img,.born img{display:none}
+.born{place-content:center;padding-bottom:0}
+.born h2{font-size:clamp(34px,5vw,72px);margin:8px 0}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lac);transform-origin:left;transform:scaleX(0);z-index:6}
+.skip{position:absolute;right:5vw;bottom:3.4svh;z-index:6;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#e8d9c4cc;border-bottom:1px solid #e8d9c466;padding-bottom:3px;text-shadow:0 1px 12px #000}
+
+/* галерея: коридор */
+.hall{height:1450vh;position:relative;margin-top:-100vh}
+.wall{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;background:#0e0a08}
+.wall .fog{position:absolute;inset:0;pointer-events:none;will-change:opacity;background:radial-gradient(20% 24% at 50% 47%,#0b0807 0,#0b0807aa 40%,transparent 100%)}
+.wall .title{position:absolute;top:13svh;left:5vw;z-index:3;will-change:opacity}
+.wall h2{font-size:clamp(34px,4vw,56px)}
+.shell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}.wall.shl .shell{display:block}.wall.shl .floor,.wall.shl .side,.wall.shl .cl{display:none}
+.world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.floor,.ceil,.side{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.case,.endwall{will-change:transform}
+.floor{width:var(--w);margin-left:calc(var(--w)*-.5);transform-origin:top;transform:translateY(46svh) translateZ(820px) rotateX(-90deg) scale(2)}
+.floor i{display:block;width:100%;aspect-ratio:3;will-change:transform;background:linear-gradient(90deg,#0009,#0000 30%,#0000 70%,#0009),linear-gradient(#0b080730,#0b080730),url(img/floor.jpg) center/100% 300%}
+
+.ceil{width:calc(var(--w)*2);margin-left:calc(var(--w)*-1);height:var(--gl,7000px);transform-origin:top;transform:translateY(-62svh) translateZ(820px) rotateX(-90deg);background:#0f0b08;display:none}
+.cl{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff6e0 0,#ffdca6 7%,#c9974a 10%,#4a3418 12%,#ffd9a02e 13%,#ffd9a012 34%,#0000 68%)}
+.bench{position:absolute;left:50%;top:50%;--bl:min(600px,52svh);--bh:calc(var(--bl)/2.69);--bd:calc(var(--bl)*.3);width:var(--bl);height:var(--bh);margin:calc(46svh - var(--bh)) 0 0 calc(var(--bl)/-2);transform-style:preserve-3d;pointer-events:none}
+.bench i{position:absolute;will-change:transform;backface-visibility:visible}
+.bench .bf,.bench .bk{inset:0;background:url(img/bench.png) 0 0/100% 100% no-repeat;background-image:image-set(url(img/bench.avif) type("image/avif"),url(img/bench.png) type("image/png"))}
+.bench .bf{transform:translateZ(var(--bd))}.bench .bk{transform:translateZ(0)}
+.bench .bt{left:.4%;right:.4%;top:1.5%;height:var(--bd);transform-origin:top;transform:rotateX(90deg);border-radius:10px;background:linear-gradient(90deg,#0004,#0000 8%,#0000 92%,#0004),linear-gradient(0deg,#8a1026,#6c0a1c 55%,#4e0714)}
+.bench .bl,.bench .br{top:0;height:33%;width:var(--bd);background:url(img/bench.png) 50% 0/var(--bl) var(--bh) no-repeat;background-image:image-set(url(img/bench.avif) type("image/avif"),url(img/bench.png) type("image/png"))}
+.bench .bl{left:0;transform-origin:left;transform:rotateY(-90deg)}
+.bench .br{right:0;transform-origin:right;transform:rotateY(90deg)}
+.side{height:54svh;margin-top:-62svh;transform-origin:left top;display:flex;padding-left:145px}.side img{flex:0 0 205px;width:205px;height:100%;max-width:none;display:block;will-change:transform}.floor img{display:block;width:100%;aspect-ratio:3;max-width:none;will-change:transform}
+.side i{flex:0 0 205px;height:100%;will-change:transform;background:linear-gradient(#0b0807cc,#0b08078a 30%,#0b08077e 70%,#0b0807a2),url(img/wall.jpg) center/200% 100%}
+
+.side.l{transform:translateX(calc(var(--w)*-1)) translateZ(820px) rotateY(90deg) scale(2)}
+.side.r{transform:translateX(var(--w)) translateZ(820px) rotateY(90deg) scale(2)}
+.case{position:absolute;left:50%;top:50%;width:300px;margin:-37svh 0 0 -150px;text-align:center;opacity:0;transform-style:preserve-3d}
+@media(min-width:700px){.case{margin-top:calc(-37svh + 26px)}}
+.case{--vn:47svh;--fl:83svh}@media(min-width:700px){.case{--fl:calc(83svh - 26px)}}
+.std{position:absolute;left:0;right:0;top:0;height:var(--fl);transform-style:preserve-3d;--pb:calc(var(--ph) + var(--gp))}
+.viola .std{--ih:calc(var(--vn)*1.13);--ph:24svh;--gp:1.6svh;--pw:calc(var(--vn)*.62);--sw:calc(var(--vn)*.3)}
+.cello .std{--ih:calc(var(--vn)*2);--ph:2.2svh;--gp:1.3svh;--pw:calc(var(--vn)*1.75);--sw:8px}.cello .std u{border-top:0}.cello .std u:before,.cello .std u:after{display:none}.cello .std .pd{background:linear-gradient(180deg,#4a3420,#2a1b0f)}.cello .std .pd.t{background:linear-gradient(0deg,#5a4126,#33210f)}
+.std img{position:absolute;left:50%;bottom:var(--pb);height:var(--ih);width:auto;max-width:none;transform:translateX(-50%) translateZ(var(--fz,70px));filter:grayscale(.3) sepia(.2) brightness(.9) contrast(.97) drop-shadow(0 7px 5px #0009)}
+.std img.sh{transform:translateX(-50%) translate3d(0,22px,2px) scale(1.03);filter:brightness(0) blur(14px);opacity:.6}
+.std:before{content:'';position:absolute;left:50%;width:190px;margin-left:-95px;bottom:calc(var(--pb) + var(--ih) + 2.6svh);height:10px;border-radius:5px;background:linear-gradient(180deg,#8a6a30,#f0d595 42%,#6b5126);box-shadow:0 0 14px 2px #ffe9c4cc,0 30px 80px 22px #ffd9a08c;transform:translateZ(126px)}
+.std:after{content:'';position:absolute;left:50%;bottom:calc(var(--pb) + var(--ih) + 2.6svh + 2px);width:6px;height:126px;margin-left:-3px;background:linear-gradient(90deg,#57411d,#d9bb78 50%,#57411d);transform-origin:bottom;transform:rotateX(-90deg)}
+.std u{position:absolute;left:50%;bottom:var(--ph);width:var(--sw);margin-left:calc(var(--sw)/-2);height:var(--gp);transform:translateZ(var(--fz,70px));border-top:3px solid #b9975a;background:linear-gradient(90deg,#0000 calc(50% - 2px),#8a6a30 calc(50% - 2px),#e2c483 50%,#8a6a30 calc(50% + 2px),#0000 calc(50% + 2px))}
+.std u:before,.std u:after{content:'';position:absolute;top:0;width:3px;height:112%;background:#a8874c;transform-origin:top}
+.std u:before{left:6%;transform:rotate(24deg)}.std u:after{right:6%;transform:rotate(-24deg)}
+.std .pd{position:absolute;bottom:0;left:50%;width:var(--pw);margin-left:calc(var(--pw)/-2);height:var(--ph);background:linear-gradient(180deg,#3a2716,#1a110a 30%,#0d0805)}
+.std .pd.f{transform:translateZ(130px);box-shadow:inset 0 1px 0 #c9a86255}
+.std .pd.l{width:130px;transform-origin:left;transform:rotateY(-90deg);background:linear-gradient(180deg,#2b1c10,#0d0805)}
+.std .pd.r{width:130px;left:auto;right:50%;margin:0 calc(var(--pw)/-2) 0 0;transform-origin:right;transform:rotateY(90deg);background:linear-gradient(180deg,#2b1c10,#0d0805)}
+.std .pd.t{height:130px;bottom:var(--ph);transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(0deg,#4a3319,#241609)}
+.case .glow{position:absolute;left:-90%;right:-70%;top:-22svh;height:100svh;background:radial-gradient(30% 40% at 54% 30%,#ffdcaa5c,#f3d3a21c 46%,#f3d3a206 66%,transparent 80%);pointer-events:none;opacity:.14;will-change:opacity;transform:translateZ(-3px)}
+.go{display:block;margin-top:16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:0;will-change:opacity}
+.go:after{content:" →"}
+.endwall{position:absolute;left:50%;top:50%;width:calc(var(--w)*2);height:108svh;margin:-62svh 0 0 calc(var(--w)*-1);background:radial-gradient(36% 62% at 50% 42%,#ffdcaa48,#f3d3a21e 46%,#0000 78%),#0e0a07;display:grid;place-content:center;text-align:center}
+.endwall b{position:relative;justify-self:center;white-space:nowrap;font:400 clamp(80px,12vw,180px)/1 var(--serif);letter-spacing:.2em;color:#6f5029;text-shadow:0 1px 0 #6a4c27,0 2px 0 #5f4423,0 3px 0 #543c1f,0 4px 0 #49341b,0 5px 0 #3e2c17,0 6px 0 #332412,0 16px 16px #000d,0 30px 44px #000b}.endwall b:after{content:'VIC';position:absolute;left:0;right:0;top:0;text-align:center;background:linear-gradient(180deg,#fff3d8,#ecc48c 22%,#c2915a 62%,#8c653a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}.endwall:before{content:'';position:absolute;left:50%;width:min(46%,420px);transform:translateX(-50%);top:calc(50% - clamp(80px,12vw,180px)*.5 - 16px - 9svh);height:10px;border-radius:5px;background:linear-gradient(180deg,#8a6a30,#f0d595 42%,#6b5126);box-shadow:0 0 14px 2px #ffe9c4cc,0 30px 80px 22px #ffd9a08c}.endwall:after{content:'';position:absolute;left:calc(50% - 3px);top:calc(50% - clamp(80px,12vw,180px)*.5 - 16px - 13svh);width:6px;height:4.2svh;background:linear-gradient(90deg,#57411d,#d9bb78 50%,#57411d)}
+.endwall b{margin-right:-.2em;top:8svh}@media(max-width:760px){.endwall b{font-size:50px}}
+.endwall span{margin-top:18px;color:#b8aa98;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.niche{height:54svh;margin:0 14px;padding:4svh 0 3svh;position:relative;transform-style:preserve-3d;box-shadow:inset 0 -40px 60px #000b,inset 0 0 40px #0008,inset 0 0 0 1px #b8914e44,0 34px 46px -6px #000,0 70px 90px -20px #000c;background:linear-gradient(180deg,#ffe2b05e 0,#ffe2b022 28%,#0000 66%),repeating-linear-gradient(92deg,#fff0 0 2px,#ffffff07 2px 3px),repeating-linear-gradient(3deg,#0000 0 3px,#00000018 3px 4px),radial-gradient(95% 78% at 50% 12%,var(--v1,#2f7659) 0,var(--v2,#143a2b) 50%,var(--v3,#081711) 100%)}
+.vb .niche{--v1:#7d2233;--v2:#3d0f18;--v3:#17060a}.vn .niche{--v1:#2c4670;--v2:#142238;--v3:#080e18}.vs .niche{--v1:#8d7a5c;--v2:#4a3f2e;--v3:#1d1811}.incase .niche{--v1:#3b3a3c;--v2:#1c1c1e;--v3:#0b0b0c}
+.niche:before{content:"";position:absolute;left:14%;right:14%;top:-36px;height:10px;border-radius:5px;background:linear-gradient(180deg,#8a6a30,#f0d595 42%,#6b5126);box-shadow:0 0 14px 2px #ffe9c4cc,0 30px 80px 22px #ffd9a08c;transform:translateZ(96px)}
+.niche:after{content:"";position:absolute;left:50%;top:-31px;width:6px;height:96px;margin-left:-3px;background:linear-gradient(90deg,#57411d,#d9bb78 50%,#57411d);transform-origin:top;transform:rotateX(90deg)}
+.vio{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.vio img{max-height:100%;max-width:100%;transform:translateZ(var(--fz,34px));filter:drop-shadow(0 7px 5px #0009)}
+.vio img.sh{position:absolute;inset:0;margin:auto;transform:translate3d(0,34px,2px) scale(1.03);filter:brightness(0) blur(13px);opacity:.72}
+.niche .bx{position:absolute;background:linear-gradient(#1c120b,#0d0805);pointer-events:none}
+.niche .bx.l{left:0;top:0;bottom:0;width:66px;transform-origin:left;transform:rotateY(-90deg);background:linear-gradient(180deg,#2b1c10,#0d0805)}
+.niche .bx.r{right:0;top:0;bottom:0;width:66px;transform-origin:right;transform:rotateY(90deg);background:linear-gradient(180deg,#2b1c10,#0d0805)}
+.niche .bx.t{left:0;right:0;top:0;height:66px;transform-origin:top;transform:rotateX(90deg)}
+.niche .bx.b{left:0;right:0;bottom:0;height:66px;transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(0deg,#3d2a13,#1c1209)}
+.niche .glass{position:absolute;inset:-3px;transform:translateZ(66px);pointer-events:none;border:3px solid #3a2a17;outline:1px solid #c9a86255;outline-offset:-4px;background:linear-gradient(112deg,#0000 26%,#ffffff12 36%,#ffffff04 44%,#0000 52%,#0000 64%,#ffffff0b 70%,#0000 77%) -20px 0/170% 100% no-repeat,linear-gradient(#ffffff12,#ffffff00 34%)}
+.yr{display:block;font:300 clamp(44px,5vw,72px)/1 var(--serif);color:#f0c493;margin-top:26px}
+.niche.soon{color:#6f8478;font:italic 300 30px var(--serif)}
+.case h3{font-size:30px;margin-top:8px;text-shadow:0 2px 18px #000}
+.case .yr{text-shadow:0 2px 18px #000}
+.tag{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--lac);border-bottom:1px solid var(--lac);padding-bottom:3px}
+.case.dummy .vio img:not(.sh):not(.ex){filter:grayscale(.3) sepia(.2) brightness(.9) contrast(.97)}.case.dummy .glow{opacity:.36!important}
+.case.dummy h3{display:inline-block;font:400 10px/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#cdb07a;padding:8px 14px;margin-top:18px;border:1px solid #b8914e66;background:linear-gradient(180deg,#2a1d10,#150e08);box-shadow:0 2px 8px #000,inset 0 1px 0 #ffffff14;text-shadow:none}
+.case.dummy.bows .vio img:not(.sh){filter:brightness(.9) drop-shadow(0 5px 4px #0009)}
+.vio img.ex{position:absolute;inset:0;margin:auto;transform:translateZ(2px) translate(9px,13px);filter:brightness(0) blur(8px);opacity:.62}
+.gl{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:564/1700;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;transform:translateX(-50%) translateZ(34.6px);background:linear-gradient(100deg,#fff0 calc(var(--hl,50%) - 15%),#fff3d24d var(--hl,50%),#fff0 calc(var(--hl,50%) + 15%)),linear-gradient(90deg,#000000b8,#0000 26%,#0000 74%,#000000a8),linear-gradient(180deg,#ffffff1c,#0000 34%,#00000066)}
+.std .gl{top:auto;bottom:var(--pb);height:var(--ih);transform:translateX(-50%) translateZ(calc(var(--fz,70px) + .6px))}
+.rb{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%) translateZ(34px);transform-style:preserve-3d;pointer-events:none}.rb b{position:absolute;transform-origin:0 0}.std .rb{top:auto;bottom:var(--pb);height:var(--ih);transform:translateX(-50%) translateZ(var(--fz,70px))}.case:not(.near):not(.lying) .rb{display:none}.cello .std{--fz:106px}
+.cello.lying .std{--fz:98px;--iw:calc(var(--ih)*0.3318);--ph:25svh;--gp:0svh;--pw:calc(var(--ih)*1.06)}.lying .std u{display:none}
+.lying .std img{transform:translateX(-50%) translateY(calc((var(--ih) - var(--iw))/2)) translateZ(var(--fz,70px)) rotate(-90deg)}.lying .std img.sh{transform:translateX(-50%) translateY(calc((var(--ih) - var(--iw))/2)) translate3d(0,26px,2px) rotate(-90deg) scale(1.08);opacity:.35}
+.lying .std .gl{background:linear-gradient(100deg,#fff0 calc(var(--hl,50%) - 45%),#fff3d21f var(--hl,50%),#fff0 calc(var(--hl,50%) + 45%)),linear-gradient(90deg,#00000070,#0000 40%,#0000 80%,#ffffff0d);transform:translateX(-50%) translateY(calc((var(--ih) - var(--iw))/2)) translateZ(calc(var(--fz,70px) + .6px)) rotate(-90deg)}.lying .std .rb{transform:translateX(-50%) translateY(calc((var(--ih) - var(--iw))/2)) translateZ(var(--fz,70px)) rotate(-90deg)}
+.lying .std:before{bottom:calc(var(--pb) + var(--iw) + 7svh)}.lying .std:after{bottom:calc(var(--pb) + var(--iw) + 7svh + 2px)}
+.lying .std .pd{background:linear-gradient(180deg,#4a3420,#1a110a 12%,#0d0805)}
+.vio:before{content:'';position:absolute;left:50%;bottom:-.6%;width:9px;height:9px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,#b9975a 55%,#5a4420);transform:translateZ(46px);box-shadow:53px 0 0 -0.5px #b9975a,0 3px 4px #000c,53px 3px 4px #000c}
+.vio:after{content:'';position:absolute;left:50%;top:25%;width:26px;height:7px;margin-left:-13px;border-radius:4px;background:linear-gradient(180deg,#f0d595,#8a6a30);transform:translateZ(40px);box-shadow:0 2px 3px #000b}
+.bows .vio:before,.bows .vio:after{bottom:auto;top:15%;width:170px;height:10px;margin-left:-85px;border:0;border-radius:3px;background:linear-gradient(180deg,#5a4022,#2a1c0e);box-shadow:inset 0 1px 0 #c9a86288,0 3px 5px #000c;transform:translateZ(29px)}
+.bows .vio:after{top:auto;bottom:15%}
+.bows .vio img.b2{position:absolute;inset:0;margin:auto;transform:translate3d(-52px,0,34px) scaleY(.97)}.bows .vio img.b3{position:absolute;inset:0;margin:auto;transform:translate3d(52px,0,34px) scaleY(.94)}
+.bows .vio i.clip{position:absolute;left:50%;width:14px;height:16px;margin-left:-7px;border:2px solid #d9bb78;border-top:0;border-radius:0 0 6px 6px;transform:translateZ(38px);top:calc(15% - 4px)}.bows .vio i.clip.lo{top:auto;bottom:calc(15% - 2px)}
+.niche .hyg{position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#efe6d2 0 50%,#b9975a 56% 100%);box-shadow:0 2px 4px #000c;transform:translateZ(6px)}.niche .hyg:after{content:'';position:absolute;left:50%;top:50%;width:1px;height:8px;background:#5a1a12;transform-origin:top;transform:rotate(140deg)}
+.vio .vcase{position:absolute;left:50%;top:-3%;bottom:-3%;width:196px;margin-left:-98px;border:8px solid #17100b;border-radius:34px;background:radial-gradient(80% 60% at 50% 30%,#8a2436,#4a111d 60%,#22070d);box-shadow:0 0 0 1px #b8914e99,inset 0 0 0 2px #2a0a11,inset 0 0 34px #000b,0 14px 26px #000d;transform:translateZ(10px)}
+.vio .vcase:before,.vio .vcase:after{content:'';position:absolute;right:-15px;top:28%;width:11px;height:22px;border-radius:2px;background:linear-gradient(180deg,#f0d595,#8a6a30);box-shadow:0 2px 3px #000c}.vio .vcase:after{top:68%}
+.std .post{position:absolute;bottom:0;left:calc(50% - var(--pw)/2 - 46px);width:6px;height:13svh;background:linear-gradient(90deg,#57411d,#e2c483 50%,#57411d);transform:translateZ(185px)}
+.std .post.r{left:auto;right:calc(50% - var(--pw)/2 - 46px)}
+.std .post:before{content:'';position:absolute;left:-4px;top:-11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,#a8874c 60%,#4d3a18)}
+.std .post:after{content:'';position:absolute;left:-10px;bottom:-2px;width:26px;height:6px;border-radius:50%;background:#8a6a30;box-shadow:0 3px 5px #000c}
+.std .rope{position:absolute;left:calc(50% - var(--pw)/2 - 42px);right:calc(50% - var(--pw)/2 - 42px);bottom:7.4svh;height:5svh;border:0 solid #63131f;border-bottom-width:6px;border-radius:0 0 50% 50%/0 0 100% 100%;transform:translateZ(185px);filter:drop-shadow(0 3px 2px #000b)}
+.tag.off{color:#6d6157;border-color:#6d615755}
+
+/* зал Рокки */
+section.room{padding:16vh 6vw;max-width:1280px;margin:auto}
+.work{padding:20vh 6vw 12vh;max-width:1280px;margin:auto;text-align:center;position:relative;isolation:isolate}.work::before{content:'';position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:130vh;max-height:100%;transform:translateX(-50%);display:none;pointer-events:none}.work h2{font-size:clamp(34px,5vw,72px);margin:14px 0 22px}.work .lede{max-width:30em;margin:0 auto;color:#cfc4b5;font:300 clamp(20px,2vw,28px)/1.4 var(--serif)}
+.work ol{list-style:none;margin:9vh 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 36px;text-align:left}.work li{flex:0 0 calc((100% - 108px)/4);box-sizing:border-box;padding:30px 4px 46px;border-top:1px solid #f0c49350}.work li b{display:block;font:300 38px/1 var(--serif);color:#f0c493;margin-bottom:20px;letter-spacing:.06em}.work li h3{font:400 25px/1.2 var(--serif);margin:0 0 10px;color:var(--ink)}.work li p{color:#b9ad9d;font-size:15px;line-height:1.65}.work .fin{margin:9vh auto 0;max-width:26em;font:italic 300 clamp(22px,2.4vw,32px)/1.4 var(--serif);color:#eadbc0}
+@media(max-width:1100px){.work li{flex-basis:calc((100% - 36px)/2)}}@media(max-width:600px){.work{padding:14vh 6vw 8vh}.work li{flex-basis:100%;padding:26px 4px 30px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.room h2{font-size:clamp(36px,5vw,72px);margin:14px 0 26px}
+.room p+p{margin-top:16px}
+.room p{color:#cfc4b5}
+.room img{max-width:100%;display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;max-width:1280px;margin:auto;padding:14vh 6vw 4vh}
+.hero .door{padding:0;text-align:left}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin:36px 0 30px;padding-top:28px;border-top:1px solid #ffffff1c;align-items:baseline}
+.facts dt{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:0;font:400 22px/1.2 var(--serif);color:var(--ink)}
+.door p.path{color:var(--lac);letter-spacing:.28em}
+.back{display:inline-block;margin-top:22px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid #ffffff33;padding-bottom:3px}
+.back:hover{color:var(--ink)}
+.pair.one{grid-template-columns:minmax(0,220px)}
+.tag.sold{color:var(--mute);border-color:#ffffff33}
+.door{text-align:center;padding:20vh 6vw 4vh}.door b{display:block;font:300 clamp(90px,16vw,240px)/1 var(--serif);color:#f0c493}.door h2{font-size:clamp(34px,5vw,72px);margin:10px 0}.door p{color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.ph{width:100%;border-radius:2px;filter:drop-shadow(0 30px 50px #000)}
+.cut{max-height:86svh;margin:auto;filter:drop-shadow(0 30px 50px #000)}
+figure{position:relative}
+figcaption{font:italic 400 21px var(--serif);color:var(--mute);margin-top:14px;text-align:center}
+.note{display:flex;align-items:center;gap:14px;margin:26px 0;font:italic 400 23px/1.3 var(--serif)}
+.note:before{content:"";flex:0 0 54px;height:1px;background:var(--lac)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paper{background:#e9e1d2;padding:12px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+.price{text-align:center;padding:22vh 6vw;background:radial-gradient(45% 60% at 50% 50%,#32190c,transparent 70%)}
+.price h2{font-size:clamp(46px,8vw,110px);margin:18px 0 36px}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--lac);padding:17px 44px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;background:none;color:var(--ink);transition:background .5s}
+.btn:hover{background:var(--lac)}
+#hint{margin-top:18px;color:var(--mute);min-height:1.7em}
+footer{padding:60px 6vw;border-top:1px solid #ffffff12;text-align:center;color:var(--mute);font-size:13px}
+footer b{display:block;font:300 40px var(--serif);color:var(--ink);margin-bottom:10px}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:12vh;gap:4vh}.hero .cut{max-height:56svh}.hero .door{text-align:center}.facts{text-align:left}
+
+  header{padding:16px 20px}nav{gap:14px;letter-spacing:.14em;font-size:10px}nav .hide{display:none}
+  .lang{padding-left:14px;margin-left:0}.lmenu,.tmenu{position:fixed;top:54px;right:14px;max-width:calc(100vw - 28px);white-space:normal}.tmenu button,.lmenu button{text-align:left}
+  .doors i{display:none}
+  .two{grid-template-columns:1fr}
+  .wall .title{top:11svh;left:20px}
+  .niche{height:46svh}.case{margin-top:-29svh;--vn:39svh;--fl:75svh}.case .yr{margin-top:44px;font-size:40px}.case h3{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  .doors,.flash,.fwrap,.shop,.shade,.grade,.fog,.bloom,.trunk,#dust,.prog,.skip{display:none}
+  .born{background:radial-gradient(38% 65% at 50% 46%,#3b2415,#0b0807 75%)}
+  .scene{background-size:cover;background-position:center}
+  .story,.hall{height:auto}.hall{margin-top:0}.stage,.wall{position:static;height:auto}
+  .scene{position:static;opacity:1;min-height:100svh}
+  .wall{perspective:none;padding:140px 20px 60px}.wall:after,.floor,.ceil,.side,.bench,.cl,.wall .shell{display:none!important}.world{position:static;display:flex;flex-wrap:wrap;gap:50px;justify-content:center}.case{position:static;margin:0;opacity:1!important;transform:none!important}
+  .reveal{opacity:1;transform:none;transition:none}.line{animation:none}
+}
+@supports (background-image:image-set(url(a.avif) type("image/avif"))){.floor i{background-image:linear-gradient(90deg,#0009,#0000 30%,#0000 70%,#0009),linear-gradient(#0b080730,#0b080730),image-set(url(img/floor.avif) type("image/avif"),url(img/floor.jpg) type("image/jpeg"))}.side i{background-image:linear-gradient(#0b0807cc,#0b08078a 30%,#0b08077e 70%,#0b0807a2),image-set(url(img/wall.avif) type("image/avif"),url(img/wall.jpg) type("image/jpeg"))}.fwrap{background-image:image-set(url(img/forest-dark.avif) type("image/avif"),url(img/forest-dark.jpg) type("image/jpeg"))}.st:nth-child(2)::after{background-image:image-set(url(img/wood-wide.avif) type("image/avif"),url(img/wood-wide.jpg) type("image/jpeg"))}}
+@media(min-width:761px){.st:nth-child(2) i{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 20%,#000 80%,transparent 98%),linear-gradient(90deg,transparent 37%,#000 50%,#000 80%,transparent 98%);mask-image:linear-gradient(180deg,transparent 2%,#000 20%,#000 80%,transparent 98%),linear-gradient(90deg,transparent 37%,#000 50%,#000 80%,transparent 98%)}.st:nth-child(2)::after{-webkit-mask-image:linear-gradient(90deg,#000 66%,transparent 86%);mask-image:linear-gradient(90deg,#000 66%,transparent 86%)}}
+.dtx{top:36%;transform:translateY(-50%);z-index:0;text-shadow:0 2px 3px #000,0 0 26px #000,0 0 60px #000c}.dtx h2{font-size:clamp(28px,3.6vw,52px);margin:0;color:#eadbc0}@media(max-width:760px){.dtx{top:36%}.dtx h2{font-size:26px;max-width:6.5em;margin:0 auto}}.work h2,.work .fin{text-wrap:balance}.fex{position:absolute;left:50%;top:50%;--fh:min(240px,22svh);--fw:calc(var(--fh)*.413);width:var(--fw);height:var(--fh);margin:calc(46svh - var(--fh)) 0 0 calc(var(--fw)/-2);transform-style:preserve-3d;pointer-events:none}
+.fex b{position:absolute;inset:0;display:block;background:center bottom/contain no-repeat;transform-origin:70% 100%;transform:rotateY(-14deg);filter:brightness(.92) contrast(1.22) saturate(1.45)}
+.fex b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 38%,#ffe9b060 52%,#fff3 56%,#0000 66%,#0007 100%);-webkit-mask:var(--im) center bottom/contain no-repeat;mask:var(--im) center bottom/contain no-repeat}
+.fex .sh{position:absolute;left:10%;right:-22%;bottom:0;height:calc(var(--fw)*.8);background:radial-gradient(closest-side,#000c,#0000);transform-origin:bottom;transform:rotateX(90deg) translateY(50%)}
+.dtx{will-change:transform!important;transform-origin:50% 50%;display:flex;justify-content:center;margin-top:-52px}.dtx h2{font-size:calc(2.2*clamp(30px,4.6vw,66px))!important;white-space:nowrap;flex:none;margin-top:0!important}@media(max-width:760px){.dtx{margin-top:-64px}.dtx h2{font-size:59px!important;white-space:normal;max-width:6.5em!important}}.dtx{position:fixed;z-index:17;pointer-events:none;visibility:hidden;top:23%!important}.contact{min-height:78svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 80px;background:radial-gradient(40% 55% at 50% 50%,#2a160c,#0000 75%)}.contact h2{font-size:clamp(40px,6vw,84px);margin:14px 0 34px}.contact .mail{font:400 clamp(20px,2.4vw,30px)/1.2 var(--serif);color:#f0c493;text-decoration:none;border-bottom:1px solid #f0c49366;padding-bottom:6px}.contact p{margin-top:38px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}@media(min-width:761px){header{padding:24px 5vw}header b{font-size:31px}nav{font-size:12.5px;gap:32px}.snd svg{width:24px;height:28px}}
+@media(max-width:760px){header b{font-size:29px}.snd svg{width:23px;height:26px}}
+html.ink .st .lin+.lin{filter:brightness(1.35)}
+html.ink .born{text-shadow:0 2px 30px rgb(0 0 0/calc(var(--ik,0)*.8))}
+html.ink .born .yrs,html.ink .born .yrs b{font-weight:400}
+html.ink .born .yrs{color:color-mix(in srgb,#f0c493 calc(var(--ik,0)*100%),#1a100a)}
+html.ink .born .mk em{color:color-mix(in srgb,#f3ead9 calc(var(--ik,0)*100%),#1a100a)}
+html.ink .born .mk small,html.ink .born .eyebrow{color:color-mix(in srgb,#f0c493 calc(var(--ik,0)*100%),#7a3b1e);text-shadow:none;font-weight:500}
+html.ink .born p{color:color-mix(in srgb,#e2d8c8 calc(var(--ik,0)*100%),#2a1c12)}
+html.ink .dtx{text-shadow:0 2px 3px rgb(0 0 0/var(--ik,0)),0 0 26px rgb(0 0 0/var(--ik,0))}
+html.ink .dtx h2{color:color-mix(in srgb,#f1dcb8 calc(var(--ik,0)*100%),#1a100a)}
+.seam{width:2px;margin-left:-1px;background:linear-gradient(#0000,#ffe2b0 12%,#fff3da 50%,#ffe2b0 88%,#0000);box-shadow:0 0 12px 2px #ffd9a03a,0 0 40px 8px #ffc98016;will-change:opacity,transform}
+.shade.r{background:linear-gradient(285deg,#0b0807e6 0,#0b0807a0 26%,transparent 58%),linear-gradient(0deg,#0b080770,transparent 26%),linear-gradient(#0b080773,transparent 22%)}
+body{background:#1c1813}
+.wall.end{background:#1c1813}
+.wall .btm{position:absolute;left:0;right:0;bottom:-2px;height:calc(34svh + 2px);z-index:2;pointer-events:none;opacity:0;will-change:opacity;background:linear-gradient(#1c181300,#1c1813b0 55%,#1c1813 92%)}
+.vce.k{left:0;top:0;width:100%;height:100%}
+.vce.c{left:50%;transform:translate(-50%,-50%);font-size:clamp(24px,2.8vw,40px);letter-spacing:.5em;text-indent:.5em;color:#1c140c}
+.vce{position:fixed;z-index:16;pointer-events:none;visibility:hidden;opacity:0;white-space:nowrap;font:500 20px/1 var(--serif);color:#120a05;will-change:opacity}
+
+header:before{content:'';position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(#1c1813 0,#1c1813f2 50%,#1c181300)}
+header.low:before{opacity:1}
+section.room{padding:8vh 6vw}
+.room .cut{max-height:70svh}
+.hero{padding:11vh 6vw 3vh}
+.price{padding:13vh 6vw}
+.contact{min-height:62svh}
+@media(max-width:760px){section.room{padding:6vh 6vw}.room .cut{max-height:54svh}.hero{padding-top:11vh}.two{gap:4vh}.price{padding:10vh 6vw}}
+.line{width:16px;height:46px;margin:40px auto 0;border:0;transform:none;opacity:.8;position:relative}
+.line:before,.line:after{content:'';position:absolute;animation:nudge 2.8s ease-in-out infinite}
+.line:before{left:50%;top:0;bottom:3px;width:1px;margin-left:-.5px;background:linear-gradient(#e8b98a00,#e8b98a)}
+.line:after{left:50%;bottom:3px;width:9px;height:9px;margin-left:-5px;border-right:1px solid #e8b98a;border-bottom:1px solid #e8b98a;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.line:before,.line:after{animation:none}}
+</style>
+<script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="IMG"&&/\.avif$/.test(i.src)&&!i._fb){i._fb=1;i.src=i.src.replace(/\.avif$/,".png")}},true)</script>
+</head>
+<body>
+<div class="gate" id="gate"><div><b>VIC</b><button class="gbtn" data-snd="1" type="button">Войти со звуком</button><button class="glnk" data-snd="0" type="button">Войти без звука</button><span class="lang glang"><button class="lcur" type="button">EN</button><span class="lmenu"><button data-l="en">English</button><button data-l="it">Italiano</button><button data-l="de">Deutsch</button><button data-l="zh">中文</button><button data-l="ru">Русский</button></span></span></div></div>
+<audio id="snd" src="audio/violin.m4a" loop preload="none"></audio>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="eng" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h"/><feComposite in="h" in2="SourceAlpha" operator="in" result="hm"/><feGaussianBlur in="hm" stdDeviation="1.1" result="hb"/><feDiffuseLighting in="hb" surfaceScale="5" diffuseConstant="1.15" lighting-color="#4a3420" result="lit"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting><feComposite in="lit" in2="SourceAlpha" operator="in"/></filter></svg>
+<div class="doors" id="doors"><div class="dw"><canvas class="dc"></canvas></div></div><div class="dtx"><h2>Из мастерской — в галерею</h2></div><u class="seam"></u>
+<header>
+  <a href="#top"><b>VIC</b></a>
+  <nav><a href="#gallery">Галерея</a><a class="hide" href="#work">Подход</a><a href="#contact">Контакты</a><span class="trk"><button class="snd" id="sndbtn" type="button" aria-label="Sound"><svg viewBox="2 0 26 44" preserveAspectRatio="none" aria-hidden="true"><path d="M7.8 38.6c0 1.6 1.3 2.9 3.1 2.9 2.3 0 4.1-1.6 4.1-4.5V9c0-4 1.6-6.6 3.6-8 1.6 2 2 5.4 0 8.6C15.5 14 7 17.5 7 25c0 4.4 3.6 7.5 8 7.5s8-3 8-7c0-3.6-3-6.3-6.6-6.3-3.2 0-5.6 2.4-5.6 5.3 0 2.4 1.8 4.2 4.2 4.5"/><circle cx="8.6" cy="38" r="1.3" fill="currentColor" stroke="none"/><path class="sx" d="M3.5 40.5L26.5 5.5"/></svg></button></span><span class="lang"><button class="lcur" type="button">EN</button><span class="lmenu"><button data-l="en">English</button><button data-l="it">Italiano</button><button data-l="de">Deutsch</button><button data-l="zh">中文</button><button data-l="ru">Русский</button></span></span></nav>
+</header>
+
+<div class="story" id="top">
+  <div class="stage" id="story">
+    <div class="fwrap"><canvas id="forest"></canvas><div class="fdim"></div><div class="cam"><div class="rays"></div><div class="sun"></div><div class="spot"></div></div></div>
+    <div class="shop"><div class="tilt"><div class="strip"></div><div class="fg"></div></div></div>
+    <div class="shade"></div>
+    <div class="grade"></div>
+    <div class="fog"><i></i><i></i></div>
+    <div class="trunk l"></div><div class="trunk r"></div>
+    <canvas id="dust"></canvas>
+    <div class="bloom"></div>
+    <div class="flash"></div>
+    <div class="iris"></div><div class="orb"></div>
+    <div class="blk"></div>
+    <div class="scene" data-bg="forest-dark"><span class="eyebrow">VIC · Коллекция скрипичных инструментов</span><h1>Рождение звука</h1><p>Путь скрипки в галерею начинается в лесу</p><div class="line"></div></div>
+    <div class="scene low" data-bg="forest-dark"><span class="eyebrow">I · Лес</span><h2>Всё начинается с дерева</h2><p>Ель — для верхней деки.<br>Клён — для нижней, обечаек и шейки.</p></div>
+    <div class="scene low rt" data-bg="lamp" data-bk="wood-wide"><span class="eyebrow">II · Мастерская</span><h2>Дерево ждёт</h2><p>Ель и клён сохнут годами, прежде чем мастер возьмёт их в руки.</p></div>
+    <div class="scene low" data-bg="arching"><span class="eyebrow">Мастерская · Дека</span><h2>Своды</h2><p>Свод вырезают вручную. Толщина деки — считаные миллиметры.</p></div>
+    <div class="scene low" data-bg="fholes"><span class="eyebrow">Мастерская · Голос</span><h2>Эфы</h2><p>Через них скрипка дышит и звучит.</p></div>
+    <div class="scene low" data-bg="carve"><span class="eyebrow">Мастерская · Головка</span><h2>Завиток</h2><p>Почерк мастера, по которому его узнают.</p></div>
+    <div class="scene low rt" data-bg="varnish-soft"><span class="eyebrow">Мастерская</span><h2>Лак</h2><p>Слой за слоем. У каждого мастера — свой рецепт и свой цвет.</p></div>
+    <div class="scene low" data-bg="label"><span class="eyebrow">История</span><h2>Вглубь</h2><p>Загляните внутрь — там начинается история.</p></div>
+    <div class="scene born"><img loading="lazy" decoding="async" src="img/front.avif" alt="Скрипка из коллекции VIC"><span class="eyebrow">История</span><div class="yrs"><i><b>1565</b><b>1564</b><b>1563</b></i></div><div class="mk" data-m="1564|Andrea Amati|«Charles IX» · Cremona;1610|Giovanni Paolo Maggini|Brescia;1649|Nicolò Amati|«Alard» · Cremona|4;1660|Jacob Stainer|Absam;1670|Francesco Rugeri|Cremona;1676|Andrea Guarneri|Cremona;1679|Antonio Stradivari|«Hellier» · Cremona;1716|Antonio Stradivari|«Messiah» · Cremona|4;1721|Antonio Stradivari|«Lady Blunt» · Cremona;1725|Matteo Goffriller|Venezia;1733|Carlo Bergonzi|«Kreisler» · Cremona;1739|Domenico Montagnana|Venezia;1741|Giuseppe Guarneri «del Gesù»|«Vieuxtemps» · Cremona;1743|Giuseppe Guarneri «del Gesù»|«Il Cannone» · Cremona|4;1750|Pietro Guarneri|Venezia;1760|Carlo Ferdinando Landolfi|Milano;1775|G. B. Guadagnini|Torino|4;1790|Lorenzo Storioni|Cremona;1810|Nicolas Lupot|Paris;1830|Giovanni Francesco Pressenda|Torino|4;1850|Giuseppe Rocca|Torino;1860|Jean-Baptiste Vuillaume|Paris|4;1880|Enrico Rocca|Genova;1900|Stefano Scarampella|Mantova|4;1910|Leandro Bisiach|Milano;1925|Annibale Fagnola|Torino|4;1935|Giuseppe Ornati|Milano;1950|Ansaldo Poggi|Bologna|4;1960|Ferdinando Garimberti|Milano;1979|Sesto Rocchi|«Habeneck» · Cremona|5;1995|Gio Batta Morassi|Cremona|5;2005|Simeone Morassi|Cremona|5;2026|Andrea Schudtz|«Alpha» · Cremona|16"><em>Andrea Amati</em><small>«Charles IX» · Cremona</small></div><p>Для нас главное в инструменте — его история.<br>С неё начинается каждый выбор VIC.</p></div>
+    <a class="skip" href="#gallery">Сразу в галерею</a>
+    <div class="prog"></div>
+  </div>
+</div>
+
+<div class="hall" id="gallery">
+  <div class="wall">
+    <div class="title"><span class="eyebrow">Галерея</span><h2>Инструменты VIC</h2></div><i class="btm"></i>
+    <canvas class="shell"></canvas><div class="world">
+      <div class="floor"></div><div class="ceil"></div><div class="side l"></div><div class="side r"></div>
+      <a class="case" href="#rocchi"><div class="niche"><img decoding="async" src="img/v-rocchi.avif" alt="Sesto Rocchi, 1979"></div><b class="yr">1979</b><h3>Sesto Rocchi</h3><span class="tag">«Habeneck» · В продаже</span><span class="go">Посмотреть инструмент</span></a>
+      <a class="case" href="#alpha"><div class="niche"><img decoding="async" src="img/v-alpha.avif" alt="Alpha, Andrea Schudtz, 2026"></div><b class="yr">2026</b><h3>Andrea Schudtz</h3><span class="tag">«Alpha»</span><span class="go">Посмотреть инструмент</span></a>
+      <div class="case dummy vb"><div class="niche"><img decoding="async" src="img/v-rocchi-back.avif" alt=""></div><h3>Скоро в коллекции</h3></div>
+      <div class="case dummy free viola"><div class="std"><img decoding="async" class="sh" src="img/v-rocchi.avif" alt=""><img decoding="async" src="img/v-rocchi.avif" alt=""><u></u><i class="pd f"></i><i class="pd l"></i><i class="pd r"></i><i class="pd t"></i></div></div>
+      <div class="case dummy bows vn"><div class="niche"><img decoding="async" src="img/bow-lazzarato.png" alt=""></div><h3>Скоро в коллекции</h3></div>
+      <div class="case dummy free cello"><div class="std"><img decoding="async" class="sh" src="img/v-rocchi.avif" alt=""><img decoding="async" src="img/v-rocchi.avif" alt=""><u></u><i class="pd f"></i><i class="pd l"></i><i class="pd r"></i><i class="pd t"></i></div></div>
+      <div class="case dummy vs"><div class="niche"><img decoding="async" src="img/v-alpha-back.avif" alt=""></div><h3>Скоро в коллекции</h3></div>
+      <div class="case dummy incase"><div class="niche"><img decoding="async" src="img/v-rocchi.avif" alt=""></div><h3>Скоро в коллекции</h3></div>
+      <div class="case dummy free cello lying"><div class="std"><img decoding="async" class="sh" src="img/v-rocchi.avif" alt=""><img decoding="async" src="img/v-rocchi.avif" alt=""><u></u><i class="pd f"></i><i class="pd l"></i><i class="pd r"></i><i class="pd t"></i></div></div>
+      <div class="endwall"><b>VIC</b></div>
+    </div>
+  </div>
+</div>
+
+<section class="work" id="work">
+  <div class="reveal"><span class="eyebrow">Подход VIC</span><h2>Мы не просто храним инструменты. С каждым из них мы работаем.</h2></div>
+  <ol><li class="reveal"><b>I</b><h3>Отбор</h3><p>Каждый инструмент мы выбираем за его историю: мастер, год, путь от мастерской до наших дней.</p></li><li class="reveal"><b>II</b><h3>Экспертиза</h3><p>Состояние, сохранность и происхождение инструмента оценивают эксперты.</p></li><li class="reveal"><b>III</b><h3>Проверка подлинности</h3><p>Мы проверяем подлинность и самого инструмента, и его сертификата.</p></li><li class="reveal"><b>IV</b><h3>Дендрохронология</h3><p>По годичным кольцам ели определяют, когда росло дерево верхней деки, и сверяют с датой на этикетке.</p></li><li class="reveal"><b>V</b><h3>Аукционы</h3><p>Мы участвуем в аукционах скрипичных инструментов: покупаем и продаём.</p></li><li class="reveal"><b>VI</b><h3>Жизнь на сцене</h3><p>Мы передаём инструменты в аренду известным скрипачам, консерваториям, филармониям и музеям. Скрипка должна звучать.</p></li><li class="reveal"><b>VII</b><h3>Выставки</h3><p>Мы участвуем в международных выставках и показываем на них инструменты коллекции.</p></li><li class="reveal"><b>VIII</b><h3>Публикации</h3><p>Об инструментах VIC пишут профильные издания.</p></li></ol>
+  <p class="fin reveal">Так инструмент обретает подтверждённую историю, документы и признание.</p>
+</section>
+
+<main id="rocchi">
+  <section class="hero"><figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/front.avif" alt="Sesto Rocchi, 1979"></figure><div class="door reveal"><b>1979</b><h2>Sesto Rocchi</h2><p>«Habeneck» · Кремона</p><dl class="facts"><dt>Мастер</dt><dd>Sesto Rocchi · 1909–1991</dd><dt>Год</dt><dd>1979</dd><dt>Место</dt><dd>Кремона</dd><dt>Модель</dt><dd>«Stradivari 1715»</dd><dt>Надпись</dt><dd>F. Habeneck</dd></dl><p class="path">Из леса — в мастерскую — в галерею</p><a class="back" href="#gallery">Вернуться в галерею</a></div></section>
+  <section class="room two">
+    <div class="reveal">
+      <span class="eyebrow">Мастер</span>
+      <h2>Сесто Рокки<br>1909–1991</h2>
+      <p>Обучался у Гаэтано Сгаработто в Пармской консерватории, позднее у Леандро Бизьяка в Милане.</p>
+      <p>Президент Ассоциации итальянских скрипичных мастеров, член жюри кремонского конкурса имени Антонио Страдивари. В 1980 году город Генуя назначил его хранителем скрипки Паганини «Иль Канноне».</p>
+    </div>
+    <figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/scroll.avif" alt="Завиток"><figcaption>Завиток</figcaption></figure>
+  </section>
+
+  <section class="room two">
+    <figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/back.avif" alt="Нижняя дека"><figcaption>Нижняя дека</figcaption></figure>
+    <div class="reveal">
+      <span class="eyebrow">Эта скрипка</span>
+      <h2>Модель «Stradivari 1715»</h2>
+      <p>1979 год — поздний период мастера, который коллекционеры ценят больше всего.</p>
+      <div class="note">Клён: ровные горизонтальные завитки через оба нижних полукружия</div>
+      <div class="note">Обечайки из той же породы дерева</div>
+      <div class="note">Большой кремонский образец</div>
+    </div>
+  </section>
+
+  <section class="room two">
+    <div class="reveal">
+      <span class="eyebrow">Надпись мастера</span>
+      <h2>F. Habeneck</h2>
+      <p>Поверх печатного ярлыка рукой самого Рокки. Это имя указывает на скрипку «Абенек» Антонио Страдивари, 1734 года.</p>
+      <p>Франсуа-Антуан Абенек (1781–1849), дирижёр Парижской оперы, играл на ней двадцать пять лет и познакомил Францию с симфониями Бетховена. Сегодня инструмент хранится в Королевской академии музыки в Лондоне.</p>
+    </div>
+    <figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/habeneck.jpg" alt="Франсуа-Антуан Абенек"><figcaption>Франсуа-Антуан Абенек</figcaption></figure>
+  </section>
+
+  <section class="room two">
+    <div class="pair reveal"><img loading="lazy" decoding="async" src="img/f1.jpg" alt="Надпись внутри скрипки, левая эфа"><img loading="lazy" decoding="async" src="img/f2.jpg" alt="Надпись внутри скрипки, правая эфа"></div>
+    <div class="reveal">
+      <span class="eyebrow">Внутри</span>
+      <h2>Подпись и год</h2>
+      <p>Через эфы видны надписи с именем мастера и годом.</p>
+    </div>
+  </section>
+
+  <section class="room two">
+    <div class="reveal">
+      <span class="eyebrow">Провенанс</span>
+      <h2>Кремона, 1996</h2>
+      <p>Модель «Stradivari 1715» значится в официальном списке произведений ретроспективы Рокки в Палаццо Фодри.</p>
+      <p>По словам частного коллекционера, у которого приобретена скрипка, она звучала на «Фестивале Сесто Рокки» в Сан-Поло-д’Энца.</p>
+      <p>Официальный сертификат подлинности будет предоставлен при окончательном приобретении.</p>
+    </div>
+    <figure class="reveal paper"><img loading="lazy" decoding="async" src="img/list1996.jpg" alt="Список инструментов ретроспективы 1996 года"></figure>
+  </section>
+
+  <div class="price" id="ask">
+    <span class="eyebrow">Sesto Rocchi · Cremona 1979</span>
+    <h2>Цена по запросу</h2>
+    <button class="btn" type="button">Договориться о просмотре</button>
+    <p id="hint"></p>
+  </div>
+</main>
+
+<main id="alpha">
+  <section class="hero"><figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/alpha-front.avif" alt="Alpha, Andrea Schudtz, 2026"></figure><div class="door reveal"><b>2026</b><h2>Andrea Schudtz</h2><p>«Alpha» · Кремона</p><dl class="facts"><dt>Мастер</dt><dd>Andrea Schudtz · 1973</dd><dt>Год</dt><dd>2026</dd><dt>Место</dt><dd>Кремона</dd><dt>Знак</dt><dd>α из золота</dd></dl><p class="path">Из леса — в мастерскую — в галерею</p><a class="back b2" href="#gallery">Вернуться в галерею</a></div></section>
+  <section class="room two">
+    <figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/alpha-back.avif" alt="Alpha, нижняя дека"><figcaption>Нижняя дека — волнистый клён</figcaption></figure>
+    <div class="reveal">
+      <span class="eyebrow">Эта скрипка</span>
+      <h2>Alpha</h2>
+      <p>Сделана в Кремоне в 2026 году, целиком рукой Андреа Шудца, по принципам кремонской школы — с опорой на формы Страдивари, Гварнери дель Джезу и Амати.</p>
+      <div class="note">На этой скрипке играл Вадим Репин</div>
+      <div class="note">Альфа — первая буква, начало</div>
+      <button class="listen" type="button" onclick="playAlpha()"><i>♪</i><span>Послушать Alpha</span></button>
+    </div>
+  </section>
+  <section class="room two" id="alpha3d">
+    <div class="reveal">
+      <span class="eyebrow">3D-модель</span>
+      <h2>Alpha со всех сторон</h2>
+      <p>Мы готовим трёхмерную модель этой скрипки: её можно будет повернуть, приблизить и рассмотреть деки, обечайки и завиток так, как если бы инструмент был у вас в руках.</p>
+      <div class="note">Скоро на этой странице</div>
+    </div>
+    <figure class="reveal"><img loading="lazy" decoding="async" class="cut" src="img/alpha-front.avif" alt="Alpha"><figcaption>Скоро — в 3D</figcaption></figure>
+  </section>
+  <section class="room two">
+    <div class="reveal">
+      <span class="eyebrow">Знак</span>
+      <h2>α из золота</h2>
+      <p>Имя скрипки не напечатано, а инкрустировано: маленькая золотая α врезана в пятку шейки и тонирована в цвет лака.</p>
+      <div class="pair one"><figure><img loading="lazy" decoding="async" class="cut" src="img/alpha-scroll.avif" alt="Завиток"><figcaption>Завиток</figcaption></figure></div>
+    </div>
+    <figure class="reveal"><img loading="lazy" decoding="async" class="ph" src="img/alpha-mark.jpg" alt="Знак α"><figcaption>Знак α</figcaption></figure>
+  </section>
+  <section class="room two">
+    <div class="reveal">
+      <span class="eyebrow">Мастер</span>
+      <h2>Андреа Шудц<br>р. 1973</h2>
+      <p>Вырос в мастерской отца, Павла Шудца, мастера Большого театра в Москве. В 1995 году окончил Международную школу скрипичного мастерства в Кремоне, с 1998 года работает в собственной мастерской в Кремоне.</p>
+    </div>
+    <div class="reveal">
+      <div class="note">1994 · Конкурс имени Чайковского, Москва — 5-е место, скрипка; приз за лучший звук</div>
+      <div class="note">1990 · Конкурс имени Чайковского — 5-е место, виолончель; приз самому молодому участнику</div>
+      <div class="note">Дипломы конкурсов в Праге, Бавено, Париже и VSA (США)</div>
+    </div>
+  </section>
+  <div class="price">
+    <span class="eyebrow">Andrea Schudtz · Cremona 2026</span>
+    <h2>Цена по запросу</h2>
+    <a class="btn" href="mailto:info@vicviolins.com">Договориться о просмотре</a>
+    <p style="margin-top:22px"><a href="mailto:info@vicviolins.com">info@vicviolins.com</a></p>
+  </div>
+</main>
+
+<section class="contact" id="contact"><span class="eyebrow">Контакты</span><h2>Напишите нам</h2><a class="mail" href="mailto:info@vicviolins.com">info@vicviolins.com</a><p>Компания зарегистрирована в Гонконге</p></section>
+<footer><b>VIC</b><span>Коллекция скрипичных инструментов</span><br><span class="hk">Компания зарегистрирована в Гонконге</span> · <a href="mailto:info@vicviolins.com">info@vicviolins.com</a><br>Сцены леса и мастерской — художественные изображения. Этапы показаны по традиционной кремонской технологии.<br><span class="cr">Фото огнетушителя в галерее: Firetech117, Wikimedia Commons, CC BY-SA 3.0, изменено.</span></footer>
+
+<script>
+const beats=[...document.querySelectorAll('.scene')],story=document.querySelector('.story'),stage=document.querySelector('.stage'),
+      hall=document.querySelector('.hall'),world=document.querySelector('.world'),cases=[...document.querySelectorAll('.case')],
+      calm=matchMedia('(prefers-reduced-motion: reduce)').matches,q=x=>document.querySelector(x),
+      fwrap=q('.fwrap'),cam=q('.cam'),sun=q('.sun'),rays=q('.rays'),spot=q('.spot'),fdim=q('.fdim'),grade=q('.grade'),fog=q('.fog'),bloom=q('.bloom'),flash=q('.flash'),
+      tl=q('.trunk.l'),tr=q('.trunk.r'),shop=q('.shop'),tilt=q('.tilt'),strip=q('.strip'),fg=q('.fg'),shade=q('.shade'),
+      prog=q('.prog'),skip=q('.skip'),fc=q('#forest'),cv=q('#dust'),cx=cv.getContext('2d');
+const TURN=22,clamp=v=>Math.min(1,Math.max(0,v)),N=beats.length-1,F0=2; // F0 — первая сцена мастерской
+// по лесу идём дольше: у первых сцен больше прокрутки
+{const dv=new URLSearchParams(location.search).get('door');document.getElementById('doors').classList.add('da');{const av=window.CSS&&CSS.supports('background-image','image-set(url(a.avif) type("image/avif"))'),c=document.querySelector('.doors .dc'),x=c.getContext('2d'),im=[0,1].map(k=>{const e=new Image();e.onerror=()=>{if(!e._j){e._j=1;e.src=`img/gd-${k?'b':'a'}.jpg`}};e.onload=()=>{window.DOOR.l=-1};e.src=`img/gd-${k?'b':'a'}.${av?'avif':'jpg'}`;return e});
+  // дверь рисуется на холсте: две половинки сжимаются к петлям и темнеют
+  window.DOOR=(e,cw=0)=>{const W=c.clientWidth,H=c.clientHeight,dp=Math.min(1.5,devicePixelRatio||1),key=Math.round(e*2000)+W*7+H*13+Math.round(cw*2000)*31;if(DOOR.l===key)return;DOOR.l=key;if(c.width!=Math.round(W*dp)||c.height!=Math.round(H*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}
+    const dW=Math.max(W,H*16/9),dH=Math.max(H,W*9/16),sc=1+e*.1,hw=W/2,ow=Math.round(hw*dp),oh=Math.round(dH*dp);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+    // каждая створка — отдельная заготовка (дерево + тиснение), её рисуем полосками в перспективе: край у петель остаётся на месте, свободный край уходит вглубь и становится ниже
+    const L=DOOR.L||(DOOR.L=[document.createElement('canvas'),document.createElement('canvas')]),rk=ow+'x'+oh+(document.fonts&&document.fonts.check('500 20px "Cormorant Garamond"')?'f':'')+(im[0].complete&&im[0].naturalWidth?1:0)+(im[1].complete&&im[1].naturalWidth?1:0);
+    if(DOOR.rk!==rk){DOOR.rk=rk;for(let n=0;n<2;n++){const o=L[n],g=im[n];o.width=ow;o.height=oh;o._ok=0;if(!g.complete||!g.naturalWidth)continue;const q=o.getContext('2d'),sw=g.naturalWidth*hw/(dW/2),sx=n?0:g.naturalWidth-sw;q.setTransform(dp,0,0,dp,0,0);q.drawImage(g,sx,0,sw,g.naturalHeight,0,0,hw+.5,dH);
+      const fs=Math.min(dH*.042,hw*.105),off=Math.min(dW*.237,hw*.62);q.font=`500 ${fs}px "Cormorant Garamond",serif`;q.textAlign='center';q.textBaseline='middle';try{q.letterSpacing=fs*.5+'px'}catch(_){}const tx=n?off:hw-off,ty=dH/2+dH*.124;{const tt=n?'VIC':'2026',gg=q.createLinearGradient(0,ty-fs*.5,0,ty+fs*.5);gg.addColorStop(0,'#f3dca6');gg.addColorStop(.45,'#d2aa66');gg.addColorStop(1,'#8f6a34');q.globalAlpha=.85;q.fillStyle='#000';q.fillText(tt,tx+.6,ty+1.6);q.globalAlpha=1;q.fillStyle=gg;q.fillText(tt,tx,ty)}o._ok=1}}
+    // геометрия как в галерее: взгляд на высоте середины экрана, пол на 46% высоты ниже, верх двери выше кадра; створка стоит на полу и поворачивается на петлях
+    const th=e*1.5708,dz=cw*.86*900,cs=Math.cos(th),sn=Math.sin(th),d=900,S=e>0?Math.min(240,Math.ceil(hw*dp/3)):1,dn=.46*H,up=Math.max(1.06*H,dH)-dn;x.setTransform(dp*sc,0,0,dp*sc,dp*(W/2)*(1-sc),dp*(H/2)*(1-sc));x.imageSmoothingQuality='high';
+    if(e<.15){const y0=H/2+dn-3,G=x.createLinearGradient(0,y0,0,y0+.09*H);G.addColorStop(0,'#000');G.addColorStop(.3,'#0d0806');G.addColorStop(1,'#2e1f14');x.globalAlpha=1-e/.15;x.fillStyle=G;x.fillRect(-.1*W,y0,1.2*W,.3*H)}
+    for(let n=0;n<2;n++){const o=L[n];if(!o._ok)continue;const pr=t=>{const z=Math.max(d-dz+t*hw*sn,1),f=d/z;return[(-hw+t*hw*cs)*f*(1+.5*cw),f,z]};
+      for(let i=0;i<S;i++){const t0=i/S,t1=(i+1)/S,A=pr(t0),B=pr(t1);if(A[2]<.1*d||W/2+B[0]<-.2*W)continue;const f=(A[1]+B[1])/2,g=Math.max(1.5,.0045*H*f),yT=H/2-up*f,yB=H/2+dn*f-g,xa=n?W/2-B[0]:W/2+A[0],xb=n?W/2-A[0]:W/2+B[0],sx=n?ow*(1-t1):ow*t0,w=xb-xa+.7;
+        x.globalAlpha=1;x.drawImage(o,sx,0,ow/S,oh,xa,yT,w,yB-yT);
+        if(e>0){x.globalAlpha=Math.min(.82,e*(.3+.5*(t0+t1)/2));x.fillStyle='#000';x.fillRect(xa,yT,w,yB-yT)}
+        const G=x.createLinearGradient(0,yB,0,yB+g*7);G.addColorStop(0,'rgba(0,0,0,.97)');G.addColorStop(.16,'rgba(0,0,0,.9)');G.addColorStop(.3,'rgba(0,0,0,.4)');G.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=1;x.fillStyle=G;x.fillRect(xa,yB,w,g*7)}}
+    x.globalAlpha=1}}}
+const WT=beats.slice(1).map((_,i)=>i<2?2:i<3?5.2:i==N-1?5.6:1.65),CUM=WT.reduce((a,w)=>(a.push(a[a.length-1]+w),a),[0]);
+const beatOf=f=>{const x=f*CUM[N];let i=0;while(i<N-1&&x>CUM[i+1])i++;return i+(x-CUM[i])/WT[i]};
+// камера в лесу: сцена, точка кадра (x,y), приближение
+const KEY=[[0,.615,.455,1.3],[1,.6,.47,1.5],[2.25,.575,.49,1.95]];
+function camAt(s){let i=0;while(i<KEY.length-2&&s>KEY[i+1][0])i++;const a=KEY[i],b=KEY[i+1];let t=clamp((s-a[0])/(b[0]-a[0]));t=(t+t*t*(3-2*t))/2;
+  return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]*Math.pow(b[3]/a[3],t)]}
+const AVS=window.CSS&&CSS.supports('background-image','image-set(url(a.avif) type("image/avif"))'),BGI=n=>AVS?`image-set(url(img/${n}.avif) type("image/avif"),url(img/${n}.jpg) type("image/jpeg"))`:`url(img/${n}.jpg)`;
+const fim=new Image();fim.onerror=()=>{fim.onerror=null;fim.src='img/forest-hd.jpg'};fim.src='img/forest-hd.avif';
+// лес с глубиной: тёмное и нижнее — ближе, светлая дымка — дальше; ближнее идёт мимо камеры быстрее
+let gl=null,fx=null,U={};
+try{gl=fc.getContext('webgl',{antialias:false})}catch(e){}
+if(gl){
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pg=gl.createProgram();
+  gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D I,D;uniform vec2 c,k,m;uniform float z,a;varying vec2 v;void main(){vec2 p=(v-.5)*k/z;float n=texture2D(D,c+p).r;n=smoothstep(0.,1.,texture2D(D,c+p/(1.+a*n)).r);vec2 q=clamp(c+p/(1.+a*n)+m*n/z,0.,1.);vec3 o=texture2D(I,q).rgb;vec2 t=vec2(.00042,.00075);vec3 b=(texture2D(I,q+vec2(t.x,0.)).rgb+texture2D(I,q-vec2(t.x,0.)).rgb+texture2D(I,q+vec2(0.,t.y)).rgb+texture2D(I,q-vec2(0.,t.y)).rgb)*.25;gl_FragColor=vec4(o+(o-b)*1.15,1.);}'));
+  gl.linkProgram(pg);gl.useProgram(pg);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pg,0,'a');gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  'IDckmza'.split('').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+  const tex=(unit,src)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+    for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)};
+  fim.onload=()=>{
+    const w=16,h=9,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(fim,0,0,w,h);
+    const d=x.getImageData(0,0,w,h);
+    for(let i=0;i<w*h;i++){const l=(d.data[i*4]*.3+d.data[i*4+1]*.6+d.data[i*4+2]*.1)/255,yy=(Math.floor(i/w)+.5)/h,xx=(i%w+.5)/w,r=Math.hypot((xx-.6)*1.5,yy-.42),n=clamp(.75*clamp(r*1.7-.08)+.25*clamp(1-l*4)+Math.max(0,yy-.6)*.6)*255;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=n;d.data[i*4+3]=255}
+    x.putImageData(d,0,0);window.FD=d.data;tex(1,c);tex(0,fim);gl.uniform1i(U.I,0);gl.uniform1i(U.D,1);U.ok=1};
+}else fx=fc.getContext('2d');
+if(calm)beats.forEach(el=>{if(el.dataset.bg)el.style.backgroundImage=`linear-gradient(#0b080780,#0b0807a6),${BGI(el.dataset.bg)}`});
+// станции мастерской и передний план между ними
+const FGK=1.6,sts=calm?[]:beats.slice(F0).map(b=>{
+  const e=document.createElement('div');e.className='st';e._L=[.5,.42,.3];
+  if(b.dataset.bg){const li=new Image();li.onload=()=>{const c=document.createElement('canvas');c.width=32;c.height=18;const x=c.getContext('2d');x.drawImage(li,0,0,32,18);const q=x.getImageData(0,0,32,18).data,ws=[];let sw=0,sx=0,sy=0;
+      for(let n=0;n<576;n++){const l=(q[n*4]*.3+q[n*4+1]*.59+q[n*4+2]*.11)/255,w=l**4;ws.push(w);sw+=w;sx+=w*(n%32+.5)/32;sy+=w*((n/32|0)+.5)/18}
+      if(sw){const cx=sx/sw,cy=sy/sw;let v=0;ws.forEach((w,n)=>v+=w*(((n%32+.5)/32-cx)**2+(((n/32|0)+.5)/18-cy)**2*.32));e._L=[cx,cy,Math.max(.2,Math.min(.4,Math.sqrt(v/sw)*1.7))]}};li.onerror=()=>{li.onerror=null;li.src=`img/${b.dataset.bg}.jpg`};li.src=`img/${b.dataset.bg}.avif`;const i=document.createElement('i');i.style.backgroundImage=BGI(b.dataset.bg);if(b.dataset.bg=='varnish-soft')i.style.backgroundPosition='6% 50%';e.append(i);if(b.dataset.bg=='label'&&AVS){i.style.backgroundImage='url(img/label-top.avif)';const n=document.createElement('b');n.className='lin';n.style.backgroundImage='url(img/label-strad.avif)';e.append(n);window.LIN=n;{const p=n.cloneNode();p.style.backgroundImage='url(img/label-paper.avif)';p.style.opacity=0;e.append(p);window.PAP=p;document.documentElement.classList.add('ink')}}if(b.dataset.bk){const k=document.createElement('em');k.className='bk';k.style.backgroundImage=BGI(b.dataset.bk);e.append(k);window.BK=k}if(b.dataset.bg2){const j=document.createElement('i');j.className='x2';j.style.backgroundImage=`url(img/${b.dataset.bg2}.jpg)`;j.style.opacity=0;e.append(j);window.X2=j}}
+  else{e.classList.add('fin');e.append(b.querySelector('img'))}
+  strip.append(e);return e});
+const fgs=sts.slice(1).map((_,k)=>{const e=document.createElement('img');e.src='img/front.avif';e.alt='';fg.append(e);return e});
+let smooth=scrollY,mx=0,my=0,tx=0,ty=0,VW,VH,IW,IH,SW,P;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const birds=[];
+const bugs=Array.from({length:31},()=>{const hx=.32+Math.random()*.52,hy=.16+Math.random()*.56;return{x:hx,y:hy,hx,hy,vx:0,vy:0,a:Math.random()*6.3,sp:.05+Math.random()*.09,r:.7+Math.random()*.9,p:Math.random()*6.3}});
+const motes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.4,v:.004+Math.random()*.012,p:Math.random()*6.3}));
+function RB(box,im,T,KC=1){const D=RB.d||(RB.d={"v-rocchi":{"a":0.3318,"l":[[0.367,0.4147],[0.1844,0.4406],[0.0851,0.4941],[0.0745,0.54],[0.1046,0.5865],[0.0851,0.6176],[0.1418,0.6335],[0.2057,0.6359],[0.227,0.6871],[0.172,0.7429],[0.0461,0.7559],[0.0638,0.7841],[0.0,0.8518],[0.0567,0.9547],[0.1826,0.9871],[0.3298,0.9994]],"r":[[0.594,0.4147],[0.7855,0.44],[0.8936,0.4953],[0.906,0.5312],[0.8741,0.5988],[0.8972,0.6182],[0.7855,0.6347],[0.7695,0.6829],[0.8209,0.7376],[0.9504,0.7512],[0.9362,0.7765],[0.9965,0.8365],[0.9982,0.8741],[0.9415,0.9259],[0.8262,0.9618],[0.7128,0.9759],[0.461,0.9882],[0.4096,0.9994]],"n":[0.2,0.4291,0.5585,0.4029,0.4078,0.578]},"v-alpha":{"a":0.3224,"l":[[0.3814,0.44],[0.2117,0.4624],[0.1113,0.5118],[0.1077,0.5518],[0.1442,0.6035],[0.1204,0.6324],[0.2226,0.6435],[0.2482,0.6918],[0.2245,0.7294],[0.1752,0.7571],[0.0566,0.7641],[0.0712,0.7965],[0.0091,0.8541],[0.0018,0.8871],[0.0493,0.9359],[0.1277,0.9641],[0.2609,0.9853],[0.4854,0.9988]],"r":[[0.6204,0.44],[0.7993,0.4624],[0.9033,0.5153],[0.9051,0.56],[0.8704,0.6012],[0.8905,0.6312],[0.7828,0.6482],[0.7682,0.7076],[0.8266,0.7571],[0.9489,0.7682],[0.9288,0.7959],[0.9872,0.8476],[0.9982,0.8847],[0.9599,0.9306],[0.8577,0.9676],[0.7245,0.9865],[0.5073,0.9988]],"n":[0.2,0.4526,0.5657,0.4282,0.4288,0.5894]},"v-rocchi-back":{"a":0.3294,"l":[[0.3732,0.4294],[0.1964,0.4547],[0.1018,0.5035],[0.0911,0.5453],[0.125,0.5982],[0.1054,0.6276],[0.15,0.6418],[0.2214,0.6435],[0.2446,0.6894],[0.1911,0.7529],[0.1036,0.7565],[0.0554,0.7676],[0.0714,0.7965],[0.0089,0.8576],[0.0089,0.8988],[0.0875,0.9529],[0.1911,0.9782],[0.3,0.9894],[0.6375,0.9976]],"r":[[0.5804,0.4294],[0.7804,0.4535],[0.8661,0.4835],[0.9018,0.5118],[0.9143,0.5424],[0.8804,0.6012],[0.8982,0.6324],[0.7929,0.6435],[0.7714,0.6959],[0.8214,0.7512],[0.9446,0.7629],[0.9339,0.7906],[0.9946,0.8541],[0.9821,0.9024],[0.8821,0.9671],[0.6875,0.9853],[0.6536,0.9976]],"n":[0.2,0.425,0.6911,0.4176,0.4339,0.5607]},"v-alpha-back":{"a":0.3118,"l":[[0.3792,0.4559],[0.1849,0.4818],[0.0925,0.5318],[0.1302,0.6182],[0.1075,0.6447],[0.2094,0.6547],[0.2377,0.71],[0.1755,0.7641],[0.0528,0.7741],[0.0717,0.8041],[0.0038,0.8659],[0.0019,0.8924],[0.0396,0.9347],[0.1377,0.97],[0.2604,0.9876],[0.4887,0.9988]],"r":[[0.6094,0.4559],[0.7943,0.4794],[0.883,0.5218],[0.8925,0.5682],[0.8547,0.6153],[0.883,0.6412],[0.7792,0.6541],[0.7566,0.7088],[0.8132,0.7606],[0.9415,0.7718],[0.9264,0.8012],[0.9962,0.8606],[1.0,0.8959],[0.9472,0.9429],[0.8623,0.97],[0.734,0.9876],[0.5264,0.9988]],"n":[0.2,0.4358,0.5434,0.4441,0.417,0.5679]}}),o=D[(im.getAttribute('src').match(/v-[a-z-]+/)||[])[0]];if(!o)return;const w=document.createElement('i');w.className='rb';w.style.aspectRatio=o.a;const lum=(x0,y0,x1,y1,out)=>{const dx=x1-x0,dy=(y1-y0)/o.a,L=Math.hypot(dx,dy)||1;return 15+(Math.max(5,Math.min(27,15-13*out*dx/L))-15)*KC},seg=(x0,y0,x1,y1,out,dep,la,lb)=>{const dx=x1-x0,dy=(y1-y0)/o.a,L=Math.hypot(dx,dy);if(L<.004)return;const l=lum(x0,y0,x1,y1,out),e=document.createElement('b');if(la==null)la=lb=l;e.style.cssText=`left:${(x0*100).toFixed(2)}%;top:${(y0*100).toFixed(2)}%;width:${(L*100).toFixed(2)}%;height:${dep}px;transform:rotate(${Math.atan2(dy,dx).toFixed(4)}rad) rotateX(-90deg);background:linear-gradient(#ffffff12,#0000 12%,#00000080),linear-gradient(90deg,hsl(22 52% ${la.toFixed(1)}%),hsl(22 52% ${lb.toFixed(1)}%))`;w.append(e)},run=(q,out)=>{const ls=[];for(let i=1;i<q.length;i++)ls.push(lum(q[i-1][0],q[i-1][1],q[i][0],q[i][1],out));const vl=k=>k<=0?ls[0]:k>=ls.length?ls[ls.length-1]:(ls[k-1]+ls[k])/2;for(let i=1;i<q.length;i++)seg(q[i-1][0],q[i-1][1],q[i][0],q[i][1],out,T,vl(i-1),vl(i))};run(o.l,1);run(o.r,-1);{const a=o.l[o.l.length-1],b=o.r[o.r.length-1];seg(a[0],a[1],b[0],b[1],1,T)}const n=o.n,N2=Math.round(T*.26);box.append(w)}
+const X0=Math.min(500,innerWidth*.3);
+world.style.setProperty('--w',X0+300+'px');
+const GL=2400+cases.length*820;world.style.setProperty('--gl',GL+'px');
+document.querySelectorAll('.side').forEach(e=>{const nS=(Math.ceil((GL/2-145)/410)+1)*2,ex=AVS?'avif':'jpg';let h='';for(let j=0;j<nS;j++){const k=j%2,fl=Math.floor(j/2)%2;h+=`<img alt="" decoding="async" src="img/gw-${(fl?1-k:k)?'b':'a'}.${ex}"${fl?' style="transform:scale(-1,1)"':''}>`}e.innerHTML=h});
+cases.forEach(c=>{c._glow=document.createElement('i');c._glow.className='glow';c.prepend(c._glow);c._go=c.querySelector('.go')});const fogEl=document.createElement('i');fogEl.className='fog';document.querySelector('.wall').append(fogEl);const hallTitle=document.querySelector('.wall .title');
+document.querySelectorAll('.std').forEach(t=>{const im=t.querySelector('img:not(.sh)');{const c=t.closest('.case').classList;RB(t,im,c.contains('lying')?54:c.contains('cello')?92:32,c.contains('lying')?.35:1)}{const g=document.createElement('i');g.className='gl';g.style.setProperty('--m',`url("${im.getAttribute('src')}")`);t.append(g)}t.insertAdjacentHTML('beforeend','<i class="post"></i><i class="post r"></i><i class="rope"></i>')});
+document.querySelectorAll('.niche').forEach(n=>{const im=n.querySelector('img');if(!im)return;const v=document.createElement('span');v.className='vio';const sh=im.cloneNode();sh.className='sh';sh.alt='';n.insertBefore(v,im);v.append(sh,im);const C=n.parentNode.classList;if(C.contains('bows')){for(const k of['b2','b3']){const c=im.cloneNode();c.className=k;c.alt='';v.append(c)}v.insertAdjacentHTML('beforeend',[-52,0,52].map(x=>`<i class="clip" style="margin-left:${x-7}px"></i><i class="clip lo" style="margin-left:${x-7}px"></i>`).join(''))}else{{const c=im.cloneNode();c.className='ex';c.alt='';v.insertBefore(c,im)}RB(v,im,26);{const g=document.createElement('i'),ar=()=>{if(im.naturalWidth)g.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};g.className='gl';g.style.setProperty('--m',`url("${im.getAttribute('src')}")`);v.append(g);im.complete?ar():im.addEventListener('load',ar)}if(C.contains('incase'))v.insertAdjacentHTML('afterbegin','<i class="vcase"></i>')}n.insertAdjacentHTML('beforeend','<i class="hyg"></i>');n.insertAdjacentHTML('beforeend','<i class="bx l"></i><i class="bx r"></i><i class="bx t"></i><i class="bx b"></i><i class="glass"></i>')});
+{const nF=(Math.ceil(GL/(2*(X0+300)))+1)*3,ex=AVS?'avif':'jpg';let h='';for(let j=0;j<nF;j++){const k=j%3,fl=Math.floor(j/3)%2;h+=`<img alt="" decoding="async" src="img/gf-${(fl?2-k:k)+1}.${ex}"${fl?' style="transform:scale(1,-1)"':''}>`}document.querySelector('.floor').innerHTML=h}
+{const bw=document.querySelector('.world'),ew=bw.querySelector('.endwall');window.CL=[];for(let z=80;z>-(GL-900);z-=820)for(const sx of[-1,1]){const e=document.createElement('i');e.className='cl';e._z=z;e.style.transform=`translate3d(calc(var(--w)*${sx*.4}),-61.6svh,${z}px) rotateX(90deg)`;bw.insertBefore(e,ew);CL.push(e)}}
+{const bw=document.querySelector('.world'),ew=bw.querySelector('.endwall');window.BN=[[1],[4],[0,-1,-640]].filter(a=>a[0]<cases.length).map(a=>{const i=a[0],b=document.createElement('div'),sd=a[1]||(i%2?1:-1),z=a[2]||-(1150+i*820);b.className='bench';b._z=z;b.style.transform=`translate3d(calc(${-sd}*(var(--w) - 8px)),0,${z}px) rotateY(${sd*90}deg)`;b.innerHTML='<i class="bk"></i><i class="bt"></i><i class="bl"></i><i class="br"></i><i class="bf"></i>';bw.insertBefore(b,ew);return b});
+ if(cases.length>3){const f=document.createElement('div'),z=-(1150+2*820+430);f.className='fex';f._z=z;f.style.transform=`translate3d(calc(var(--w) - 60px),0,${z}px)`;f.innerHTML=`<i class="sh"></i><b style="--im:url(img/fex.${AVS?'avif':'png'});background-image:var(--im)"></b>`;bw.insertBefore(f,ew);BN.push(f)}}
+
+// оболочка галереи (пол, стены, потолок, светильники) одним шейдером: без 3D-плиток, которые браузер рисует с провалами
+const SH=(()=>{const c=document.querySelector('.shell');if(!c||calm)return null;const g=c.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!g)return null;
+  const mk=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);return g.getShaderParameter(o,g.COMPILE_STATUS)?o:null};
+  const vs=mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=mk(g.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 R;uniform float S;uniform vec4 C;uniform vec4 G;uniform sampler2D TW;uniform sampler2D TF;
+const vec3 tint=vec3(.043,.031,.027);
+float seg(float t,float a,float b,float va,float vb){return mix(va,vb,clamp((t-a)/(b-a),0.,1.));}
+void main(){vec2 s=(gl_FragCoord.xy-.5*R)*S;vec3 d=vec3(s.x,-s.y,-900.);
+ vec3 w=vec3(d.x*C.w-d.z*C.z,d.y,d.x*C.z+d.z*C.w),e=vec3(C.x,0.,C.y);
+ float t=1e9;float hit=0.;
+ if(w.y>1e-4){t=G.y/w.y;hit=1.;}else if(w.y<-1e-4){t=G.z/w.y;hit=2.;}
+ float tx=w.x>1e-4?(G.x-e.x)/w.x:w.x<-1e-4?(-G.x-e.x)/w.x:1e9;
+ if(tx<t){t=tx;hit=3.;}
+ vec3 p=e+w*t;float lz=80.-820.*floor((80.-p.z)/820.+.5),dz=p.z-lz,dx=abs(p.x)-.4*G.x;vec3 col=tint;
+ if(p.z<G.w){col=vec3(.03,.022,.018);}
+ else if(hit<1.5){vec2 uv=vec2(p.x/(2.*G.x)+.5,(820.-p.z)/1440.);col=mix(texture2D(TF,uv).rgb,tint,.16);
+  col*=1.-.6*max(clamp(1.-uv.x/.3,0.,1.),clamp((uv.x-.7)/.3,0.,1.));col*=1.+.55*exp(-(dx*dx+dz*dz)/1.4e5);}
+ else if(hit<2.5){float r=length(vec2(dx,dz));col=vec3(.062,.046,.034)+vec3(1.,.85,.63)*(.16*exp(-r/38.)+.05*exp(-r/150.));
+  col=mix(col,vec3(.36,.26,.12),smoothstep(12.5,10.5,r));col=mix(col,vec3(1.,.9,.7),smoothstep(9.,7.,r));}
+ else{float v=(p.y-G.z)/(G.y-G.z);vec3 c=texture2D(TW,vec2((530.-p.z)/820.,v)).rgb;
+  float k=v<.3?seg(v,0.,.3,.76,.5):v<.7?seg(v,.3,.7,.5,.46):seg(v,.7,1.,.46,.6);col=mix(c,tint,k);
+  float bb=smoothstep(.9585,.9605,v);col=mix(col,vec3(.07,.046,.03)*(.8+.5*(1.-smoothstep(.96,1.,v))),bb);col+=vec3(.11,.08,.05)*smoothstep(.955,.9585,v)*(1.-smoothstep(.9605,.964,v));col*=1.-.55*smoothstep(.99,1.,v);
+  col*=1.+.3*exp(-dz*dz/1.2e5)*(1.-v*.7);}
+ col=mix(tint,col,exp(-t*length(w)/11000.));
+ gl_FragColor=vec4(col,1.);}`);
+  if(!vs||!fs)return null;const pr=g.createProgram();g.attachShader(pr,vs);g.attachShader(pr,fs);g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const al=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+  const u=n=>g.getUniformLocation(pr,n),U={R:u('R'),S:u('S'),C:u('C'),G:u('G')};let ok=0;
+  ['wall','floor'].forEach((n,k)=>{const im=new Image();im.onload=()=>{g.activeTexture(g.TEXTURE0+k);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.MIRRORED_REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.MIRRORED_REPEAT);
+      g.uniform1i(u(k?'TF':'TW'),k);if(++ok==2)c.parentNode.classList.add('shl')};im.onerror=()=>{if(!im._j){im._j=1;im.src=`img/${n}.jpg`}};im.src=`img/${n}.${AVS?'avif':'jpg'}`});
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=0;c.parentNode.classList.remove('shl')});
+  return (ex,ez,ang,W,zEnd)=>{if(ok<2)return;const dp=Math.min(1.5,devicePixelRatio||1),w=Math.round(c.clientWidth*dp),h=Math.round(c.clientHeight*dp);if(c.width!=w||c.height!=h){c.width=w;c.height=h;g.viewport(0,0,w,h)}
+    const a=ang*Math.PI/180,sv=c.clientHeight/100;g.uniform2f(U.R,w,h);g.uniform1f(U.S,1/dp);g.uniform4f(U.C,ex,ez,Math.sin(a),Math.cos(a));g.uniform4f(U.G,W,46*sv,-62*sv,zEnd);g.drawArrays(g.TRIANGLE_STRIP,0,4)}})();
+function fit(){
+  const d=Math.min(2,devicePixelRatio||1);VW=stage.clientWidth;VH=stage.clientHeight;
+  cv.width=fc.width=VW*d;cv.height=fc.height=VH*d;
+  IW=Math.max(VW,VH*16/9);IH=IW*9/16;cam.style.width=IW+'px';cam.style.height=IH+'px';
+  SW=Math.max(VW,VH*1.4);P=SW*.82;stage.style.setProperty('--sw',SW+'px');
+  fgs.forEach((e,k)=>e.style.left=(k+(k?(k==1?.58:.5):.86))*P*FGK+'px');
+}
+fit();addEventListener('resize',fit);
+function frame(t){
+  if(!calm){
+    {const dq=Math.abs(scrollY-smooth)/innerHeight;if(dq>14)smooth=scrollY;const dtf=Math.min(100,t-(frame.pt||t-16.7));frame.pt=t;smooth+=(scrollY-smooth)*(1-Math.pow(1-(.04+.05*clamp((dq-2.5)/4)),dtf/16.7))}mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const at=el=>clamp((smooth-el.offsetTop)/(el.offsetHeight-innerHeight));
+    const pr=at(story),s=beatOf(pr);
+    beats.forEach((el,i)=>{
+      const d=s-i-(i==F0?.62:0),o=i<F0?clamp(1.7-Math.abs(d)*3.4):i==N?clamp((s-(N-.635))/.07)*clamp((N-.025-s)/.02):clamp(1.4-Math.abs(d)*2.9)*(i==F0?clamp((s-2.3)*5)*clamp((2.82-s)*10):i==F0+1?clamp((s-2.95)*5):i==N-1?clamp((N-.965-s)*12.8):1);
+      el.style.opacity=o;el.style.visibility=o?'visible':'hidden';
+      el.style.transform=i<F0?`translateY(${-d*46}px)`:i==N?`scale(${.9+.24*clamp((s-N+.7875)/.775)})`:`translateX(${-d*9}vw)`;
+      if(i==N&&s>N-.95){const M=frame.mk||(frame.mk=(e=>({e,t:e.children,d:e.dataset.m.split(';').map(x=>x.split('|')),r:[...el.querySelectorAll('.yrs b')],y:el.querySelector('.yrs'),x:[el.querySelector('.eyebrow'),el.querySelector('p')]}))(el.querySelector('.mk'))),n=M.d.length-1,R=M.r,wa=clamp((s-(N-.54))/.3),wq=wa>=1?1:0;
+        if(wa>0){if(o>0){if(!M.a){let a=0;M.a=M.d.map(q=>{const r=a;a+=1+(+q[3]||0);return r});M.V=a}
+          const dtm=Math.min(.05,(t-(frame.wt||t))/1000);
+          if(!frame.wh){frame.wn=-1;frame.wk=0;frame.ws=-1;frame.wp=Math.ceil(frame.wp||0);frame.yy=frame.wp}
+          const v=Math.min(M.V-.001,wa*M.V);let ni=n;while(M.a[ni]>v)ni--;
+          const q=M.d[ni],len=(ni<n?M.a[ni+1]:M.V)-M.a[ni],du=v-M.a[ni],dr=len-du,last=ni==n;
+          if(frame.wn!==ni){frame.wn=ni;M.t[0].textContent=q[1];M.t[1].textContent=q[2]}
+          if(wq>=.6){if(frame.yy!=='f'){frame.yy='f';const Y=+M.d[n][0];R[0].textContent=Y+1;R[1].textContent=Y;R[2].textContent=Y-1;R[0].parentNode.style.transform='translateY(-1.1em)';M.y.style.filter=''}}
+          else{// остановка на великих: барабан плавно тормозит и встаёт на год, потом снова разгоняется
+            const sp=14+40*wa,hd=!!q[3]&&(last||dr>1.1),T=.35;let kk;
+            if(hd){if(frame.ws!==ni){frame.ws=ni;frame.wb=frame.wp;frame.wg=Math.ceil(frame.wp+Math.max(2,sp*(frame.wk||0)*T/2));frame.wu=0}
+              frame.wu=Math.min(T,frame.wu+Math.min(.3,(t-(frame.wt||t))/1000));const r=1-frame.wu/T;frame.wp=frame.wb+(frame.wg-frame.wb)*(1-r*r);kk=r;frame.wk=0}
+            else{frame.ws=-1;frame.wk=Math.min(1,(frame.wk||0)+dtm/.35);frame.wp+=sp*frame.wk*dtm;kk=frame.wk}
+            const y=Math.floor(frame.wp+1e-6);if(!(frame.yy<=y&&y-frame.yy<8))frame.yy=y;
+            while(frame.yy<y){frame.yy++;R[2].textContent=R[1].textContent;R[1].textContent=R[0].textContent;R[0].textContent=hd&&frame.yy==frame.wg-1?q[0]:1500+Math.floor(Math.random()*527)}
+            R[0].parentNode.style.transform=`translateY(${-(1-Math.max(0,frame.wp-y))*1.1}em)`;M.y.style.filter=kk>.02?`blur(${((1+wa*2.5)*kk).toFixed(1)}px)`:''}
+          frame.wt=t;
+          const z=clamp((s-(N-.235))/.215),ze=z*z*(3-2*z),nf=1-clamp(z/.12);
+          if(z>0){frame.zd=1;const mq0=clamp((s-(N-.2))/.07),mq=mq0*mq0*(3-2*mq0),W=innerWidth,H=innerHeight,key=W+'x'+H;
+            if(!frame.yb||frame.yb.k!==key){M.y.style.transform='';M.y.style.letterSpacing='';const r=M.y.getBoundingClientRect();frame.yb={k:key,x:r.left+r.width/2,y:r.top+r.height/2,f:parseFloat(getComputedStyle(M.y).fontSize)}}
+            const B=frame.yb,dW=Math.max(W,H*16/9),dH=Math.max(H,W*9/16),hh=Math.max(1.06*H,dH)-Math.max(1.5,.0045*H),yT=H/2-(Math.max(1.06*H,dH)-.46*H),ps=1.16-.16*(frame.fi||0),fe=Math.min(dH*.042,W/2*.105),tx=W/2-Math.min(dW*.237,W/2*.62)*ps,ty=H/2+(yT+.624*hh-H/2)*ps,k=1+(fe*ps/B.f-1)*mq,yq=clamp((mq0-.78)/.22);
+            M.y.style.transform=mq?`translate(${((tx-B.x)*mq).toFixed(1)}px,${((ty-B.y)*mq).toFixed(1)}px) scale(${k.toFixed(4)})`:'';M.y.style.letterSpacing=mq?(.04+.46*mq*mq*mq).toFixed(3)+'em':'';M.y.style.opacity=(1-yq).toFixed(3)}
+          else if(frame.zd!=null){frame.zd=null;M.y.style.opacity='';M.y.style.transform='';M.y.style.letterSpacing=''}
+          const mo=Math.round((ni==0?clamp(dr*7):last?clamp(du*7):clamp(Math.min(du,dr)*7))*40)/40;frame.mo=mo;M.e.style.opacity=mo*nf;M.e.style.filter='';M.x.forEach(e=>e&&(e.style.filter=nf<1?`opacity(${nf.toFixed(2)})`:''));frame.wh=1;frame.mj=-1}}
+        else{if(frame.wh){frame.wh=0;frame.wt=0;frame.yy=null;frame.zd=null;M.y.style.filter=M.y.style.transform=M.y.style.opacity=M.y.style.letterSpacing=M.e.style.filter='';M.x.forEach(e=>e&&(e.style.filter=''))}
+          {const gap=t-(frame.yl||t);frame.yl=t;frame.yt=s<N-.9||gap>1000?0:(frame.yt||0)+Math.min(50,gap)/1000}const v=0,k=Math.min(n-1,Math.floor(v)),f0=clamp((v-k-.3333)/.3334),f=f0*f0*(3-2*f0),ps=k+f,j=Math.round(ps),yv=+M.d[k][0]+(M.d[k+1][0]-M.d[k][0])*f,y=Math.floor(yv);if(frame.yy!==y){frame.yy=y;R[0].textContent=y+1;R[1].textContent=y;R[2].textContent=y-1}R[0].parentNode.style.transform=`translateY(${-(1-(yv-y))*1.1}em)`;if(frame.mj!==j){frame.mj=j;M.t[0].textContent=M.d[j][1];M.t[1].textContent=M.d[j][2]}const mo=Math.round(clamp(1-Math.abs(ps-j)*4.5)*40)/40;if(frame.mo!==mo){frame.mo=mo;M.e.style.opacity=mo}}}
+    });
+    // лес: один кадр, камера идёт к дереву
+    const inF=s<2.02;fwrap.style.visibility=inF?'visible':'hidden';fwrap.style.opacity=1-clamp((s-1.86)/.15);
+    if(inF){
+      let[x,y,z]=camAt(s);const walk=clamp(s*2)*clamp((1.75-s)*3),bob=Math.sin(s*16)*5*walk,p=clamp(s/1.6);
+      
+      const hx=VW/(2*IW*z),hy=(VH/2+8)/(IH*z);
+      x=Math.min(1-hx,Math.max(hx,x));y=Math.min(1-hy,Math.max(hy,y));
+      frame.F={x,y:y-bob/(IH*z),z,a:gl&&U.ok?.6*clamp(s/1.9):0,mx:gl&&U.ok?mx*.03:0,my:gl&&U.ok?my*.02+bob/IH*.6:0};
+      if(gl&&U.ok){
+        gl.viewport(0,0,fc.width,fc.height);gl.uniform2f(U.c,x,y-bob/(IH*z));gl.uniform2f(U.k,VW/IW,VH/IH);
+        gl.uniform2f(U.m,mx*.03,my*.02+bob/IH*.6);gl.uniform1f(U.z,z);gl.uniform1f(U.a,.6*clamp(s/1.9));
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      }else if(fx&&fim.complete&&fim.naturalWidth){
+        const w=fim.naturalWidth*VW/IW/z,h=fim.naturalHeight*VH/IH/z;
+        fx.imageSmoothingQuality='high';
+        fx.drawImage(fim,x*fim.naturalWidth-w/2,(y-bob/(IH*z))*fim.naturalHeight-h/2,w,h,0,0,fc.width,fc.height);
+      }
+      const ex=clamp((s-1.28)/.57)*(1-.3*clamp((s-1.85)/.15)),ex2=ex*ex;fc.style.filter=`saturate(${1.4+p*.3-ex2*.34}) brightness(${.94+clamp(s/1.25)*.46+ex2*.28}) contrast(${1+p*.07+ex2*.12})`+(s>1.88?` blur(${(s-1.88)*20}px)`:'');
+      fwrap.style.transform=`rotate(${Math.sin(s*8+1)*.18*walk}deg) scale(1.02)`;
+      cam.style.transform=`translate(${VW/2-x*IW*z}px,${VH/2-y*IH*z+bob}px) scale(${z})`;
+      fdim.style.opacity=.82-.64*clamp(s/1.25);
+      sun.style.opacity=.08+.78*clamp(s/1.4);
+      frame.ry=[(.16+.84*clamp(s/1.2))*clamp((1.97-s)*6)*(.82+.18*Math.sin(t/1700)),Math.sin(t/5200)*1.5*Math.PI/180,1+ex2*1.4];
+      spot.style.opacity=0;
+    }
+    const p=clamp(s/.9);
+    grade.style.opacity=clamp((1.85-s)*3)*(.2+.42*clamp(s/1.4));
+    fog.style.opacity=clamp((1.8-s)*2)*.75;
+    fog.style.transform=`translate(${-mx*44}px,${-my*20}px) scale(${1+clamp(s/1.8)*.6})`;
+    tl.style.opacity=tr.style.opacity=clamp(1-s/.8);
+    tl.style.transform=`translateX(${-p*26-mx*5}vw) scale(${1+p*.8})`;
+    tr.style.transform=`translateX(${p*26-mx*5}vw) scale(${-1-p*.8},${1+p*.8})`;
+    // ослепление солнцем: камера входит в ствол
+    const up=clamp((s-1.25)/.6),dn=clamp((s-2)/.9),lamp=s>2,sm=v=>v*v*(3-2*v);
+    const lk=lamp?sm(clamp((s-2.1)/.4))*18:0,tb=sm(clamp((s-1.8)/.3)),bx0=68+(45-68)*tb,bxx=bx0-lk*tb;bloom.style.left=bx0+'%';bloom.style.top=14+22*tb+'%';
+    bloom.style.opacity=(lamp?.26*(1-sm(clamp((s-2)/.36))):.37*sm(up)*(1-.28*sm(clamp((s-1.85)/.15))));
+    frame.blm=[lamp?.26*(1-sm(clamp((s-2)/.36))):.37*sm(up)*(1-.28*sm(clamp((s-1.85)/.15))),bxx,14+22*tb,30*(lamp?4-sm(dn)*3.45:.4+up*3.6)];
+    flash.style.setProperty('--fx',bx0+'%');flash.style.setProperty('--fy',14+24*tb+'%');
+    
+    {const fq=clamp((s-1.4)/.45),fr=lamp?64:Math.round((10+54*fq**2)*10)/10;if(flash._fr!==fr){flash._fr=fr;flash.style.setProperty('--fr',fr+'vmax')}flash.style.setProperty('--fo',lamp?1:sm(clamp((s-1.7)/.27)))}
+    flash.style.opacity=(lamp?.17*(1-sm(clamp((s-2)/.36))):.39*sm(clamp((s-1.4)/.3))*(1-.38*sm(clamp((s-1.62)/.34)))*(1-.29*sm(clamp((s-1.85)/.15))));
+    // свет ведёт переход: лес стягивается к солнцу, солнце плывёт к лампе, мастерская раскрывается вокруг её света
+    {const iris=frame.ir||(frame.ir=q('.iris')),orb=frame.ob||(frame.ob=q('.orb')),ia=sm(clamp((s-1.5)/.4)),ib=sm(clamp((s-2.04)/.42)),io=Math.round(ia*(1-ib)*100)/100,iy=14+22*tb;
+      
+      frame.irs=[io,lamp?22+140*ib:130-108*ia,bxx,iy];
+      const oo=Math.round(sm(clamp((s-1.45)/.35))*(1-sm(clamp((s-2.12)/.34)))*100)/100;if(orb._o!==oo){orb._o=oo;orb.style.opacity=oo}
+      if(oo>0){orb.style.left=bx0+'%';orb.style.top=iy+'%';orb.style.transform=`translateX(${(-lk*tb).toFixed(2)}vw) scale(${lamp?1-.6*sm(clamp((s-2.02)/.4)):.5+.5*sm(clamp((s-1.45)/.45))})`}}
+    // мастерская: камера без склеек идёт вдоль верстаков
+    const inS=s>1.76;shop.style.visibility=inS?'visible':'hidden';{const pre=s<2,so=pre?sm(clamp((s-1.78)/.2)):1,m=pre?Math.round(sm(clamp((s-1.66)/.33))*200)/200:1,sb=s<1.995?Math.round((2-s)*16*2)/2:0;if(shop._p!==pre){shop._p=pre;shop.classList.toggle('pre',pre)}if(shop._o!==so){shop._o=so;shop.style.opacity=so}if(shop._m!==m){shop._m=m;shop.style.setProperty('--sm',m)}if(shop._b!==sb){shop._b=sb;shop.style.filter=sb?`blur(${sb}px)`:''}}
+    {const so=clamp((s-2.92)*4)*clamp((N-.042-s)*4.8),w=clamp(1.5-Math.abs(s-6)*2.6);if(!frame.sh2){frame.sh2=shade.cloneNode();frame.sh2.classList.add('r');shade.after(frame.sh2)}shade.style.opacity=so*(1-w);frame.sh2.style.opacity=so*w}
+    if(inS){
+      const HB=N-1,sv=Math.min(s,HB),dv0=clamp((s-(N-1))/.335),dv=dv0*dv0*(3-2*dv0);let u0=Math.min(N-F0,Math.max(0,sv-F0));if(u0<1)u0=clamp((u0-.2)/.8);const k=Math.floor(u0),f=u0-k,u=k+(k?.62*f+.38*f*f*(3-2*f):1.44*f*f-.44*f*f*f);
+      frame.u=u;strip.style.transform=`translateX(${VW/2-u*P-SW/2}px)`;
+      fg.style.transform=`translateX(${VW/2-u*P*FGK}px)`;
+      tilt.style.transform=`scale(1.12) rotateY(${-4+mx*4}deg) rotateX(${-my*2}deg) translateY(${Math.sin(s*7)*1.5}px)`;
+      {const pv=sts[sts.length-2],po=1-sm(clamp((s-(N-.165))/.14));if(pv._po!==po){pv._po=po;pv.parentNode.style.opacity=po}const pq=sts[sts.length-3],qo=Math.round((1-dv)*50)/50;if(pq._qo!==qo){pq._qo=qo;pq.style.opacity=qo}}
+      sts.forEach((e,i)=>{const im=e.firstChild;if(im.tagName!='I'||Math.abs(i-u)>1.3)return;
+        if(i){const lb=i==sts.length-2;if(i==1){const o1=clamp((s-2.8)*5);if(im._o!==o1){im._o=o1;im.style.opacity=o1}}im.style.transform=`translateX(${(i-u)*-5+(i==1&&innerWidth>760?8:0)}%) scale(${i==1?.8:lb?(1+.14*sm(clamp((s-(N-1)+.5)/.5625)))*Math.exp((window.LIN?1.4:2.75)*dv):1.04})`;if(lb){const bl=Math.round(dv*(window.LIN?3:14))/2;if(im._bl!==bl){im._bl=bl;im.style.filter=bl?`blur(${bl}px) brightness(${1-(window.LIN?.3:.5)*dv})`:''}if(window.LIN){const lo=window.PAP?1:Math.round((1-sm(clamp((dv-.8)/.2)))*100)/100;LIN.style.transform=`translateX(${(i-u)*-5}%) scale(${(1+.14*sm(clamp((s-(N-1)+.5)/.5625)))*Math.exp((window.PAP?1:.75)*dv)})`;if(LIN._o!==lo){LIN._o=lo;LIN.style.opacity=lo;LIN.style.filter=lo<1?`blur(${(1-lo)*6}px)`:''}if(window.PAP){const po=Math.round(sm(clamp((s-(N-.75))/.1))*50)/50;PAP.style.transform=`translateX(${(i-u)*-5}%) scale(${((1+.14*sm(clamp((s-(N-1)+.5)/.5625)))*Math.exp(dv)*(1+.45*sm(clamp((s-(N-.72))/.2)))).toFixed(4)})`;if(PAP._o!==po){PAP._o=po;PAP.style.opacity=po}}}}return}
+        const zw=clamp((s-2)/.85),ze=zw*zw*(3-2*zw),z=window.LZ=Math.exp(.94*(1-ze)+.0198*ze),k=frame.lk=sm(clamp((s-2.36)/.54));
+        im.style.transformOrigin='46% 44%';im.style.transform=`translate(${-u*5-k*17}%,${k*6}%) scale(${z})`;
+        {const nm=z>1.45;if(im._nm!==nm){im._nm=nm;im.style.webkitMaskImage=im.style.maskImage=nm?'none':''}}if(window.BK){BK.style.opacity=k*.9;BK.style.transform=`translateX(${-u*5+k*2}%) scale(${1.34-.3*k})`;}});
+    }
+    if(window.X2){const t=sm(clamp((s-(N-1)-.0375)/.2375));X2.style.opacity=t;X2.style.transform=`scale(${1.2-.16*t})`;X2.previousSibling.style.filter=t>0&&t<1?`blur(${t*7}px) brightness(${1+t*.25})`:'';}
+    const dt=Math.min(.05,(t-(frame.lt||t))/1000),dsc=Math.max(-60,Math.min(60,smooth-(frame.ls===undefined?smooth:frame.ls)));frame.lt=t;frame.ls=smooth;
+    const da=clamp((N-.45-s)*1.3),fa=clamp((1.9-s)*4),wa=clamp((s-2)*3)*clamp((N-.95-s)*8);
+    cx.clearRect(0,0,cv.width,cv.height);
+    const d=cv.width/cv.clientWidth,asp=cv.width/cv.height;
+    {const Y=inF?frame.ry:0;if(Y&&Y[0]>.004){const T=frame.ryT||(frame.ryT=(()=>{const c=document.createElement('canvas');c.width=c.height=640;const x=c.getContext('2d'),g=x.createConicGradient(-Math.PI/2,320,320);g.addColorStop(0,'rgba(255,227,168,0)');[[163,0],[170,.133],[176,0],[184,.204],[191,0],[197,.11],[202,0],[211,.235],[221,0],[227,.125],[234,0],[242,.173],[251,0]].forEach(q=>g.addColorStop(q[0]/360,`rgba(255,227,168,${q[1]})`));g.addColorStop(1,'rgba(255,227,168,0)');try{x.filter='blur(2px)'}catch(e){}x.fillStyle=g;x.beginPath();x.arc(320,320,318,0,6.3);x.fill();x.filter='none';x.globalCompositeOperation='destination-in';const m=x.createRadialGradient(320,320,0,320,320,320);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(.06,'rgba(0,0,0,1)');m.addColorStop(.38,'rgba(0,0,0,.667)');m.addColorStop(.82,'rgba(0,0,0,0)');m.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=m;x.fillRect(0,0,640,640);return c})()),cm=frame.ryC||(frame.ryC=document.querySelector('.cam')),r=cm.getBoundingClientRect(),o=cv.getBoundingClientRect(),R=.75*r.width*Y[2]*d;
+      if(r.width>0){cx.save();cx.globalAlpha=Math.min(1,Y[0]*1.15);cx.translate((r.left-o.left+.68*r.width)*d,(r.top-o.top+.11*r.height)*d);cx.rotate(Y[1]);cx.imageSmoothingQuality='high';cx.drawImage(T,-R,-R,2*R,2*R);cx.restore()}}}
+    {const I=frame.irs;if(I&&I[0]>0){const X=I[2]/100*cv.width,Y=I[3]/100*cv.height,R=I[1]*Math.max(cv.width,cv.height)/100,g=cx.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(11,8,7,0)');g.addColorStop(.36,'rgba(11,8,7,0)');g.addColorStop(.66,'rgba(11,8,7,.72)');g.addColorStop(1,'#0b0807');cx.globalAlpha=I[0];cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
+    {const B=frame.blm;if(B&&B[0]>.004){const X=B[1]/100*cv.width,Y=B[2]/100*cv.height,R=B[3]*Math.max(cv.width,cv.height)/100,g=cx.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(255,243,214,1)');g.addColorStop(.32,'rgba(255,200,116,.8)');g.addColorStop(.55,'rgba(240,154,58,.33)');g.addColorStop(.72,'rgba(240,154,58,0)');cx.globalAlpha=B[0];cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
+    if(da>0){
+      for(const m of motes){
+        m.y-=m.v*dt;if(m.y<-.02)m.y=1.02;
+        if(s>2){m.x-=dsc*.00004*m.r;m.y-=Math.abs(dsc)*.000007*m.r;if(m.x<-.03)m.x+=1.06;else if(m.x>1.03)m.x-=1.06}
+        const x=(m.x+Math.sin(t/3000+m.p)*.02-mx*.03*m.r)*cv.width,y=m.y*cv.height;
+        let lit=1;if(s>2&&sts.length){const uu=frame.u||0,xs=x/d,ys=y/d,i0=Math.max(0,Math.floor(uu)),bl=clamp((s-2)*4);let g=0;
+          for(let i=i0;i<=Math.min(sts.length-1,i0+1);i++){const L=sts[i]._L;let lx,ly;
+            if(i==0){const z=window.LZ||.74,k=frame.lk||0;lx=VW/2-uu*P+SW*((L[0]-.46)*z-.04-(uu*5+k*17)/100);ly=VH*((L[1]-.44)*z+.44+k*.06)}else{lx=VW/2+(i-uu)*P+(L[0]-.5)*SW;ly=L[1]*VH}
+            const dx=(xs-lx)/(L[2]*SW),dy=(ys-ly)/(L[2]*SW*.85);g=Math.max(g,Math.exp(-(dx*dx+dy*dy)))}
+          lit=1-bl+bl*g}
+        if(s<2){// лес: пылинки вспыхивают в солнечном луче (от солнца вниз-влево)
+          const px=m.x-.68,py=m.y-.1,tt=Math.max(0,Math.min(1,(px*-.26+py*.7)/.5576)),ex=px+.26*tt,ey=py-.7*tt,g=Math.exp(-(ex*ex+ey*ey)/.022);
+          lit=.55+2.6*g*(.45+.55*Math.sin(t/420+m.p*3)**4)}
+        cx.globalAlpha=Math.min(.9,wa*lit*(.25+.35*Math.sin(t/900+m.p)**2));
+        if(s>2&&((m.p*10|0)%5<3)){const an=m.p*37+t*.0004*(m.p-.5),cs=Math.cos(an),sn=Math.sin(an),w=(1.6+m.r*1.9)*d,h=(.5+m.r*.5)*d*(.45+.55*Math.abs(Math.cos(t*.0007*(m.p+.3)+m.p*9)));cx.globalAlpha=Math.min(.85,wa*lit*(.4+.2*Math.sin(t/1400+m.p)**2));cx.fillStyle=['#ecd0a0','#dbb783','#f3dfb6'][(m.p*30|0)%3];cx.setTransform(cs,sn,-sn,cs,x,y);cx.fillRect(-w/2,-h/2,w,h);cx.setTransform(1,0,0,1,0,0)}
+        else{cx.fillStyle='#ffdfb0';cx.beginPath();cx.arc(x,y,m.r*d,0,6.3);cx.fill()}
+      }
+      {// опилки у рубанка: мелкие матовые щепки и древесная пыль, медленно оседают
+        const pa=clamp((s-2.04)*5)*clamp((3.02-s)*4);if(pa>0&&sts.length){const Q=frame.pd||(frame.pd=Array.from({length:96},(_,n)=>{const R=Math.random,a=R()*6.3,ln=n%4==3,chip=!ln&&n%8<3,r=Math.sqrt(-2*Math.log(1-R()*.98))*(ln?.085:.065),big=chip&&R()<.18;return{chip,ln,ox:Math.cos(a)*r*(ln?1.9:1.5),oy:Math.sin(a)*r*.7,w:ln?7+R()*R()*26:chip?(big?3.6+R()*2.6:.9+R()*2.4):.35+R()*R()*1.1,h:ln?.45+R()*.35:chip?.4+R()*(big?1.5:.9):0,tl:(R()-.5)*.16,rv:(R()-.5)*(big?.0006:.0014),v:(ln?.000012:.000018)+R()*(ln?.00002:.000045),p:R(),c:['#ecd0a0','#dbb783','#f3dfb6','#c9a26c','#b58d5a','#fbeccb'][(R()*6)|0],al:ln?.07+R()*.13:chip?.4+R()*.45:.14+R()*.3}})),C=window.PD||[.57,.6],uu=frame.u||0,z=window.LZ||.74,k=frame.lk||0,zs=Math.min(1.7,.55+z*.5)*d;
+          for(const m of Q){const l=(t*m.v+m.p)%1,ix=C[0]+m.ox+Math.sin(t/3100+m.p*9)*.01,iy=C[1]+m.oy-.06+l*.11,X=(VW/2-uu*P+SW*((ix-.46)*z-.04-(uu*5+k*17)/100))*d,Y=VH*((iy-.44)*z+.44+k*.06)*d;
+            cx.globalAlpha=pa*m.al*Math.min(1,Math.sin(l*3.1416)*2.2);cx.fillStyle=m.c;
+            if(m.ln){const a=m.tl+Math.sin(t/2600+m.p*20)*.05,cs=Math.cos(a),sn=Math.sin(a),w=m.w*zs,h=Math.max(.6,m.h*zs);cx.setTransform(cs,sn,-sn,cs,X+Math.sin(t/4200+m.p*30)*6*zs,Y);cx.fillRect(-w/2,-h/2,w,h)}
+            else if(m.chip){const a=m.p*40+t*m.rv,cs=Math.cos(a),sn=Math.sin(a),w=m.w*zs,h=m.h*zs*(.45+.55*Math.abs(Math.cos(t*m.rv*1.7+m.p*9)));cx.setTransform(cs,sn,-sn,cs,X,Y);cx.fillRect(-w/2,-h/2,w,h)}
+            else{cx.beginPath();cx.arc(X,Y,m.w*zs,0,6.3);cx.fill()}}
+          cx.setTransform(1,0,0,1,0,0)}}
+    }
+    if(fa>0){
+      {// одинокий лист, медленно падает слева
+        const lfs=frame.lf||(frame.lf=[{x:.14,y:-.05,t0:t+2500,p:0,sz:1,a:.06,b:.24},{x:.86,y:-.05,t0:t+1200,p:0,sz:1,a:.7,b:.26},{x:.76,y:-.05,t0:t+6500,p:0,sz:.85,a:.7,b:.26},{x:.93,y:-.05,t0:t+11000,p:0,sz:1.15,a:.7,b:.26}]);
+        for(const lf of lfs)if(t>lf.t0){lf.p+=dt;lf.y+=dt*(.045+.012*Math.sin(lf.p*1.7));const sw=Math.sin(lf.p*1.25),X=(lf.x+sw*.035+lf.p*.004)*cv.width,Y=lf.y*cv.height,L=6.5*d*lf.sz;
+          cx.save();cx.translate(X,Y);cx.rotate(sw*.9+lf.p*.35);cx.scale(1,.35+.65*Math.abs(Math.cos(lf.p*1.9)));
+          cx.globalAlpha=fa*.5*clamp(lf.y*8+.4)*clamp((1-lf.y)*5);cx.fillStyle='#b8702a';
+          cx.beginPath();cx.moveTo(-L,0);cx.quadraticCurveTo(0,-L*.62,L,0);cx.quadraticCurveTo(0,L*.62,-L,0);cx.fill();cx.restore();
+          if(lf.y>1.05){lf.y=-.05;lf.p=0;lf.x=lf.a+Math.random()*lf.b;lf.sz=.8+Math.random()*.5;lf.t0=t+5000+Math.random()*9000}}}
+      cx.strokeStyle='#2a1a0c';cx.lineCap='round';
+      for(const b of bugs){
+        b.a+=(Math.random()-.5)*11*dt;
+        b.vx+=(Math.cos(b.a)*b.sp-b.vx)*5*dt+(b.hx-b.x)*.7*dt;b.vy+=(Math.sin(b.a)*b.sp*asp-b.vy)*5*dt+(b.hy-b.y)*.7*dt;
+        b.x+=b.vx*dt+(b.x-.56)*dsc*.00035;b.y+=b.vy*dt+(b.y-.44)*dsc*.00035;
+        if(b.x<-.1||b.x>1.1||b.y<-.1||b.y>1.1){b.x=b.hx;b.y=b.hy;b.vx=b.vy=0}
+        const X=b.x*cv.width,Y=b.y*cv.height;
+        cx.globalAlpha=fa*(.3+.55*Math.sin(t/130+b.p)**2);cx.lineWidth=b.r*d;
+        cx.beginPath();cx.moveTo(X-b.vx*cv.width*.03,Y-b.vy*cv.height*.03);cx.lineTo(X,Y);cx.stroke();
+      }
+      // птицы вдали: изредка пролетает стайка
+      if(t>(frame.nb||2500)){frame.nb=t+8000+Math.random()*8000;const dir=Math.random()<.5?1:-1,y0=.12+Math.random()*.24,n=1;
+        for(let i=0;i<n;i++){const x0=.28+Math.random()*.44;birds.push({x:x0,x0,sp:.13+Math.random()*.08,y:y0+(Math.random()-.5)*.06,v:dir*(.12+Math.random()*.05),s:6.8+Math.random()*1.6,p:Math.random()*6.3})}}
+      cx.strokeStyle='#1a1109';cx.fillStyle='#140c06';
+      for(let i=birds.length-1;i>=0;i--){const b=birds[i];b.x+=b.v*dt;const bq=Math.abs(b.x-b.x0)/b.sp;if(bq>=1){birds.splice(i,1);continue}
+        const X=b.x*cv.width,Y=(b.y+Math.sin(t/1300+b.p)*.012-(b.x-.5)*(b.x-.5)*.05)*cv.height,w=b.s*d,fl=Math.sin(t/95+b.p)*w*.7;
+        cx.globalAlpha=fa*.7*Math.sin(bq*Math.PI)**.7;cx.lineWidth=d*1.35;cx.lineCap='round';cx.beginPath();cx.moveTo(X-w*1.6,Y-fl);cx.quadraticCurveTo(X-w*.6,Y-fl*.2-w*.25,X,Y);cx.quadraticCurveTo(X+w*.6,Y-fl*.2-w*.25,X+w*1.6,Y-fl);cx.stroke()}
+      // белка: перебежками по краю ствола справа, то вверх, то вниз
+      const F=frame.F,D=window.FD;
+      if(F&&D){const sq=frame.sq||(frame.sq={p:0,dir:1,t0:t+3000,ph:0,run:0});
+        if(t>sq.t0){sq.ph-=dt;if(sq.ph<=0){sq.run=!sq.run;sq.ph=sq.run?.25+Math.random()*.7:(Math.random()<.3?1.4+Math.random()*1.8:.25+Math.random()*.7);if(!sq.run&&Math.random()<.65)sq.fl=t+250+Math.random()*600}
+          // рывок — замерла — рывок: скорость и хвост догоняют плавно, шаг галопом
+          sq.v=(sq.v||0)+((sq.run?1:0)-(sq.v||0))*Math.min(1,dt*14);sq.g=(sq.g||0)+dt*30*sq.v;sq.tl=(sq.tl||0)+(sq.v-(sq.tl||0))*Math.min(1,dt*5);
+          sq.p+=dt*.26*sq.v*(.55+.45*Math.sin(sq.g)**2);
+          if(sq.p>=1){sq.p=0;sq.v=0;sq.tl=0;sq.dir=-sq.dir;sq.t0=t+9000+Math.random()*9000}
+          else{const q=sq.dir>0?sq.p:1-sq.p,v=.63-q*.47,th=q*14.2+2,cf=Math.cos(th),u=.794+(v-.16)*.017+Math.sin(th)*(.02+(v-.16)*.0106),
+              gx=Math.min(15,Math.max(0,u*16-.5)),gy=Math.min(8,Math.max(0,v*9-.5)),x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(15,x0+1),y1=Math.min(8,y0+1),fx=gx-x0,fy=gy-y0,g=(a,b)=>D[(b*16+a)*4]/255;
+            let n=(g(x0,y0)*(1-fx)+g(x1,y0)*fx)*(1-fy)+(g(x0,y1)*(1-fx)+g(x1,y1)*fx)*fy;n=n*n*(3-2*n);
+            const X=(VW/2+(u-F.x-F.mx*n/F.z)*(1+F.a*n)*F.z*IW*1.02)*d,Y=(VH/2+(v-F.y-F.my*n/F.z)*(1+F.a*n)*F.z*IH*1.02)*d,
+              sc=F.z*IW/1438*1.15*d,rv=sq.v||0,gs=Math.sin(sq.g||0),hop=Math.max(0,gs)*1.1*rv,fe=sq.fl&&t>sq.fl&&t<sq.fl+420?Math.sin((t-sq.fl)/420*Math.PI):0,tf=Math.sin(t/38)*1.8*fe+Math.sin(t/900)*.3*(1-rv),L=(a,b)=>a+(b-a)*(sq.tl||0),tw=Math.sin((sq.g||0)*.5)*1.2*rv;
+            cx.save();cx.translate(X,Y);cx.rotate(-Math.PI/2+Math.atan(1.2*cf)*.75);cx.scale((sq.dir>0?sc:-sc)*(1+.13*gs*rv),sc*(1-.08*gs*rv)*(.1+.9*Math.min(1,Math.max(0,cf)*1.5)));
+            cx.globalAlpha=fa*.92*clamp(cf*9);sq.cf=cf;sq.X=X;sq.Y=Y;
+            cx.shadowColor='#0a0603';cx.shadowBlur=2.2*sc;cx.shadowOffsetX=1.2*sc;cx.lineCap='round';cx.lineJoin='round';
+            // вид со спины: белка на передней стороне ствола
+            const tx=L(-15,-23),ty=L(5.5,0)+tw+tf;
+            cx.shadowColor='#2a170a';cx.shadowBlur=3.2*sc;cx.shadowOffsetX=0;cx.strokeStyle='#33190a';cx.lineWidth=8;cx.beginPath();cx.moveTo(-6,0);cx.quadraticCurveTo(L(-13,-14),L(-1.5,0)+tf*.4,tx,ty);cx.stroke();
+            cx.shadowColor='transparent';cx.strokeStyle='#4a2811';cx.lineWidth=2.6;cx.beginPath();cx.moveTo(-8,0);cx.quadraticCurveTo(L(-13,-14),L(-1.5,0)+tf*.4,tx,ty);cx.stroke();
+            cx.shadowColor='#1c0e05';cx.shadowBlur=1.6*sc;cx.fillStyle='#2b1508';cx.beginPath();cx.ellipse(0,0,7.2,4.6,0,0,6.3);cx.fill();
+            cx.beginPath();cx.ellipse(-3.4,0,4,5.4,0,0,6.3);cx.fill();
+            cx.beginPath();cx.ellipse(8.4,0,3.1,3,0,0,6.3);cx.fill();
+            cx.beginPath();cx.moveTo(7.2,-1.6);cx.lineTo(8.4,-5);cx.lineTo(9.8,-2);cx.moveTo(7.2,1.6);cx.lineTo(8.4,5);cx.lineTo(9.8,2);cx.fill();
+            cx.shadowColor='transparent';cx.strokeStyle='#4a2811';cx.lineWidth=1.6;cx.globalAlpha*=.7;cx.beginPath();cx.moveTo(-5,-.6);cx.quadraticCurveTo(1,-1.4,8,-.5);cx.stroke();
+            cx.restore()}}}
+    }
+    {const dz=frame.dz||(frame.dz=[document.getElementById('doors'),document.querySelector('.doors .dw'),document.querySelector('.doors .dl'),document.querySelector('.doors .dr'),0]),
+      vh=innerHeight,Ys=story.offsetTop+story.offsetHeight-vh,Yh=hall.offsetTop,hi=Math.max(smooth,scrollY),lo=Math.min(smooth,scrollY),
+      fi0=clamp((hi-(Ys-.9*vh))/(.7*vh)),fi=fi0*fi0*(3-2*fi0),op=clamp((lo-(Yh-.02*vh))/(.95*vh)),on=fi>0&&op<1,wv=fi0>=1,wl=dz[7]||(dz[7]=document.querySelector('.wall'));if(wl._v!==wv){wl._v=wv;wl.style.opacity=wv?1:0}
+      {const A=frame.au||(frame.au=(a=>{addEventListener('wheel',e=>{if(e.deltaY<0)a.on=0},{passive:true});addEventListener('touchstart',()=>{a.on=0},{passive:true});return a})({on:0,arm:1}));if(s<N-.66)A.arm=1;if(A.arm&&!A.on&&s>N-.6&&s<N-.05){A.arm=0;A.on=1;A.t0=t;A.tm=0;A.lt=t;const yS=b=>Ys-(N-b)*WT[N-1]/CUM[N]*(story.offsetHeight-vh),y0=scrollY,F=[yS(N-.6),yS(N-.538),yS(N-.24),Yh-.06*vh],Dm=[2400,15000,5800];let tt=0;A.K=[[0,y0]];for(let i=0;i<3;i++){const a=Math.max(F[i],y0),b=F[i+1];if(b>a+1){const fr=(b-a)/(F[i+1]-F[i]);tt+=Dm[i]*(i?fr:Math.max(.6,fr));A.K.push([tt,b])}}if(A.K.length<2)A.on=0}if(A.on){A.tm+=Math.min(60,t-A.lt);A.lt=t;const K=A.K,tm=A.tm,z=K.length-1;let i=1;while(i<z&&tm>K[i][0])i++;let p=clamp((tm-K[i-1][0])/(K[i][0]-K[i-1][0]));if(i==z)p=.7*p+.3*p*(2-p);scrollTo(0,K[i-1][1]+(K[i][1]-K[i-1][1])*p);if(tm>=K[z][0])A.on=0}}
+      {frame.fi=fi;const V=frame.vc||(frame.vc=[0,1].map(()=>{const b=document.createElement('canvas');b.className='vce k';document.body.append(b);return b})),va=clamp((s-(N-.2))/.05),vo=Math.round(va*va*(3-2*va)*(1-fi)*.78*50)/50,vl=Math.round(clamp(((s-(N-.2))/.07-.78)/.22)*(1-fi)*.78*50)/50,W=innerWidth,H=vh,dW=Math.max(W,H*16/9),dH=Math.max(H,W*9/16),hh=Math.max(1.06*H,dH)-Math.max(1.5,.0045*H),yT=H/2-(Math.max(1.06*H,dH)-.46*H),k=W+'x'+H+(document.fonts&&document.fonts.check('500 20px "Cormorant Garamond"')?'f':'');
+        if(V._k!==k&&(vo||vl)){V._k=k;V.forEach((c,n)=>{const dp=Math.min(1.5,devicePixelRatio||1),q=c.getContext('2d');c.width=Math.round(W*dp);c.height=Math.round(H*dp);q.setTransform(dp,0,0,dp*hh/dH,0,dp*yT);const fs=Math.min(dH*.042,W/2*.105),off=Math.min(dW*.237,W/2*.62);q.font=`500 ${fs}px "Cormorant Garamond",serif`;q.textAlign='center';q.textBaseline='middle';try{q.letterSpacing=fs*.5+'px'}catch(_){}q.fillStyle='#120a05';q.fillText(n?'VIC':'2026',W/2+(n?off:-off),dH*.624)})}
+        if(vo||vl){const ps=(1.16-.16*fi).toFixed(3);if(V._s!==ps){V._s=ps;V.forEach(b=>b.style.transform=`scale(${ps})`)}}
+        [vl,vo].forEach((o,n)=>{const b=V[n];if(b._o!==o){b._o=o;b.style.opacity=o;b.style.visibility=o?'visible':'hidden'}})}
+      if(dz[0]._on!==on){dz[0]._on=on;dz[0].style.visibility=on?'visible':'hidden'}
+      {const sl=dz[6]||(dz[6]=document.querySelector('.seam')),ow=clamp(op*5),sa=clamp((s-(N-.205))/.06),sg=sa*sa*(3-2*sa),so=Math.round(.4*sg*(1-.62*clamp((s-(N-.1))/.085))*(1-ow)*100)/100;if(sl._o!==so){sl._o=so;sl.style.opacity=so;sl.style.visibility=so?'visible':'hidden'}if(so&&sl._g!==sg){sl._g=sg;sl.style.transform=`scaleY(${(.04+.96*sg).toFixed(3)})`}}
+      if(on){const eo=clamp(op/.78),e=eo*eo*eo*(eo*(eo*6-15)+10),cq=clamp((op-.5)/.5);dz[0].style.opacity=fi;DOOR(e,cq*cq*(3-2*cq));{const ps=(1.16-.16*fi).toFixed(3);if(dz[1]._s!==ps){dz[1]._s=ps;dz[1].style.transform=`scale(${ps})`}}}{const dt=dz[5]||(dz[5]=document.querySelector('.dtx')),D=(Ys-hi)/vh,u=clamp((.99-D)/.94),e3=v=>v*v*(3-2*v),o=0;if(dt._o!==o){dt._o=o;dt.style.opacity=o.toFixed(3);dt.style.visibility=o>.002?'visible':'hidden'}if(o>.002){const mob=innerWidth<760,g=e3(clamp(u/.55)),k=(mob?.8:.78)+(mob?.26:.32)*g+.05*clamp((u-.4)/.6);dt.style.transform=`translateY(20svh) scale(${(k/2.2).toFixed(4)})`}}}
+    prog.style.transform=`scaleX(${pr})`;
+    skip.style.opacity=clamp((N-.19-s)*6.4);
+    {const hd=frame.hd||(frame.hd=[q('header'),document.getElementById('work')]),lw=scrollY>hd[1].offsetTop-innerHeight*.1;if(hd[0]._l!==lw){hd[0]._l=lw;hd[0].classList.toggle('low',lw)}}
+    const hallOn=smooth>hall.offsetTop-innerHeight*1.5&&smooth<hall.offsetTop+hall.offsetHeight+innerHeight*.5;
+    if(hallOn){
+    {const bq=clamp((at(hall)-.86)/.11),bo=Math.round(bq*bq*(3-2*bq)*50)/50,be=frame.bt||(frame.bt=q('.wall .btm'));if(be._o!==bo){be._o=bo;be.style.opacity=bo;be.parentNode.classList.toggle('end',bo>.6)}}
+    // музей: идём по залу, у каждой скрипки голова полностью поворачивается к ней, пауза, затем снова вперёд
+    const gGAP=820,X=Math.min(500,innerWidth*.3),gW=X+300,gNC=cases.length,gNS=cases.filter(c=>!c.classList.contains('dummy')).length,gU=1.55,gT=1+(gNC-gNS)*.65,gL=1.25,gOFF=450,gp0=at(hall)*(gNS*gU+gT+gL),g0=gp0<gU+gL,gpp=g0?0:gp0-gL,gss=v=>v*v*v*(v*(v*6-15)+10),gab=i=>1600+gOFF+i*gGAP;
+    const gci=Math.min(gNS,Math.floor(gpp/gU)),gw=g0?gp0-gL:gpp-gci*gU,gwm=g0?gp0/(1+gL):gw,gprev=gci?gab(gci-1):0;
+    const gq=clamp(gw/gT),cm=gci<gNS?gprev+(gab(gci)-gprev)*gss(clamp(gwm)):gprev+(380+(gNC-gNS)*gGAP)*(gq*gq*(3-2*gq)*.5+gq*.5);
+    const gtin=gci<gNS?gss(clamp((gw-.52)/.48)):0,gtout=gci?gss(1-clamp(gw/.48)):0;
+    const gdNeed=Math.max(900*300/(.82*innerWidth),900*(.54*innerHeight+(innerWidth>=700?262:190))/(.9*innerHeight)),gsh=Math.max(0,Math.min(2*gW-70,gdNeed)-(gW-8));
+    let gang=0,gshx=0,gtmax=0;
+    if(world._w!=X){world._w=X;world.style.setProperty('--w',gW+'px')}
+    if(!world._ew){world._ew=1;q('.endwall').style.transform=`translateZ(${-(700+gOFF+gNC*gGAP)}px)`}
+    cases.forEach((el,i)=>{
+      const z=-(700+gOFF+i*gGAP),rel=z+cm-900,side=i%2?1:-1,t=i>=gNS?0:i==gci?gtin:i==gci-1?gtout:0;
+      gang+=side*90*t;gshx+=side*gsh*t;gtmax=Math.max(gtmax,t);if(el._t!==t){el._t=t;el._glow.style.opacity=.14+.7*t;if(el._go)el._go.style.opacity=t}
+      el.style.transform=`translate3d(${side*(gW-8)}px,0,${z}px) rotateY(${-side*90}deg)`;
+      const co=Math.round(clamp((1500-rel)/500)*50)/50;if(el._o!==co){el._o=co;el.style.opacity=co;el.style.visibility=co?'':'hidden'}{const nr=co>0&&rel>-2800;if(el._nr!==nr){el._nr=nr;el.classList.toggle('near',nr)}}
+      if(co){const hl=Math.round((50+rel/26*(1-t)+(t?mx*34:0))*2)/2;if(el._hl!==hl){el._hl=hl;el.style.setProperty('--hl',hl+'%')}}
+      const pe=t>.6?'auto':'none';if(el._pe!==pe){el._pe=pe;el.style.pointerEvents=pe}
+    });
+    {const pc=frame.pcm;frame.pcm=cm;if(pc!=null&&gtmax<.3&&Math.abs(cm-pc)<400){frame.wd=(frame.wd||0)+Math.abs(cm-pc);if(frame.wd>175&&t-(frame.st||0)>290){frame.wd=0;frame.st=t;frame.sn=!frame.sn;window.STEP&&STEP(frame.sn)}}}
+    {const sT=world._sT||(world._sT=[...document.querySelectorAll('.side')].map(e=>[...e.children])),fT=world._fT||(world._fT=[...q('.floor').children]),vis=(el,n,f)=>{const v=n+cm>-5200&&f+cm<2600&&(gtmax>0||n+cm<850);if(el._v!==v){el._v=v;el.style.visibility=v?'':'hidden'}};
+    sT.forEach(a=>a.forEach((el,j)=>vis(el,530-410*j,120-410*j)));{const Lt=2*gW/3;fT.forEach((el,j)=>{const f=820-Lt*(j+1),v=f+cm>-5200&&f+cm<300;if(el._v!==v){el._v=v;el.style.visibility=v?'':'hidden'}})}CL.forEach(e=>{const v=e._z+cm>-5200&&e._z+cm<500;if(e._v!==v){e._v=v;e.style.visibility=v?'':'hidden'}});BN.forEach(b=>{const r=b._z+cm-900,v=r<500&&!(gtmax>.97&&Math.abs(r)<1300);if(b._v!==v){b._v=v;b.style.visibility=v?'':'hidden'}})}
+    fogEl.style.opacity=.7*clamp((.93-at(hall))*6)*(1-gtmax);
+    hallTitle.style.opacity=(1-gtmax)*clamp(1-(cm-900)/500)*clamp((gp0-.6)*4);
+    {const ga=mx*5*(1-.45*gtmax)+gang;world.style.transform=`translateZ(900px) rotateY(${ga}deg) translate3d(${gshx}px,0,${cm-900}px)`;SH&&SH(-gshx,900-cm,ga,gW,-(700+gOFF+gNC*gGAP))}
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('load',()=>setTimeout(()=>{const u={};hall.querySelectorAll('img').forEach(i=>{const k=i.currentSrc||i.src;if(k&&!u[k]&&i.complete&&i.loading!='lazy'&&i.decode){u[k]=1;i.decode().catch(()=>{})}})},1500));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelector('.btn').onclick=()=>document.getElementById('hint').innerHTML=vicT('Напишите нам:')+' <a href="mailto:info@vicviolins.com">info@vicviolins.com</a>';
+</script>
+<script>
+/* языки: исходный текст страницы — русский; EN по умолчанию */
+const I18N={"Скоро в коллекции":["Coming to the collection","即将入藏","Prossimamente in collezione","Demnächst in der Sammlung"],"Чайковский, «Мелодия» · Леопольд Ауэр, 1920":["Tchaikovsky, Mélodie · Leopold Auer, 1920","柴可夫斯基《旋律》· 莱奥波德·奥尔，1920","Čajkovskij, Mélodie · Leopold Auer, 1920","Tschaikowsky, Mélodie · Leopold Auer, 1920"],"Музыка":["Music","音乐","Musica","Musik"],"Музыка · тест":["Music · test","音乐 · 测试"],"Тест · пробное размещение":["Test · trial placement","测试 · 试挂"],"Звучит Alpha · Andrea Schudtz, 2026":["Playing: Alpha · Andrea Schudtz, 2026","正在演奏：Alpha · 安德烈亚·舒茨，2026"],"Послушать Alpha":["Listen to Alpha","聆听 Alpha","Ascolta Alpha","Alpha anhören"],"Войти со звуком":["Enter with sound","开启声音进入","Entra con l'audio","Mit Ton eintreten"],"Войти без звука":["Enter without sound","静音进入","Entra senza audio","Ohne Ton eintreten"],"Вернуться в галерею":["Back to the gallery","返回展厅","Torna alla galleria","Zurück zur Galerie"],"Год":["Year","年份","Anno","Jahr"],"Модель":["Model","琴型","Modello","Modell"],"Надпись":["Inscription","题字","Iscrizione","Inschrift"],"Место":["Place","产地","Luogo","Ort"],"Кремона":["Cremona","克雷莫纳","Cremona","Cremona"],"В частной коллекции":["In a private collection","私人收藏","In collezione privata","In Privatsammlung"],"Рождение звука":["The Birth of Sound","声音的诞生","La nascita del suono","Die Geburt des Klangs"],"Галерея":["Gallery","展厅","Galleria","Galerie"],"I · Лес":["I · The Forest","I · 森林","I · Il bosco","I · Der Wald"],"Всё начинается с дерева":["It all begins with a tree","一切始于一棵树","Tutto comincia da un albero","Alles beginnt mit einem Baum"],"Ель — для верхней деки.":["Spruce for the top.","云杉用于面板。","L'abete rosso per la tavola armonica.","Fichte für die Decke."],"Клён — для нижней, обечаек и шейки.":["Maple for the back, the ribs and the neck.","枫木用于背板、侧板与琴颈。","L'acero per il fondo, le fasce e il manico.","Ahorn für Boden, Zargen und Hals."],"Мастерская · Дека": ["Workshop · The plates", "工坊 · 琴板", "Bottega · Le tavole", "Werkstatt · Decke und Boden"], "Мастерская · Голос": ["Workshop · Voice", "工坊 · 声音", "Bottega · La voce", "Werkstatt · Die Stimme"], "Мастерская · Головка": ["Workshop · The head", "工坊 · 琴头", "Bottega · La testa", "Werkstatt · Der Kopf"], "Мастерская · Лак": ["Workshop · Varnish", "工坊 · 琴漆", "Bottega · La vernice", "Werkstatt · Der Lack"], "Мастерская · История": ["Workshop · History", "工坊 · 历史", "Bottega · La storia", "Werkstatt · Geschichte"],"Мастерская":["Workshop","工坊","Bottega","Werkstatt"],"II · Мастерская":["II · The Workshop","II · 工坊","II · La bottega","II · Die Werkstatt"],"Первая стружка":["The first shavings","第一片刨花"],"Скрипка ещё только угадывается в куске ели.":["The violin is still only a promise in a piece of spruce.","小提琴的轮廓，才刚刚在一块云杉中隐约浮现。"],"Дерево":["Wood","木料"],"Дерево ждёт":["The wood waits","木料在等待","Il legno attende","Das Holz wartet"],"Ель и клён сохнут годами, прежде чем мастер возьмёт их в руки.":["Spruce and maple season for years before the maker takes them in hand.","云杉与枫木需自然风干多年，制琴师才会将它们拿在手中。","Abete e acero stagionano per anni prima che il liutaio li prenda in mano.","Fichte und Ahorn lagern jahrelang, bevor der Geigenbauer sie in die Hand nimmt."],"Свет":["Light","光"],"Свет и дерево":["Light and wood","光与木"],"Здесь дерево становится скрипкой.":["Here wood becomes a violin.","在这里，木头成为小提琴。"],"Обечайки":["Ribs","侧板"],"Форма":["The form","琴型"],"Обечайки гнут на горячем железе и собирают на внутренней форме.":["The ribs are bent on a hot iron and assembled around an inner mould.","侧板在热烙铁上弯曲成形，再围绕内模组装。"],"Деки":["Plates","面板与背板"],"Своды":["Arching","弧度","La bombatura","Die Wölbung"],"Ель и клён вырезают рубанками и циклями до долей миллиметра.":["Spruce and maple are carved with planes and scrapers to fractions of a millimetre.","云杉与枫木以刨子和刮片雕琢，精确到零点几毫米。"],"Край":["The edge","琴边","Il bordo","Der Rand"],"Ус":["Purfling","镶线","Il filetto","Die Randeinlage"],"Три полоски шпона в узком пазу вдоль края.":["Three strips of veneer set into a narrow channel along the edge.","三条薄木片，嵌入沿琴边开出的细槽。","Tre sottili strisce di legno in uno stretto canale lungo il bordo.","Drei feine Holzspäne in einem schmalen Graben entlang des Randes."],"Голос":["Voice","声音","La voce","Die Stimme"],"Эфы":["F-holes","f孔","Le effe","Die F-Löcher"],"Через них скрипка дышит и звучит.":["Through them the violin breathes and speaks.","小提琴经由它们呼吸、发声。","Attraverso di esse il violino respira e canta.","Durch sie atmet und klingt die Geige."],"Головка":["The head","琴头","La testa","Der Kopf"],"Завиток":["The scroll","琴头旋首","Il riccio","Die Schnecke"],"Почерк мастера, по которому его узнают.":["The maker's handwriting, by which he is recognised.","这是制琴师的笔迹，人们凭它认出他。","La firma del liutaio, da cui lo si riconosce.","Die Handschrift des Meisters, an der man ihn erkennt."],"Лак":["Varnish","琴漆","La vernice","Der Lack"],"Слой за слоем. У каждого мастера — свой рецепт и свой цвет.":["Layer upon layer. Every maker has his own recipe and his own colour.","一层又一层。每位制琴师都有自己的配方与色泽。","Strato dopo strato. Ogni liutaio ha la propria ricetta e il proprio colore.","Schicht um Schicht. Jeder Meister hat sein eigenes Rezept und seine eigene Farbe."],"Коллекция VIC":["The VIC Collection","VIC 收藏","La Collezione VIC","Die VIC-Sammlung"],"Экспертиза VIC находит шедевры скрипичного мастерства по всему миру.":["VIC's expertise finds masterpieces of violin making all over the world.","凭借专业鉴赏力，VIC 在世界各地寻访制琴艺术的杰作。","La competenza di VIC individua capolavori di liuteria in tutto il mondo.","Die Expertise von VIC findet Meisterwerke des Geigenbaus in aller Welt."],"В нашей коллекции — инструменты от современных мастеров до Страдивари и Амати.":["Our collection ranges from contemporary makers to Stradivari and Amati.","我们的收藏：从当代制琴师到斯特拉迪瓦里与阿玛蒂。","Nella nostra collezione: dai liutai contemporanei a Stradivari e Amati.","In unserer Sammlung: von zeitgenössischen Meistern bis Stradivari und Amati."],"Сразу в галерею":["Skip to the gallery","直接进入展厅","Vai alla galleria","Direkt zur Galerie"],"Инструменты VIC":["The VIC Instruments","VIC 藏琴","Gli strumenti VIC","Die Instrumente von VIC"],"«Habeneck» · В продаже":["“Habeneck” · Available","「Habeneck」· 可洽购","«Habeneck» · Disponibile","„Habeneck“ · Erhältlich"],"«Alpha»":["“Alpha”","「Alpha」","«Alpha»","„Alpha“"],"Третий инструмент":["Third instrument","第三件乐器"],"Скоро":["Coming soon","即将呈现","Prossimamente","Demnächst"],"Четвёртый инструмент":["Fourth instrument","第四件乐器"],"Пятый инструмент":["Fifth instrument","第五件乐器"],"«Habeneck» · Кремона":["“Habeneck” · Cremona","「Habeneck」· 克雷莫纳","«Habeneck» · Cremona","„Habeneck“ · Cremona"],"Мастер":["The maker","制琴师","Il liutaio","Der Meister"],"Сесто Рокки":["Sesto Rocchi","塞斯托·罗基","Sesto Rocchi","Sesto Rocchi"],"Обучался у Гаэтано Сгаработто в Пармской консерватории, позднее у Леандро Бизьяка в Милане.":["He trained with Gaetano Sgarabotto at the Parma Conservatory and later with Leandro Bisiach in Milan.","他先在帕尔马音乐学院师从加埃塔诺·斯加拉博托，后在米兰师从莱安德罗·比夏克。","Si formò con Gaetano Sgarabotto al Conservatorio di Parma e in seguito con Leandro Bisiach a Milano.","Er lernte bei Gaetano Sgarabotto am Konservatorium von Parma und später bei Leandro Bisiach in Mailand."],"Президент Ассоциации итальянских скрипичных мастеров, член жюри кремонского конкурса имени Антонио Страдивари. В 1980 году город Генуя назначил его хранителем скрипки Паганини «Иль Канноне».":["President of the Association of Italian Violin Makers and a jury member of the Antonio Stradivari competition in Cremona. In 1980 the city of Genoa appointed him curator of Paganini's violin, “Il Cannone”.","他曾任意大利制琴师协会主席、克雷莫纳安东尼奥·斯特拉迪瓦里比赛评委。1980年，热那亚市任命他为帕格尼尼名琴「加农炮」的保管人。","Presidente dell'Associazione dei liutai italiani e membro della giuria del concorso Antonio Stradivari di Cremona. Nel 1980 la città di Genova lo nominò conservatore del violino di Paganini, «Il Cannone».","Präsident des Verbands der italienischen Geigenbauer und Jurymitglied des Antonio-Stradivari-Wettbewerbs in Cremona. 1980 ernannte ihn die Stadt Genua zum Kurator von Paganinis Geige „Il Cannone“."],"Нижняя дека":["The back","背板","Il fondo","Der Boden"],"Эта скрипка":["This violin","关于这把琴","Questo violino","Diese Geige"],"1979 год — поздний период мастера, который коллекционеры ценят больше всего.":["1979 belongs to the maker's late period, the one collectors value most.","1979年属于制琴师的晚期，这一时期的作品最受收藏家珍视。","Il 1979 appartiene al periodo tardo del maestro, quello più apprezzato dai collezionisti.","1979 gehört zur späten Schaffensperiode des Meisters, die Sammler am meisten schätzen."],"Клён: ровные горизонтальные завитки через оба нижних полукружия":["Maple: even horizontal flames across both lower bouts","枫木：均匀的横向虎纹贯穿两侧下琴肩","Acero: marezzatura orizzontale e regolare su entrambi i polmoni inferiori","Ahorn: gleichmäßige waagerechte Flammung über beide Unterbügel"],"Обечайки из той же породы дерева":["Ribs of the same wood","侧板取自同一种木料","Fasce dello stesso legno","Zargen aus demselben Holz"],"Большой кремонский образец":["Large Cremonese pattern","克雷莫纳大型琴型","Grande modello cremonese","Großes Cremoneser Modell"],"Надпись мастера":["The maker's inscription","制琴师题字","L'iscrizione del maestro","Die Inschrift des Meisters"],"Поверх печатного ярлыка рукой самого Рокки. Это имя указывает на скрипку «Абенек» Антонио Страдивари, 1734 года.":["Written over the printed label in Rocchi's own hand. The name points to the “Habeneck” violin by Antonio Stradivari, 1734.","由罗基亲笔写在印刷标签之上。这个名字指向安东尼奥·斯特拉迪瓦里1734年所制的「阿伯内克」小提琴。","Scritta sopra l'etichetta a stampa di pugno dello stesso Rocchi. Il nome rimanda al violino «Habeneck» di Antonio Stradivari, 1734.","Über dem gedruckten Zettel, von Rocchis eigener Hand geschrieben. Der Name verweist auf die „Habeneck“-Geige von Antonio Stradivari, 1734."],"Франсуа-Антуан Абенек (1781–1849), дирижёр Парижской оперы, играл на ней двадцать пять лет и познакомил Францию с симфониями Бетховена. Сегодня инструмент хранится в Королевской академии музыки в Лондоне.":["François-Antoine Habeneck (1781–1849), conductor of the Paris Opéra, played it for twenty-five years and introduced Beethoven's symphonies to France. Today the instrument is kept at the Royal Academy of Music in London.","弗朗索瓦-安托万·阿伯内克（1781–1849），巴黎歌剧院指挥，演奏此琴二十五年，并将贝多芬的交响曲介绍给法国。如今这把琴藏于伦敦皇家音乐学院。","François-Antoine Habeneck (1781–1849), direttore d'orchestra dell'Opéra di Parigi, lo suonò per venticinque anni e fece conoscere alla Francia le sinfonie di Beethoven. Oggi lo strumento è conservato alla Royal Academy of Music di Londra.","François-Antoine Habeneck (1781–1849), Dirigent der Pariser Oper, spielte sie fünfundzwanzig Jahre lang und machte Frankreich mit Beethovens Sinfonien bekannt. Heute wird das Instrument in der Royal Academy of Music in London aufbewahrt."],"Франсуа-Антуан Абенек":["François-Antoine Habeneck","弗朗索瓦-安托万·阿伯内克","François-Antoine Habeneck","François-Antoine Habeneck"],"Внутри":["Inside","琴身之内","All'interno","Im Inneren"],"Подпись и год":["Signature and year","签名与年份","Firma e anno","Signatur und Jahr"],"Через эфы видны надписи с именем мастера и годом.":["Through the f-holes one can see inscriptions with the maker's name and the year.","透过f孔，可以看到写有制琴师姓名与年份的题字。","Attraverso le effe si vedono le iscrizioni con il nome del maestro e l'anno.","Durch die F-Löcher sind Inschriften mit dem Namen des Meisters und dem Jahr zu sehen."],"Провенанс":["Provenance","传承","Provenienza","Provenienz"],"Кремона, 1996":["Cremona, 1996","克雷莫纳，1996年","Cremona, 1996","Cremona, 1996"],"Модель «Stradivari 1715» значится в официальном списке произведений ретроспективы Рокки в Палаццо Фодри.":["The “Stradivari 1715” model is listed in the official catalogue of works of the Rocchi retrospective at Palazzo Fodri.","「Stradivari 1715」型号见于福德里宫罗基回顾展的官方作品名录。","Il modello «Stradivari 1715» figura nell'elenco ufficiale delle opere della retrospettiva di Rocchi a Palazzo Fodri.","Das Modell „Stradivari 1715“ ist im offiziellen Werkverzeichnis der Rocchi-Retrospektive im Palazzo Fodri aufgeführt."],"По словам частного коллекционера, у которого приобретена скрипка, она звучала на «Фестивале Сесто Рокки» в Сан-Поло-д’Энца.":["According to the private collector from whom the violin was acquired, it was played at the “Sesto Rocchi Festival” in San Polo d'Enza.","据出让此琴的私人藏家所述，它曾在圣波洛-登扎的「塞斯托·罗基音乐节」上奏响。","Secondo il collezionista privato da cui il violino è stato acquistato, fu suonato al «Festival Sesto Rocchi» di San Polo d'Enza.","Nach Angaben des Privatsammlers, von dem die Geige erworben wurde, erklang sie beim „Sesto-Rocchi-Festival“ in San Polo d'Enza."],"Официальный сертификат подлинности будет предоставлен при окончательном приобретении.":["An official certificate of authenticity will be provided upon final purchase.","正式的真品证书将在最终购藏时一并提供。","Un certificato ufficiale di autenticità sarà fornito all'acquisto definitivo.","Ein offizielles Echtheitszertifikat wird beim endgültigen Kauf ausgehändigt."],"Цена по запросу":["Price on request","价格备询","Prezzo su richiesta","Preis auf Anfrage"],"Договориться о просмотре":["Arrange a viewing","预约赏琴","Prenota una visione","Besichtigung vereinbaren"],"«Alpha» · Кремона":["“Alpha” · Cremona","「Alpha」· 克雷莫纳","«Alpha» · Cremona","„Alpha“ · Cremona"],"Верхняя дека":["The top","面板","La tavola","Die Decke"],"Сделана в Кремоне в 2026 году, целиком рукой Андреа Шудца, по принципам кремонской школы — с опорой на формы Страдивари, Гварнери дель Джезу и Амати.":["Made in Cremona in 2026, entirely by Andrea Schudtz's own hand, following the principles of the Cremonese School and drawing on the forms of Stradivari, Guarneri del Gesù and Amati.","2026年制于克雷莫纳，完全出自安德烈亚·舒茨本人之手，依循克雷莫纳学派传统，参照斯特拉迪瓦里、瓜奈里·德尔·杰苏与阿玛蒂的琴型。","Costruito a Cremona nel 2026, interamente di mano di Andrea Schudtz, secondo i principi della scuola cremonese e con riferimento alle forme di Stradivari, Guarneri del Gesù e Amati.","Gebaut 2026 in Cremona, vollständig von der Hand Andrea Schudtz', nach den Prinzipien der Cremoneser Schule und in Anlehnung an die Formen von Stradivari, Guarneri del Gesù und Amati."],"На этой скрипке играл Вадим Репин":["This violin has been played by Vadim Repin","瓦迪姆·列宾曾演奏这把琴","Questo violino è stato suonato da Vadim Repin","Auf dieser Geige hat Vadim Repin gespielt"],"Альфа — первая буква, начало":["Alpha — the first letter, a beginning","阿尔法——第一个字母，意味着开端","Alfa — la prima lettera, un inizio","Alpha — der erste Buchstabe, ein Anfang"],"Знак":["The mark","标识","Il segno","Das Zeichen"],"α из золота":["α in gold","黄金的 α","α in oro","α aus Gold"],"Имя скрипки не напечатано, а инкрустировано: маленькая золотая α врезана в пятку шейки и тонирована в цвет лака.":["Its identity is inlaid, not printed: a small gold α set into the heel of the neck, toned to match the varnish.","它的名字并非印刷，而是镶嵌：一个小小的金质「α」嵌于琴颈根部，与琴漆同调。","Il nome del violino non è stampato ma intarsiato: una piccola α d'oro inserita nel tallone del manico e tonalizzata nel colore della vernice.","Der Name der Geige ist nicht gedruckt, sondern eingelegt: ein kleines goldenes α im Halsfuß, im Ton des Lacks getönt."],"Знак α":["The α mark","「α」标识","Il segno α","Das Zeichen α"],"Нижняя дека — волнистый клён":["The back — flamed maple","背板——虎纹枫木","Il fondo — acero marezzato","Der Boden — geflammter Ahorn"],"Андреа Шудц":["Andrea Schudtz","安德烈亚·舒茨","Andrea Schudtz","Andrea Schudtz"],"р. 1973":["b. 1973","生于1973年","n. 1973","geb. 1973"],"Вырос в мастерской отца, Павла Шудца, мастера Большого театра в Москве. В 1995 году окончил Международную школу скрипичного мастерства в Кремоне, с 1998 года работает в собственной мастерской в Кремоне.":["He grew up in the workshop of his father, Pavel Schudtz, master luthier at Moscow's Bolshoi Theatre. He graduated from the International School of Violin Making in Cremona in 1995 and has worked in his own Cremona workshop since 1998.","他在父亲帕维尔·舒茨的工坊中长大，其父是莫斯科大剧院的制琴大师。1995年毕业于克雷莫纳国际制琴学校，1998年起在克雷莫纳经营自己的工坊。","È cresciuto nella bottega del padre, Pavel Schudtz, liutaio del Teatro Bol'šoj di Mosca. Nel 1995 si è diplomato alla Scuola Internazionale di Liuteria di Cremona e dal 1998 lavora nella propria bottega a Cremona.","Er wuchs in der Werkstatt seines Vaters Pavel Schudtz auf, Geigenbauer am Moskauer Bolschoi-Theater. 1995 schloss er die Internationale Geigenbauschule in Cremona ab; seit 1998 arbeitet er in seiner eigenen Werkstatt in Cremona."],"1994 · Конкурс имени Чайковского, Москва — 5-е место, скрипка; приз за лучший звук":["1994 · International Tchaikovsky Competition, Moscow — 5th place, violin; prize for best sound","1994 · 莫斯科柴可夫斯基国际比赛 — 小提琴组第5名；最佳音色奖","1994 · Concorso Internazionale Čajkovskij, Mosca — 5º posto, violino; premio per il miglior suono","1994 · Internationaler Tschaikowsky-Wettbewerb, Moskau — 5. Platz, Violine; Preis für den besten Klang"],"1990 · Конкурс имени Чайковского — 5-е место, виолончель; приз самому молодому участнику":["1990 · International Tchaikovsky Competition — 5th place, cello; prize for youngest participant","1990 · 柴可夫斯基国际比赛 — 大提琴组第5名；最年轻参赛者奖","1990 · Concorso Internazionale Čajkovskij — 5º posto, violoncello; premio al partecipante più giovane","1990 · Internationaler Tschaikowsky-Wettbewerb — 5. Platz, Violoncello; Preis für den jüngsten Teilnehmer"],"Дипломы конкурсов в Праге, Бавено, Париже и VSA (США)":["Diplomas at competitions in Prague, Baveno, Paris and the VSA (USA)","布拉格、巴维诺、巴黎及美国VSA比赛获奖证书","Diplomi ai concorsi di Praga, Baveno, Parigi e della VSA (USA)","Diplome bei Wettbewerben in Prag, Baveno, Paris und der VSA (USA)"],"Процесс создания скрипки":["How a violin is made","小提琴的制作过程","Come nasce un violino","Wie eine Geige entsteht"],"Сцены леса и мастерской — художественные изображения. Этапы показаны по традиционной кремонской технологии.":["The forest and workshop scenes are artistic images. The stages follow the traditional Cremonese method.","森林与工坊场景为艺术化图像。各工序依照克雷莫纳传统工艺呈现。","Le scene del bosco e della bottega sono immagini artistiche. Le fasi seguono il metodo tradizionale cremonese.","Die Wald- und Werkstattszenen sind künstlerische Darstellungen. Die Arbeitsschritte folgen der traditionellen Cremoneser Methode."],"Фото огнетушителя в галерее: Firetech117, Wikimedia Commons, CC BY-SA 3.0, изменено.":["Fire extinguisher photo in the gallery: Firetech117, Wikimedia Commons, CC BY-SA 3.0, modified.","展厅内灭火器照片：Firetech117，Wikimedia Commons，CC BY-SA 3.0，已修改。","Foto dell’estintore nella galleria: Firetech117, Wikimedia Commons, CC BY-SA 3.0, modificata.","Foto des Feuerlöschers in der Galerie: Firetech117, Wikimedia Commons, CC BY-SA 3.0, bearbeitet."],"Напишите нам:":["Write to us:","欢迎来信：","Scriveteci:","Schreiben Sie uns:"],"VIC — галерея скрипок":["VIC — Gallery of Fine Violins","VIC — 名琴展厅","VIC — Galleria di violini pregiati","VIC — Galerie feiner Geigen"],"Alpha, верхняя дека":["Alpha, the top","Alpha，面板","Alpha, la tavola","Alpha, die Decke"],"Alpha, нижняя дека":["Alpha, the back","Alpha，背板","Alpha, il fondo","Alpha, der Boden"],"Надпись внутри скрипки, левая эфа":["Inscription inside the violin, left f-hole","琴内题字，左f孔","Iscrizione all'interno del violino, effe sinistra","Inschrift im Inneren der Geige, linkes F-Loch"],"Надпись внутри скрипки, правая эфа":["Inscription inside the violin, right f-hole","琴内题字，右f孔","Iscrizione all'interno del violino, effe destra","Inschrift im Inneren der Geige, rechtes F-Loch"],"Скрипка из коллекции VIC":["A violin from the VIC collection","VIC 收藏的小提琴","Un violino della collezione VIC","Eine Geige aus der VIC-Sammlung"],"Список инструментов ретроспективы 1996 года":["List of instruments of the 1996 retrospective","1996年回顾展乐器名录","Elenco degli strumenti della retrospettiva del 1996","Liste der Instrumente der Retrospektive von 1996"],"VIC · Коллекция скрипичных инструментов":["VIC · Collection of Fine Stringed Instruments","VIC · 提琴乐器收藏","VIC · Collezione di strumenti ad arco","VIC · Sammlung feiner Streichinstrumente"],"Коллекция скрипичных инструментов · черновой макет ·":["Collection of fine stringed instruments · draft mock-up ·","名琴收藏 · 草稿样稿 ·","Collezione di strumenti ad arco · bozza ·","Sammlung feiner Streichinstrumente · Entwurf ·"],"Выключить звук":["Sound off","关闭声音","Disattiva l'audio","Ton aus"],"Бах, Аллеманда из Партиты № 2":["Bach, Allemande from Partita No. 2","巴赫《第二帕蒂塔》阿勒曼德","Bach, Allemanda dalla Partita n. 2","Bach, Allemande aus der Partita Nr. 2"],"Из мастерской — в галерею":["From the workshop to the gallery","从工坊到展厅","Dalla bottega alla galleria","Von der Werkstatt in die Galerie"],"Из леса — в мастерскую — в галерею":["From the forest — to the workshop — to the gallery","从森林 — 到工坊 — 到展厅","Dal bosco — alla bottega — alla galleria","Vom Wald — in die Werkstatt — in die Galerie"],"Путь скрипки в галерею начинается в лесу":["A violin's journey to the gallery begins in the forest","小提琴通往展厅的旅程，始于森林","Il viaggio di un violino verso la galleria comincia nel bosco","Der Weg einer Geige in die Galerie beginnt im Wald"],"Коллекция скрипичных инструментов":["Collection of Fine Stringed Instruments","提琴乐器收藏","Collezione di strumenti ad arco","Sammlung feiner Streichinstrumente"],"Модель «Stradivari 1715»":["The “Stradivari 1715” model","「Stradivari 1715」琴型","Modello «Stradivari 1715»","Modell „Stradivari 1715“"],"Посмотреть инструмент":["View the instrument","查看乐器","Scopri lo strumento","Instrument ansehen"],"Из мастерской":["From the workshop","从工坊","Dalla bottega","Aus der Werkstatt"],"в галерею":["to the gallery","到展厅","alla galleria","in die Galerie"],"3D-модель":["3D model","3D 模型","Modello 3D","3D-Modell"],"Alpha со всех сторон":["Alpha from every side","全方位看 Alpha","Alpha da ogni lato","Alpha von allen Seiten"],"Мы готовим трёхмерную модель этой скрипки: её можно будет повернуть, приблизить и рассмотреть деки, обечайки и завиток так, как если бы инструмент был у вас в руках.":["We are preparing a three-dimensional model of this violin: you will be able to turn it, zoom in and study the plates, ribs and scroll as if the instrument were in your hands.","我们正在制作这把小提琴的三维模型：届时可以旋转、放大，细看面板、背板、侧板与琴头，仿佛乐器就在您手中。","Stiamo preparando un modello tridimensionale di questo violino: potrete ruotarlo, ingrandirlo e osservare tavola, fondo, fasce e riccio come se lo strumento fosse nelle vostre mani.","Wir bereiten ein dreidimensionales Modell dieser Geige vor: Sie können es drehen, vergrößern und Decke, Boden, Zargen und Schnecke betrachten, als läge das Instrument in Ihren Händen."],"Скоро на этой странице":["Coming soon on this page","即将在本页上线","Prossimamente su questa pagina","Demnächst auf dieser Seite"],"Скоро — в 3D":["Soon — in 3D","即将推出 3D","Presto — in 3D","Bald — in 3D"],"Паганини, Каприс № 24 · Кёко Ёнэмото":["Paganini, Caprice No. 24 · Kyoko Yonemoto","帕格尼尼《第24随想曲》· 米元响子","Paganini, Capriccio n. 24 · Kyoko Yonemoto","Paganini, Caprice Nr. 24 · Kyoko Yonemoto"],"Массне, «Размышление» · Бомсори Ким":["Massenet, Méditation · Bomsori Kim","马斯奈《沉思》· 金本索里","Massenet, Méditation · Bomsori Kim","Massenet, Méditation · Bomsori Kim"],"История":["History","历史","La storia","Geschichte"],"Имя и год":["A name and a year","姓名与年份","Un nome e un anno","Ein Name und ein Jahr"],"Внутри каждой скрипки — подпись мастера.":["Inside every violin is its maker's signature.","每把小提琴内部，都有制琴师的签名。","Dentro ogni violino c'è la firma del liutaio.","In jeder Geige steht die Signatur ihres Meisters."],"Мы выбираем инструменты, за которыми стоит история.":["We choose instruments with a history behind them.","我们挑选的，是有历史传承的乐器。","Scegliamo strumenti che hanno una storia alle spalle.","Wir wählen Instrumente, hinter denen eine Geschichte steht."],"Дека":["The plates","琴板","Le tavole","Decke und Boden"],"Свод вырезают вручную. Толщина деки — считаные миллиметры.":["The arching is carved by hand. The plate ends up only a few millimetres thick.","弧度全凭手工雕出。琴板最终只有几毫米厚。","La bombatura si scolpisce a mano. Lo spessore della tavola è di pochi millimetri.","Die Wölbung wird von Hand gestochen. Die Platte ist am Ende nur wenige Millimeter stark."],"Компания зарегистрирована в Гонконге":["A company registered in Hong Kong","公司注册于香港","Società registrata a Hong Kong","Gesellschaft mit Sitz in Hongkong"],"Для нас главное в инструменте — его история.":["What matters most to us in an instrument is its history.","对我们而言，一件乐器最重要的是它的历史。","Per noi, ciò che conta di più in uno strumento è la sua storia.","Für uns zählt an einem Instrument vor allem seine Geschichte."],"С неё начинается каждый выбор VIC.":["Every VIC choice begins there.","VIC 的每一次甄选都由此开始。","Ogni scelta di VIC parte da lì.","Mit ihr beginnt jede Auswahl von VIC."],"Подход VIC":["The VIC approach","VIC 的方式","L’approccio VIC","Der VIC-Ansatz"],"Подход":["Approach","理念","Approccio","Ansatz"],"Что VIC делает с инструментом":["What VIC does with an instrument","VIC 如何对待每一件乐器","Che cosa fa VIC con uno strumento","Was VIC mit einem Instrument macht"],"Мы не просто храним инструменты. С каждым из них мы работаем.":["We do not simply keep instruments. We work with each one.","我们不只是收藏乐器，而是为每一件乐器持续工作。","Non ci limitiamo a custodire gli strumenti. Lavoriamo con ciascuno di essi.","Wir bewahren Instrumente nicht nur auf. Wir arbeiten mit jedem einzelnen."],"Отбор":["Selection","甄选","Selezione","Auswahl"],"Каждый инструмент мы выбираем за его историю: мастер, год, путь от мастерской до наших дней.":["We choose every instrument for its history: the maker, the year, the path from the workshop to the present day.","每一件乐器都因其历史而入选：制琴师、年份，以及从作坊到今天的经历。","Scegliamo ogni strumento per la sua storia: il liutaio, l’anno, il percorso dalla bottega a oggi.","Wir wählen jedes Instrument wegen seiner Geschichte: der Meister, das Jahr, der Weg von der Werkstatt bis heute."],"Подлинность":["Authenticity","真伪","Autenticità","Echtheit"],"Дендрохронология":["Dendrochronology","树轮年代学","Dendrocronologia","Dendrochronologie"],"По годичным кольцам ели определяют, когда росло дерево верхней деки, и сверяют с датой на этикетке.":["The growth rings of the spruce show when the tree for the top was growing; the result is checked against the date on the label.","通过云杉的年轮判断面板木材的生长年代，并与标签上的年份相互印证。","Gli anelli di crescita dell’abete indicano quando è cresciuto l’albero della tavola; il risultato viene confrontato con la data dell’etichetta.","Die Jahresringe der Fichte zeigen, wann der Baum der Decke gewachsen ist; das Ergebnis wird mit dem Datum auf dem Zettel verglichen."],"Экспертиза":["Expertise","专家鉴定","Expertise","Expertise"],"Состояние, сохранность и происхождение инструмента оценивают эксперты.":["Experts assess the instrument’s condition, state of preservation and provenance.","由专家评估乐器的状况、保存程度与来源。","Gli esperti valutano le condizioni, lo stato di conservazione e la provenienza dello strumento.","Experten beurteilen Zustand, Erhaltung und Herkunft des Instruments."],"Жизнь на сцене":["Life on stage","舞台上的生命","Vita sul palco","Leben auf der Bühne"],"Мы передаём инструменты в аренду известным скрипачам, консерваториям, филармониям и музеям. Скрипка должна звучать.":["We lend our instruments to renowned violinists, conservatories, philharmonic societies and museums. A violin is meant to be played.","我们将乐器出借给知名小提琴家、音乐学院、爱乐乐团和博物馆。小提琴应当被奏响。","Affidiamo gli strumenti a violinisti affermati, conservatori, società filarmoniche e musei. Un violino deve suonare.","Wir geben unsere Instrumente an namhafte Geiger, Konservatorien, Philharmonien und Museen. Eine Geige soll klingen."],"Публикации":["Press","媒体报道","Stampa","Presse"],"Об инструментах VIC пишут профильные издания.":["Specialist publications write about VIC instruments.","专业媒体对 VIC 的乐器多有报道。","Le riviste specializzate scrivono degli strumenti VIC.","Fachpublikationen berichten über die Instrumente von VIC."],"Так инструмент обретает подтверждённую историю, документы и признание.":["This is how an instrument gains a documented history, its papers and recognition.","乐器由此获得可考的历史、完整的文件与认可。","Così lo strumento acquisisce una storia documentata, i suoi documenti e il riconoscimento.","So gewinnt das Instrument eine belegte Geschichte, Dokumente und Anerkennung."],"Контакты":["Contact","联系","Contatti","Kontakt"],"Аукционы":["Auctions","拍卖","Aste","Auktionen"],"Проверка подлинности":["Authenticity checks","真伪核验","Verifica di autenticità","Echtheitsprüfung"],"Мы проверяем подлинность и самого инструмента, и его сертификата.":["We verify the authenticity of both the instrument and its certificate.","我们既核实乐器本身的真伪，也核实其证书的真伪。","Verifichiamo l’autenticità sia dello strumento sia del suo certificato.","Wir prüfen die Echtheit des Instruments und seines Zertifikats."],"Мы участвуем в аукционах скрипичных инструментов: покупаем и продаём.":["We take part in auctions of fine stringed instruments, both buying and selling.","我们参与提琴类乐器的拍卖，既买入也卖出。","Partecipiamo alle aste di strumenti ad arco: compriamo e vendiamo.","Wir nehmen an Auktionen für Streichinstrumente teil – als Käufer und als Verkäufer."],"Выставки":["Exhibitions","展览","Mostre","Ausstellungen"],"Мы участвуем в международных выставках и показываем на них инструменты коллекции.":["We take part in international exhibitions and show instruments from the collection there.","我们参加国际展览，并在展览上展示藏品中的乐器。","Partecipiamo a mostre internazionali, dove presentiamo gli strumenti della collezione.","Wir nehmen an internationalen Ausstellungen teil und zeigen dort Instrumente der Sammlung."],"Напишите нам":["Write to us","联系我们","Scriveteci","Schreiben Sie uns"],"Вглубь":["Inside","向内","All'interno","Nach innen"],"Загляните внутрь — там начинается история.":["Look inside — that is where the story begins.","向内看——故事从这里开始。","Guardate dentro: è lì che comincia la storia.","Schauen Sie hinein – dort beginnt die Geschichte."]};
+(function(){
+  const norm=t=>t.replace(/\s+/g,' ').trim(),nodes=[],attrs=[];
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,.lang')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;n=w.nextNode();){const k=norm(n.nodeValue);if(I18N[k])nodes.push([n,k,n.nodeValue])}
+  document.querySelectorAll('[alt]').forEach(e=>{const k=e.getAttribute('alt');if(I18N[k])attrs.push([e,k])});
+  const title=document.title;
+  const LI={en:0,zh:1,it:2,de:3};window.vicT=k=>{const l=window.LANG;return l=='ru'||!I18N[k]?k:I18N[k][LI[l]]||I18N[k][0]};
+  window.setLang=l=>{window.LANG=l;try{localStorage.setItem('vic-lang',l)}catch(e){}
+    document.documentElement.lang=l=='zh'?'zh-Hans':l;
+    nodes.forEach(([n,k,o])=>n.nodeValue=l=='ru'?o:o.replace(o.trim(),vicT(k)));
+    attrs.forEach(([e,k])=>e.setAttribute('alt',vicT(k)));
+    document.title=vicT(title);
+    document.querySelectorAll('.lang [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==l));document.querySelectorAll('.lcur').forEach(c=>c.textContent={en:'EN',it:'IT',de:'DE',zh:'中文',ru:'RU'}[l]||'EN');document.querySelectorAll('.lang.open').forEach(m=>m.classList.remove('open'));
+    const h=document.getElementById('hint');if(h&&h.firstChild)h.firstChild.nodeValue=vicT('Напишите нам:')+' ';
+  };
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));document.querySelectorAll('.lcur').forEach(c=>c.onclick=()=>c.parentNode.classList.toggle('open'));
+  let l='en';try{l=localStorage.getItem('vic-lang')||'en'}catch(e){}
+  setLang(l);
+})();
+</script>
+<script>
+/* шаги по паркету в галерее: синтез в браузере, без файла; слышны только при включённом звуке */
+window.STEP=n=>{try{const a=document.getElementById('snd');if(!a||a.paused)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const C=STEP.c||(STEP.c=new AC());if(C.state=='suspended')C.resume();const t=C.currentTime,g=C.createGain();g.connect(C.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(n?.15:.19,t+.007);g.gain.exponentialRampToValueAtTime(.0001,t+.17);const o=C.createOscillator();o.type='sine';o.frequency.setValueAtTime(n?150:128,t);o.frequency.exponentialRampToValueAtTime(52,t+.13);o.connect(g);o.start(t);o.stop(t+.19);
+  const B=STEP.b||(STEP.b=(()=>{const b=C.createBuffer(1,Math.floor(C.sampleRate*.07),C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})()),sr=C.createBufferSource(),f=C.createBiquadFilter(),g2=C.createGain();sr.buffer=B;f.type='bandpass';f.frequency.value=n?1700:1350;f.Q.value=1.1;g2.gain.setValueAtTime(.055,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.055);sr.connect(f);f.connect(g2);g2.connect(C.destination);sr.start(t)}catch(e){}};
+/* звук: включается только по нажатию (браузеры не дают иначе) */
+(function(){
+  const a=document.getElementById('snd'),b=document.getElementById('sndbtn'),g=document.getElementById('gate');let t;
+  const fade=(to,done)=>{clearInterval(t);t=setInterval(()=>{const v=a.volume+(to>a.volume?.03:-.03);if(Math.abs(v-to)<.04){a.volume=to;clearInterval(t);done&&done()}else a.volume=Math.min(1,Math.max(0,v))},70)};
+  window.setSound=on=>{b.classList.toggle('on',on);
+    if(on){a.volume=0;const p=a.play();p&&p.then(()=>fade(.55)).catch(()=>b.classList.remove('on'))}
+    else fade(0,()=>a.pause())};
+  b.onclick=()=>setSound(a.paused);
+  document.addEventListener('click',e=>document.querySelectorAll('.trk.open,.lang.open').forEach(m=>{if(!m.contains(e.target))m.classList.remove('open')}));
+  let seen=0;try{seen=sessionStorage.getItem('vic-in')}catch(e){}
+  if(seen&&!/gate/.test(location.search))g.classList.add('gone');else document.documentElement.style.overflow='hidden';
+  window.playAlpha=()=>setSound(a.paused);
+  {const fr=document.createElement('i'),bs=[...g.querySelectorAll('.gbtn,.glnk')];fr.className='gfr';g.firstElementChild.prepend(fr);let cur=bs[0];const mv=x=>{if(x)cur=x;bs.forEach(b=>b.classList.toggle('on',b==cur));fr.style.width=cur.offsetWidth+'px';fr.style.height=cur.offsetHeight+'px';fr.style.transform=`translate(${cur.offsetLeft}px,${cur.offsetTop}px)`};bs.forEach(b=>{b.addEventListener('mouseenter',()=>mv(b));b.addEventListener('focus',()=>mv(b))});if(window.ResizeObserver){const ro=new ResizeObserver(()=>mv());bs.forEach(b=>ro.observe(b))}addEventListener('resize',()=>mv());mv()}
+  g.querySelectorAll('.gbtn,.glnk').forEach(x=>x.onclick=()=>{g.classList.add('gone');document.body.classList.add('intro');document.documentElement.style.overflow='';try{sessionStorage.setItem('vic-in',1)}catch(e){}if(x.dataset.snd=='1')setSound(true)});
+})();
+</script>
+</body>
+</html>
