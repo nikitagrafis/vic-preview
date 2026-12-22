@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VIC — галерея скрипок</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#0b0807;--ink:#eee6da;--mute:#9a8d7e;--lac:#c4622d;--serif:"Cormorant Garamond",Georgia,serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -352,6 +352,7 @@ section.room{padding:8vh 6vw}
 .line:before{left:50%;top:0;bottom:3px;width:1px;margin-left:-.5px;background:linear-gradient(#e8b98a00,#e8b98a)}
 .line:after{left:50%;bottom:3px;width:9px;height:9px;margin-left:-5px;border-right:1px solid #e8b98a;border-bottom:1px solid #e8b98a;transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.line:before,.line:after{animation:none}}
+@media(max-width:760px){nav .hide{display:inline}header nav{gap:10px;align-items:center}header nav a{font-size:9px;letter-spacing:.1em}header b{font-size:23px;letter-spacing:.2em}.lang{padding-left:8px}.snd svg{width:18px;height:22px}}
 </style>
 <script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="IMG"&&/\.avif$/.test(i.src)&&!i._fb){i._fb=1;i.src=i.src.replace(/\.avif$/,".png")}},true)</script>
 </head>
