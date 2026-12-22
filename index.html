@@ -361,7 +361,7 @@ html.lite #gallery img{filter:none!important}html.lite #gallery img.sh,html.lite
 .cloud small{font:400 .62em/1 var(--sans,Inter,sans-serif);font-style:normal;letter-spacing:.14em;opacity:.7;margin-right:.5em}
 .cloud .l{transform:translateX(-3vw)}.cloud .r{transform:translateX(3vw)}.cloud .c{transform:translate(-50%,10px)}
 .cloud span.on{opacity:.62;transform:none}.cloud .c.on{transform:translateX(-50%)}.cloud span.cur{opacity:1}
-.cloud.m span{font-size:11.5px}.cloud.m .l{left:8%}.cloud.m .r{right:8%}.cloud.m .c{left:50%}
+.cloud:not(.m) .l{color:#f1e3c4;text-shadow:0 1px 2px #000a,0 0 14px #1a120a}.cloud.m span{font-size:11.5px}.cloud.m .l{left:8%}.cloud.m .r{right:8%}.cloud.m .c{left:50%}
 @media(prefers-reduced-motion:reduce){.cloud span{transition:none}}
 </style>
 <script>window.LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;if(LITE){document.documentElement.classList.add('lite');const g=new Image();g.onload=()=>{try{const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d'),w=g.naturalWidth,h=g.naturalHeight;x.drawImage(g,w*.46,h*.54,w*.08,h*.08,0,0,1,1);const d=x.getImageData(0,0,1,1).data,m=(v,o)=>Math.round(v*.72+o*.28);window.PCOL=`rgb(${m(d[0],255)},${m(d[1],240)},${m(d[2],210)})`}catch(_){}};g.src='img/label-paper.avif'}
