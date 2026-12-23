@@ -756,7 +756,7 @@ fit();addEventListener('resize',fit);
 function frame(t){
   const scrollY=VY!=null?VY:window.scrollY;{const v=VY!=null;if(frame.vyc!==v){frame.vyc=v;document.documentElement.classList.toggle('vy',v)}}
   if(!calm){
-    {const dq=Math.abs(scrollY-smooth)/innerHeight;if(dq>14)smooth=scrollY;const dtf=Math.min(100,t-(frame.pt||t-16.7));frame.pt=t;smooth+=(scrollY-smooth)*(1-Math.pow(1-(.04+.05*clamp((dq-2.5)/4)),dtf/16.7))}mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    {const dq=Math.abs(scrollY-smooth)/innerHeight;if(dq>14)smooth=scrollY;const dtf=Math.min(100,t-(frame.pt||t-16.7));frame.pt=t;smooth+=(scrollY-smooth)*(1-Math.pow(1-(.04+(scrollY>hall.offsetTop+innerHeight*.9?.2*clamp((dq-.25)/1.2):.05*clamp((dq-2.5)/4))),dtf/16.7))}mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     const at=el=>clamp((smooth-el.offsetTop)/(el.offsetHeight-innerHeight));
     const pr=at(story),s=beatOf(pr);if(window.DBG&&t-(frame.dl||0)>150){frame.dl=t;try{localStorage.setItem('vic-dbg','s='+s.toFixed(3)+' g='+((scrollY-hall.offsetTop)/innerHeight).toFixed(2)+' fi='+(frame.fi||0).toFixed(2)+' wf='+(frame.wfc||0)+' shl='+(frame.shl||0)+(navigator.standalone?' app':'')+(/Safari/.test(navigator.userAgent)?'':' webview'))}catch(_){}}
     beats.forEach((el,i)=>{
