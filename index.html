@@ -659,7 +659,7 @@ const FGK=1.6,sts=calm?[]:beats.slice(F0).map(b=>{
       if(sw){const cx=sx/sw,cy=sy/sw;let v=0;ws.forEach((w,n)=>v+=w*(((n%32+.5)/32-cx)**2+(((n/32|0)+.5)/18-cy)**2*.32));e._L=[cx,cy,Math.max(.2,Math.min(.4,Math.sqrt(v/sw)*1.7))]}};li.onerror=()=>{li.onerror=null;li.src=`${IMD(b.dataset.bg)}${b.dataset.bg}.jpg`};li.src=`${IMD(b.dataset.bg)}${b.dataset.bg}.avif`;const i=document.createElement('i');i.style.backgroundImage=BGI(b.dataset.bg);if(b.dataset.bg=='varnish-soft')i.style.backgroundPosition='6% 50%';e.append(i);if(b.dataset.bg=='label'&&AVS){i.style.backgroundImage='url(img/label-top.avif)';const n=document.createElement('b');n.className='lin';n.style.backgroundImage='url(img/label-strad.avif)';e.append(n);window.LIN=n;{const p=n.cloneNode();p.style.backgroundImage=(window.LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760)?'linear-gradient(#fff0d247,#fff0d247),url(img/label-paper.avif)':'url(img/label-paper.avif)';if(window.LITE)document.documentElement.classList.add('lite');p.style.opacity=0;e.append(p);window.PAP=p;document.documentElement.classList.add('ink')}}if(b.dataset.bk){const k=document.createElement('em');k.className='bk';k.style.backgroundImage=BGI(b.dataset.bk);e.append(k);window.BK=k}if(b.dataset.bg2){const j=document.createElement('i');j.className='x2';j.style.backgroundImage=`url(img/${b.dataset.bg2}.jpg)`;j.style.opacity=0;e.append(j);window.X2=j}}
   else{e.classList.add('fin');e.append(b.querySelector('img'))}
   strip.append(e);return e});
-const fgs=sts.slice(1).map((_,k)=>{const e=document.createElement('img');e.src='img/front.avif';e.alt='';fg.append(e);return e});
+const fgs=sts.slice(1).map((_,k)=>{const e=document.createElement('img');e.src='img/front.avif';e.alt='';fg.append(e);return e});if(fgs[sts.length-3])fgs[sts.length-3].style.opacity=.16;
 let VY=null,smooth=scrollY,mx=0,my=0,tx=0,ty=0,VW,VH,IW,IH,SW,P;
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 const birds=[];
@@ -745,7 +745,7 @@ function frame(t){
             M.c&&M.c.forEach(e=>{const k=e._k,on=k<=ni,cu=k==ni;if(e._on!==on){e._on=on;e.classList.toggle('on',on)}if(e._cu!==cu){e._cu=cu;e.classList.toggle('cur',cu)}})}
           if(wq>=.6){if(frame.yy!=='f'){frame.yy='f';const Y=+M.d[n][0];R[0].textContent=Y+1;R[1].textContent=Y;R[2].textContent=Y-1;R[0].parentNode.style.transform='translateY(-1.1em)';M.y.style.filter=''}}
           else{// остановка на великих: барабан плавно тормозит и встаёт на год, потом снова разгоняется
-            const sp=34+70*wa,hd=last||du<.66,T=.18;let kk;
+            const sp=34+70*wa,hd=last||du<.33,T=.16;let kk;
             if(hd){if(frame.ws!==ni){frame.ws=ni;frame.wb=frame.wp;frame.wg=Math.ceil(frame.wp+Math.max(2,sp*(frame.wk||0)*T/2));frame.wu=0}
               frame.wu=Math.min(T,frame.wu+Math.min(.3,(t-(frame.wt||t))/1000));const r=1-frame.wu/T;frame.wp=frame.wb+(frame.wg-frame.wb)*(1-r*r);kk=r;frame.wk=0}
             else{frame.ws=-1;frame.wk=Math.min(1,(frame.wk||0)+dtm/.35);frame.wp+=sp*frame.wk*dtm;kk=frame.wk}
@@ -939,9 +939,9 @@ function frame(t){
     if(world._w!=X){world._w=X;world.style.setProperty('--w',gW+'px')}
     if(!world._ew){world._ew=1;q('.endwall').style.transform=`translateZ(${-(700+gOFF+gNC*gGAP)}px)`}
     cases.forEach((el,i)=>{
-      const ep=el._ep==null?(el._ep=el.classList.contains('endp')):el._ep,z=ep?-(700+gOFF+gNC*gGAP)+(innerWidth<760?(window.CZ||520):230):-(700+gOFF+i*gGAP),rel=z+cm-900,side=ep?1:i%2?1:-1,t=i>=gNS?0:i==gci?gtin:i==gci-1?gtout:0;
+      const ep=el._ep==null?(el._ep=el.classList.contains('endp')):el._ep,z=ep?-(700+gOFF+gNC*gGAP)+(innerWidth<760?1150:230):-(700+gOFF+i*gGAP),rel=z+cm-900,side=ep?1:i%2?1:-1,t=i>=gNS?0:i==gci?gtin:i==gci-1?gtout:0;
       gang+=side*90*t;gshx+=side*gsh*t;gtmax=Math.max(gtmax,t);if(el._t!==t){el._t=t;el._glow.style.opacity=.14+.7*t;if(el._go)el._go.style.opacity=t}
-      el.style.transform=ep?(innerWidth<760?`translate3d(${side*(gW-70)}px,0,${z}px) rotateY(${-side*72}deg)`:`translate3d(${side*(gW-125)}px,0,${z}px) rotateY(${-side*52}deg)`):`translate3d(${side*(gW-8)}px,0,${z}px) rotateY(${-side*90}deg)`;
+      el.style.transform=ep?(innerWidth<760?`translate3d(${side*(gW-75)}px,0,${z}px) rotateY(${-side*60}deg)`:`translate3d(${side*(gW-125)}px,0,${z}px) rotateY(${-side*52}deg)`):`translate3d(${side*(gW-8)}px,0,${z}px) rotateY(${-side*90}deg)`;
       const co=Math.round(clamp((1500-rel)/500)*50)/50;if(el._o!==co){el._o=co;el.style.opacity=co;el.style.visibility=co?'':'hidden'}{const nr=co>0&&rel>-2800;if(el._nr!==nr){el._nr=nr;el.classList.toggle('near',nr)}}
       if(co){const hl=Math.round((50+rel/26*(1-t)+(t?mx*34:0))*2)/2;if(el._hl!==hl){el._hl=hl;el.style.setProperty('--hl',hl+'%')}}
       const pe=t>.6?'auto':'none';if(el._pe!==pe){el._pe=pe;el.style.pointerEvents=pe}
@@ -959,7 +959,7 @@ function frame(t){
 requestAnimationFrame(frame);
 document.getElementById('navshop').addEventListener('click',e=>{e.preventDefault();const b=F0+.62,i=Math.floor(b),y=story.offsetTop+(story.offsetHeight-innerHeight)*(CUM[i]+(b-i)*WT[i])/CUM[N];scrollTo(0,y);smooth=y;if(frame.au){frame.au.on=0;frame.au.arm=0}});
 {const gn=q('.gnav'),gb=q('.gback'),R=document.getElementById('rocchi'),A=document.getElementById('alpha'),C=document.getElementById('contact'),NS=cases.filter(c=>!c.classList.contains('dummy')||c.classList.contains('stop')).length,TOT=NS*1.55+1+(cases.length-NS)*.65+1.25;window.GNS=[NS,TOT];
- window.GOTO=i=>{const y=hall.offsetTop+(i=='end'?1.25+(NS-1)*1.55+.5:1.25+i*1.55+1.22)/TOT*(hall.offsetHeight-innerHeight);scrollTo(0,y);smooth=y};
+ window.GOTO=i=>{const y=hall.offsetTop+(i=='end'?(innerWidth<760?3.25:1.25+(NS-1)*1.55+.5):1.25+i*1.55+1.22)/TOT*(hall.offsetHeight-innerHeight);scrollTo(0,y);smooth=y};
  const gcs=[...gn.querySelectorAll('.gc')],pick=c=>gcs.forEach(x=>x.classList.toggle('on',x===c));gn.addEventListener('click',e=>{const a=e.target.closest('[data-g]'),b=e.target.closest('button');if(a){e.preventDefault();GOTO(a.dataset.g=='end'?'end':+a.dataset.g)}else if(b){const c=b.parentNode,f=c.querySelector('[data-g]');gn._lk=Date.now()+1600;pick(c);gn.classList.add('exp');clearTimeout(gn._xt);gn._xt=setTimeout(()=>gn.classList.remove('exp'),4500);if(f)GOTO(f.dataset.g=='end'?'end':+f.dataset.g)}});
  gb.addEventListener('click',e=>{e.preventDefault();GOTO(gb._i||0)});
  const upd=()=>{const y=scrollY,vh=innerHeight,h0=hall.offsetTop,hh=hall.offsetHeight-vh,inG=y>h0+vh*(innerWidth<760?1.7:1.05)&&y<h0+hh-vh*.2,inA=y>=A.offsetTop-vh*.5&&y<C.offsetTop-vh*.7,inR=y>R.offsetTop-vh*.5&&y<A.offsetTop-vh*.5,ci=Math.floor(((y-h0)/hh*TOT-1.25)/1.55);
