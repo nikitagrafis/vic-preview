@@ -158,7 +158,7 @@ nav a:hover{color:var(--ink)}
 .skip{position:absolute;right:5vw;bottom:3.4svh;z-index:6;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#e8d9c4cc;border-bottom:1px solid #e8d9c466;padding-bottom:3px;text-shadow:0 1px 12px #000}
 
 /* галерея: коридор */
-.hall{height:975vh;position:relative;margin-top:-100vh}
+.hall{height:1105vh;position:relative;margin-top:-100vh}
 .wall{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;background:#0e0a08}
 .wall .fog{position:absolute;inset:0;pointer-events:none;will-change:opacity;background:radial-gradient(20% 24% at 50% 47%,#0b0807 0,#0b0807aa 40%,transparent 100%)}
 .wall .title{position:absolute;top:13svh;left:5vw;z-index:3;will-change:opacity}
@@ -430,8 +430,8 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="I
       <div class="floor"></div><div class="ceil"></div><div class="side l"></div><div class="side r"></div>
       <a class="case" href="#rocchi"><div class="niche"><img decoding="async" src="img/v-rocchi.avif" alt="Sesto Rocchi, 1979"></div><b class="yr">1979</b><h3>Sesto Rocchi</h3><span class="tag">«Habeneck» · В продаже</span><span class="go">Посмотреть инструмент</span></a>
       <a class="case" href="#alpha"><div class="niche"><img decoding="async" src="img/v-alpha.avif" alt="Alpha, Andrea Schudtz, 2026"></div><b class="yr">2026</b><h3>Andrea Schudtz</h3><span class="tag">«Alpha»</span><span class="go">Посмотреть инструмент</span></a>
-      <div class="case dummy vb"><div class="niche"><img decoding="async" src="img/v-rocchi-back.avif" alt=""></div><h3>Скоро в коллекции</h3></div>
-      <div class="case dummy free viola"><div class="std"><img decoding="async" class="sh" src="img/v-rocchi.avif" alt=""><img decoding="async" src="img/v-rocchi.avif" alt=""><u></u><i class="pd f"></i><i class="pd l"></i><i class="pd r"></i><i class="pd t"></i></div></div> <div class="endwall"><b>VIC</b></div>
+      <div class="case dummy bows vn stop"><div class="niche"><img decoding="async" src="img/bow-lazzarato.png" alt=""></div><h3>Скоро в коллекции</h3></div>
+      <div class="case dummy free cello"><div class="std"><img decoding="async" class="sh" src="img/v-rocchi.avif" alt=""><img decoding="async" src="img/v-rocchi.avif" alt=""><u></u><i class="pd f"></i><i class="pd l"></i><i class="pd r"></i><i class="pd t"></i></div></div> <div class="endwall"><b>VIC</b></div>
     </div>
   </div>
 </div>
@@ -894,7 +894,7 @@ function frame(t){
     if(hallOn){
     {const bq=clamp((at(hall)-.86)/.11),bo=Math.round(bq*bq*(3-2*bq)*50)/50,be=frame.bt||(frame.bt=q('.wall .btm'));if(be._o!==bo){be._o=bo;be.style.opacity=bo;be.parentNode.classList.toggle('end',bo>.6)}}
     // музей: идём по залу, у каждой скрипки голова полностью поворачивается к ней, пауза, затем снова вперёд
-    const gGAP=820,X=Math.min(500,innerWidth*.3),gW=X+300,gNC=cases.length,gNS=cases.filter(c=>!c.classList.contains('dummy')).length,gU=1.55,gT=1+(gNC-gNS)*.65,gL=1.25,gOFF=450,gp0=at(hall)*(gNS*gU+gT+gL),g0=gp0<gU+gL,gpp=g0?0:gp0-gL,gss=v=>v*v*v*(v*(v*6-15)+10),gab=i=>1600+gOFF+i*gGAP;
+    const gGAP=820,X=Math.min(500,innerWidth*.3),gW=X+300,gNC=cases.length,gNS=cases.filter(c=>!c.classList.contains('dummy')||c.classList.contains('stop')).length,gU=1.55,gT=1+(gNC-gNS)*.65,gL=1.25,gOFF=450,gp0=at(hall)*(gNS*gU+gT+gL),g0=gp0<gU+gL,gpp=g0?0:gp0-gL,gss=v=>v*v*v*(v*(v*6-15)+10),gab=i=>1600+gOFF+i*gGAP;
     const gci=Math.min(gNS,Math.floor(gpp/gU)),gw=g0?gp0-gL:gpp-gci*gU,gwm=g0?gp0/(1+gL):gw,gprev=gci?gab(gci-1):0;
     const gq=clamp(gw/gT),cm=gci<gNS?gprev+(gab(gci)-gprev)*gss(clamp(gwm)):gprev+(380+(gNC-gNS)*gGAP)*(gq*gq*(3-2*gq)*.5+gq*.5);
     const gtin=gci<gNS?gss(clamp((gw-.52)/.48)):0,gtout=gci?gss(1-clamp(gw/.48)):0;
@@ -921,7 +921,7 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-{const gn=q('.gnav'),gb=q('.gback'),R=document.getElementById('rocchi'),A=document.getElementById('alpha'),C=document.getElementById('contact'),NS=cases.filter(c=>!c.classList.contains('dummy')).length,TOT=NS*1.55+1+(cases.length-NS)*.65+1.25;
+{const gn=q('.gnav'),gb=q('.gback'),R=document.getElementById('rocchi'),A=document.getElementById('alpha'),C=document.getElementById('contact'),NS=cases.filter(c=>!c.classList.contains('dummy')||c.classList.contains('stop')).length,TOT=NS*1.55+1+(cases.length-NS)*.65+1.25;
  window.GOTO=i=>{const y=hall.offsetTop+(1.25+i*1.55+1.22)/TOT*(hall.offsetHeight-innerHeight);scrollTo(0,y);smooth=y};
  gn.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a){e.preventDefault();GOTO(+a.dataset.g)}});
  gb.addEventListener('click',e=>{e.preventDefault();GOTO(gb._i||0)});
