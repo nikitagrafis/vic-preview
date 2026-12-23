@@ -914,7 +914,7 @@ function frame(t){
         cx.globalAlpha=fa*.7*Math.sin(bq*Math.PI)**.7;cx.lineWidth=d*1.35;cx.lineCap='round';cx.beginPath();cx.moveTo(X-w*1.6,Y-fl);cx.quadraticCurveTo(X-w*.6,Y-fl*.2-w*.25,X,Y);cx.quadraticCurveTo(X+w*.6,Y-fl*.2-w*.25,X+w*1.6,Y-fl);cx.stroke()}
       // белка: перебежками по краю ствола справа, то вверх, то вниз
       const F=frame.F,D=window.FD;
-      if(F&&(D||!F.a)){const sq=frame.sq||(frame.sq={p:0,dir:1,t0:t+3000,ph:0,run:0});
+      if(F&&(D||!F.a)&&innerWidth>=760){const sq=frame.sq||(frame.sq={p:0,dir:1,t0:t+3000,ph:0,run:0});
         if(t>sq.t0){sq.ph-=dt;if(sq.ph<=0){sq.run=!sq.run;sq.ph=sq.run?.25+Math.random()*.7:(Math.random()<.3?1.4+Math.random()*1.8:.25+Math.random()*.7);if(!sq.run&&Math.random()<.65)sq.fl=t+250+Math.random()*600}
           // рывок — замерла — рывок: скорость и хвост догоняют плавно, шаг галопом
           sq.v=(sq.v||0)+((sq.run?1:0)-(sq.v||0))*Math.min(1,dt*14);sq.g=(sq.g||0)+dt*30*sq.v;sq.tl=(sq.tl||0)+(sq.v-(sq.tl||0))*Math.min(1,dt*5);
