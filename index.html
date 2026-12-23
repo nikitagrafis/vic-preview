@@ -788,7 +788,7 @@ function frame(t){
     // лес: один кадр, камера идёт к дереву
     const inF=s<2.02;fwrap.style.visibility=inF?'visible':'hidden';if(window.LITE&&fwrap._d!==inF){fwrap._d=inF;fwrap.style.display=inF?'':'none'}if(window.LITE&&window.PCOL){const pv=s>N-.5;if(strip._pv!==pv){strip._pv=pv;strip.style.display=fg.style.display=pv?'none':'';shop.style.background=pv?PCOL:''}}fwrap.style.opacity=1-clamp((s-1.86)/.15);
     if(inF){
-      let[x,y,z]=camAt(s);const walk=clamp(s*2)*clamp((1.75-s)*3),bob=Math.sin(s*9)*1.2*walk,p=clamp(s/1.6);
+      let[x,y,z]=camAt(s);const walk=clamp(s*2)*clamp((1.75-s)*3),bob=0,p=clamp(s/1.6);
       
       const hx=VW/(2*IW*z),hy=(VH/2+8)/(IH*z);
       x=Math.min(1-hx,Math.max(hx,x));y=Math.min(1-hy,Math.max(hy,y));
