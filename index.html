@@ -353,7 +353,7 @@ section.room{padding:8vh 6vw}
 .line:before{left:50%;top:0;bottom:3px;width:1px;margin-left:-.5px;background:linear-gradient(#e8b98a00,#e8b98a)}
 .line:after{left:50%;bottom:3px;width:9px;height:9px;margin-left:-5px;border-right:1px solid #e8b98a;border-bottom:1px solid #e8b98a;transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.line:before,.line:after{animation:none}}
-@media(max-width:760px){nav .hide{display:inline}header nav{gap:8px;align-items:center}header nav a{font-size:8px;letter-spacing:.04em}header b{font-size:20px;letter-spacing:.14em}header nav{gap:7px}.lang{padding-left:8px}.snd svg{width:18px;height:22px}}
+@media(max-width:760px){nav .hide{display:inline}header nav{gap:10px;align-items:center}header nav a{font-size:9px;letter-spacing:.1em}header b{font-size:23px;letter-spacing:.2em}.lang{padding-left:8px}.snd svg{width:18px;height:22px}}
 html.lite.ink .st .lin+.lin{filter:none}
 @media(pointer:coarse),(max-width:760px){.st i,.st .lin,.yrs,.yrs i{will-change:auto}}
 html.lite #gallery img{filter:none!important}html.lite #gallery img.sh,html.lite #gallery img.ex{display:none}html.lite #gallery .glow,html.lite #gallery .fog{will-change:auto}
@@ -426,7 +426,7 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="I
 <div class="doors" id="doors"><div class="dw"><canvas class="dc"></canvas></div></div><div class="dtx"><h2>Из мастерской — в галерею</h2></div><u class="seam"></u>
 <header>
   <a href="#top"><b>VIC</b></a>
-  <nav><a href="#story" id="navshop">Мастерская</a><a href="#gallery">Галерея</a><a class="hide" href="#work">О нас</a><a href="#contact">Контакты</a><span class="trk"><button class="snd" id="sndbtn" type="button" aria-label="Sound"><svg viewBox="2 0 26 44" preserveAspectRatio="none" aria-hidden="true"><path d="M7.8 38.6c0 1.6 1.3 2.9 3.1 2.9 2.3 0 4.1-1.6 4.1-4.5V9c0-4 1.6-6.6 3.6-8 1.6 2 2 5.4 0 8.6C15.5 14 7 17.5 7 25c0 4.4 3.6 7.5 8 7.5s8-3 8-7c0-3.6-3-6.3-6.6-6.3-3.2 0-5.6 2.4-5.6 5.3 0 2.4 1.8 4.2 4.2 4.5"/><circle cx="8.6" cy="38" r="1.3" fill="currentColor" stroke="none"/><path class="sx" d="M3.5 40.5L26.5 5.5"/></svg></button></span><span class="lang"><button class="lcur" type="button">EN</button><span class="lmenu"><button data-l="en">English</button><button data-l="it">Italiano</button><button data-l="de">Deutsch</button><button data-l="zh">中文</button><button data-l="ru">Русский</button></span></span></nav>
+  <nav><a href="#gallery">Галерея</a><a class="hide" href="#work">О нас</a><a href="#contact">Контакты</a><span class="trk"><button class="snd" id="sndbtn" type="button" aria-label="Sound"><svg viewBox="2 0 26 44" preserveAspectRatio="none" aria-hidden="true"><path d="M7.8 38.6c0 1.6 1.3 2.9 3.1 2.9 2.3 0 4.1-1.6 4.1-4.5V9c0-4 1.6-6.6 3.6-8 1.6 2 2 5.4 0 8.6C15.5 14 7 17.5 7 25c0 4.4 3.6 7.5 8 7.5s8-3 8-7c0-3.6-3-6.3-6.6-6.3-3.2 0-5.6 2.4-5.6 5.3 0 2.4 1.8 4.2 4.2 4.5"/><circle cx="8.6" cy="38" r="1.3" fill="currentColor" stroke="none"/><path class="sx" d="M3.5 40.5L26.5 5.5"/></svg></button></span><span class="lang"><button class="lcur" type="button">EN</button><span class="lmenu"><button data-l="en">English</button><button data-l="it">Italiano</button><button data-l="de">Deutsch</button><button data-l="zh">中文</button><button data-l="ru">Русский</button></span></span></nav>
 </header>
 
 <div class="story" id="top">
@@ -957,7 +957,7 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-document.getElementById('navshop').addEventListener('click',e=>{e.preventDefault();const b=F0+.62,i=Math.floor(b),y=story.offsetTop+(story.offsetHeight-innerHeight)*(CUM[i]+(b-i)*WT[i])/CUM[N];scrollTo(0,y);smooth=y;if(frame.au){frame.au.on=0;frame.au.arm=0}});
+(document.getElementById('navshop')||document.createElement('a')).addEventListener('click',e=>{e.preventDefault();const b=F0+.62,i=Math.floor(b),y=story.offsetTop+(story.offsetHeight-innerHeight)*(CUM[i]+(b-i)*WT[i])/CUM[N];scrollTo(0,y);smooth=y;if(frame.au){frame.au.on=0;frame.au.arm=0}});
 {const gn=q('.gnav'),gb=q('.gback'),R=document.getElementById('rocchi'),A=document.getElementById('alpha'),C=document.getElementById('contact'),NS=cases.filter(c=>!c.classList.contains('dummy')||c.classList.contains('stop')).length,TOT=NS*1.55+1+(cases.length-NS)*.65+1.25;window.GNS=[NS,TOT];
  window.GOTO=i=>{const y=hall.offsetTop+(i=='end'?(innerWidth<760?3.25:1.25+(NS-1)*1.55+.5):1.25+i*1.55+1.22)/TOT*(hall.offsetHeight-innerHeight);scrollTo(0,y);smooth=y};
  const gcs=[...gn.querySelectorAll('.gc')],pick=c=>gcs.forEach(x=>x.classList.toggle('on',x===c));gn.addEventListener('click',e=>{const a=e.target.closest('[data-g]'),b=e.target.closest('button');if(a){e.preventDefault();GOTO(a.dataset.g=='end'?'end':+a.dataset.g)}else if(b){const c=b.parentNode,f=c.querySelector('[data-g]');gn._lk=Date.now()+1600;pick(c);gn.classList.add('exp');clearTimeout(gn._xt);gn._xt=setTimeout(()=>gn.classList.remove('exp'),4500);if(f)GOTO(f.dataset.g=='end'?'end':+f.dataset.g)}});
