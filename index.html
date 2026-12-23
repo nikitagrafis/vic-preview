@@ -407,6 +407,11 @@ html.lite .world,html.lite .world .case,html.lite .world .endwall,html.lite .wor
 @media(max-width:760px){.obtn{padding:15px 24px;font-size:11px;letter-spacing:.2em}}
 .gc[data-f=c] .gi{display:none!important}
 .work .lead{max-width:34em;margin:26px auto 0;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:#cfc3b0;text-wrap:pretty}.work .eyebrow.how{display:block;margin-top:9vh}
+.cue{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:13;width:26px;height:26px;margin-left:-13px;pointer-events:none;opacity:0;transition:opacity .6s;filter:drop-shadow(0 1px 4px #000)}
+.cue.on{opacity:.75}
+.cue:before{content:'';position:absolute;left:7px;top:3px;width:11px;height:11px;border-right:1px solid #f0c493;border-bottom:1px solid #f0c493;transform:rotate(45deg);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{top:1px;opacity:.5}50%{top:8px;opacity:1}}
+.cue{transition:opacity .6s,left .5s}.cue.sd{left:30px}
 </style>
 <script>window.LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;{const U=new URLSearchParams(location.search);window.OFF=U.get('off')||'';window.DBG=U.has('dbg');for(const c of OFF)document.documentElement.classList.add('off'+c);if(DBG)addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;padding:6px 10px;background:#000c;color:#fff;font:12px/1.3 monospace;pointer-events:none';let v='';try{v=localStorage.getItem('vic-dbg')||'нет записи'}catch(_){}b.textContent='прошлый раз: '+v+' | off='+OFF;document.body.append(b)})}if(LITE){document.documentElement.classList.add('lite');const g=new Image();g.onload=()=>{try{const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d'),w=g.naturalWidth,h=g.naturalHeight;x.drawImage(g,w*.46,h*.54,w*.08,h*.08,0,0,1,1);const d=x.getImageData(0,0,1,1).data,m=(v,o)=>Math.round(v*.72+o*.28);window.PCOL=`rgb(${m(d[0],255)},${m(d[1],240)},${m(d[2],210)})`}catch(_){}};g.src='img/label-paper.avif'}
 document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="IMG"&&/\.avif$/.test(i.src)&&!i._fb){i._fb=1;i.src=i.src.replace(/\.avif$/,".png")}},true)</script>
@@ -584,6 +589,7 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="I
 <nav class="gnav" aria-label="Instruments"><div class="gc on" data-f="v"><button type="button">Скрипки</button><div class="gi"><a href="#rocchi" data-g="0"><small>1979</small>Sesto Rocchi</a><a href="#alpha" data-g="1"><small>2026</small>Andrea Schudtz</a></div></div><div class="gc" data-f="a"><button type="button">Альты</button><div class="gi"><span>Скоро в коллекции</span></div></div><div class="gc" data-f="c"><button type="button">Виолончели</button><div class="gi"><a href="#gallery" data-g="end">Скоро в коллекции</a></div></div><div class="gc" data-f="b"><button type="button">Смычки</button><div class="gi"><a href="#gallery" data-g="2">Скоро в коллекции</a></div></div></nav>
 <a class="gback" href="#gallery"><i>←</i>Вернуться в галерею</a>
 <section class="contact" id="contact"><span class="eyebrow">Контакты</span><h2>Напишите нам</h2><a class="mail" href="mailto:info@vicviolins.com">info@vicviolins.com</a><p>Компания зарегистрирована в Гонконге</p></section>
+<div class="cue" aria-hidden="true"></div>
 <footer><b>VIC</b><span>Коллекция скрипичных инструментов</span><br><span class="hk">Компания зарегистрирована в Гонконге</span> · <a href="mailto:info@vicviolins.com">info@vicviolins.com</a><br>Сцены леса и мастерской — художественные изображения. Этапы показаны по традиционной кремонской технологии.<br><span class="cr">Фото огнетушителя в галерее: Firetech117, Wikimedia Commons, CC BY-SA 3.0, изменено.</span></footer>
 
 <script>
@@ -1003,6 +1009,8 @@ window.STEP=n=>{try{const a=document.getElementById('snd');if(!a||a.paused)retur
   {const fr=document.createElement('i'),bs=[...g.querySelectorAll('.gbtn,.glnk')];fr.className='gfr';g.firstElementChild.prepend(fr);let cur=bs[0];const mv=x=>{if(x)cur=x;bs.forEach(b=>b.classList.toggle('on',b==cur));fr.style.width=cur.offsetWidth+'px';fr.style.height=cur.offsetHeight+'px';fr.style.transform=`translate(${cur.offsetLeft}px,${cur.offsetTop}px)`};bs.forEach(b=>{b.addEventListener('mouseenter',()=>mv(b));b.addEventListener('focus',()=>mv(b))});if(window.ResizeObserver){const ro=new ResizeObserver(()=>mv());bs.forEach(b=>ro.observe(b))}addEventListener('resize',()=>mv());mv()}
   g.querySelectorAll('.gbtn,.glnk').forEach(x=>x.onclick=()=>{g.classList.add('gone');document.body.classList.add('intro');document.documentElement.style.overflow='';try{sessionStorage.setItem('vic-in',1)}catch(e){}if(x.dataset.snd=='1')setSound(true)});
 })();
+
+{const c=document.querySelector('.cue'),g=document.querySelector('.gate');setInterval(()=>{const m=document.documentElement.scrollHeight-innerHeight;c.classList.toggle('on',!!(g&&g.classList.contains('gone'))&&scrollY<m-innerHeight*.5&&!(frame.au&&frame.au.on));const h=document.getElementById('gallery');c.classList.toggle('sd',innerWidth<760&&scrollY>h.offsetTop-innerHeight*.5&&scrollY<h.offsetTop+h.offsetHeight-innerHeight*.5)},300)}
 </script>
 </body>
 </html>
