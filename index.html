@@ -1036,9 +1036,9 @@ window.STEP=n=>{try{const a=document.getElementById('snd');if(!a||a.paused)retur
 /* звук: включается только по нажатию (браузеры не дают иначе) */
 (function(){
   const a=document.getElementById('snd'),b=document.getElementById('sndbtn'),g=document.getElementById('gate');let t;
-  const fade=(to,done)=>{clearInterval(t);t=setInterval(()=>{const v=a.volume+(to>a.volume?.03:-.03);if(Math.abs(v-to)<.04){a.volume=to;clearInterval(t);done&&done()}else a.volume=Math.min(1,Math.max(0,v))},70)};
+  let fv=0;const fade=(to,done)=>{clearInterval(t);t=setInterval(()=>{fv+=to>fv?.03:-.03;if(Math.abs(fv-to)<.04){fv=to;try{a.volume=to}catch(e){}clearInterval(t);done&&done()}else try{a.volume=Math.min(1,Math.max(0,fv))}catch(e){}},70)};
   window.setSound=on=>{b.classList.toggle('on',on);
-    if(on){a.volume=0;const p=a.play();p&&p.then(()=>fade(.55)).catch(()=>b.classList.remove('on'))}
+    if(on){fv=0;try{a.volume=0}catch(e){}const p=a.play();p&&p.then(()=>fade(.55)).catch(()=>b.classList.remove('on'))}
     else fade(0,()=>a.pause())};
   b.onclick=()=>setSound(a.paused);
   document.addEventListener('click',e=>document.querySelectorAll('.trk.open,.lang.open').forEach(m=>{if(!m.contains(e.target))m.classList.remove('open')}));
