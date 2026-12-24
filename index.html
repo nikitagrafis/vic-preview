@@ -361,6 +361,9 @@ section.room{padding:8vh 6vw}
 .hero{padding:11vh 6vw 3vh}
 .price{padding:13vh 6vw}
 .contact{min-height:62svh}
+.hero .cut{max-width:100%}.hero>*,.two>*{min-width:0}
+@media(min-width:761px) and (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.facts{gap:12px 18px}.facts dt{letter-spacing:.18em}.facts dd{font-size:19px}}
+@media(max-width:760px) and (max-height:720px){.case .yr{margin-top:20px;font-size:34px}.case h3{font-size:23px}.case .go{margin-top:9px}}
 @media(max-width:760px){section.room{padding:6vh 6vw}.room .cut{max-height:54svh}.hero{padding-top:11vh}.two{gap:4vh}.price{padding:10vh 6vw}}
 .line{width:16px;height:46px;margin:40px auto 0;border:0;transform:none;opacity:.8;position:relative}
 .line:before,.line:after{content:'';position:absolute;animation:nudge 2.8s ease-in-out infinite}
