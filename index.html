@@ -305,7 +305,7 @@ footer b{display:block;font:300 40px var(--serif);color:var(--ink);margin-bottom
   .wall .title{top:11svh;left:20px}
   .niche{height:46svh}.case{margin-top:-29svh;--vn:39svh;--fl:75svh}.case .yr{margin-top:44px;font-size:40px}.case h3{font-size:26px}
 }
-@media(prefers-reduced-motion:reduce){
+@media not all{
   .doors,.flash,.fwrap,.shop,.shade,.grade,.fog,.bloom,.trunk,#dust,.prog,.skip{display:none}
   .born{background:radial-gradient(38% 65% at 50% 46%,#3b2415,#0b0807 75%)}
   .scene{background-size:cover;background-position:center}
@@ -635,7 +635,7 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName=="I
 <script>
 const beats=[...document.querySelectorAll('.scene')],story=document.querySelector('.story'),stage=document.querySelector('.stage'),
       hall=document.querySelector('.hall'),world=document.querySelector('.world'),cases=[...document.querySelectorAll('.case')],
-      calm=matchMedia('(prefers-reduced-motion: reduce)').matches,q=x=>document.querySelector(x),
+      calm=/[?&]calm\b/.test(location.search),q=x=>document.querySelector(x),
       fwrap=q('.fwrap'),cam=q('.cam'),sun=q('.sun'),rays=q('.rays'),spot=q('.spot'),fdim=q('.fdim'),grade=q('.grade'),fog=q('.fog'),bloom=q('.bloom'),flash=q('.flash'),
       tl=q('.trunk.l'),tr=q('.trunk.r'),shop=q('.shop'),tilt=q('.tilt'),strip=q('.strip'),fg=q('.fg'),shade=q('.shade'),
       prog=q('.prog'),skip=q('.skip'),fc=q('#forest'),cv=q('#dust'),cx=cv.getContext('2d');
